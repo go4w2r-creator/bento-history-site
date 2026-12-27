@@ -375,6 +375,10 @@ function renderOrderCard(order, text) {
 async function openOrderModal(order) {
   lastOrderText = buildOrderText(order);
   renderOrderCard(order, lastOrderText);
+  // Telegram: личный чат Елены с уже подставленным текстом заказа
+  if (dom.orderTelegram) {
+    dom.orderTelegram.href = `${CONFIG.telegramUrl}?text=${encodeURIComponent(lastOrderText)}`;
+  }
   dom.orderModal.hidden = false;
   requestAnimationFrame(() => dom.orderModal.classList.add('is-open'));
   document.body.classList.add('is-locked');
@@ -473,6 +477,7 @@ export function initConstructor() {
   dom.orderCopy = document.getElementById('order-copy');
   dom.orderCopyStatus = document.getElementById('order-copy-status');
   dom.orderMax = document.getElementById('order-max');
+  dom.orderTelegram = document.getElementById('order-telegram');
 
   dom.formatOptions.innerHTML = FORMATS.map(formatOption).join('');
   dom.spongeOptions.innerHTML = SPONGES.map((s) => choiceOption(s, 'sponge')).join('');
@@ -564,6 +569,17 @@ export function initConstructor() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && dom.orderModal && !dom.orderModal.hidden) closeOrderModal();
+  });
+  // MAX: сначала копируем текст заказа, затем прямой переход по ссылке профиля
+  // (без target=_blank, чтобы Android сразу открыл приложение MAX)
+  dom.orderMax?.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const ok = await copyText(lastOrderText);
+    dom.orderCopyStatus.textContent = ok
+      ? 'Текст заказа скопирован — вставьте его в чат с Еленой в MAX.'
+      : 'Скопируйте текст кнопкой ниже и вставьте его в чат с Еленой в MAX.';
+    dom.orderCopyStatus.classList.toggle('is-error', !ok);
+    window.location.href = CONFIG.maxUrl;
   });
   dom.orderCopy.addEventListener('click', async () => {
     const ok = await copyText(lastOrderText);

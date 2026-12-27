@@ -4,9 +4,9 @@ export const CONFIG = Object.freeze({
   city: 'Чехов',
   phone: '+7 969 116-22-33',
   phoneHref: 'tel:+79691162233',
-  maxUrl: 'https://max.ru/',
-  telegramUrl: 'https://t.me/bento_history',
-  telegramHandle: '@bento_history',
+  maxUrl: 'https://max.ru/u/f9LHodD0cOL2_KRAy_2PGE5l8AlgdNVjkbwATxlfwxLDPVFBfDryxAQCSeY',
+  telegramUrl: 'https://t.me/lenashakhray',
+  telegramHandle: '@lenashakhray',
   // На GitHub Pages (демо без бэкенда) API относительный, чтобы не стучаться в корень домена
   apiBase: typeof location !== 'undefined' && /\.github\.io$/i.test(location.hostname) ? './api' : '/api',
   mediaManifest: 'media/manifest.json',
