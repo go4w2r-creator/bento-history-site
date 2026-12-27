@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:12:44+00:00",
+  "generatedAt": "2026-12-27T16:24:49+00:00",
   "categories": [
     "bento_min",
     "bento_art",
@@ -38,7 +38,7 @@
           "bytes": 123132
         }
       },
-      "processedAt": "2026-12-27T16:11:51+00:00"
+      "processedAt": "2026-12-27T16:23:46+00:00"
     },
     {
       "id": "bento_art/dva-kota-7-let",
@@ -67,7 +67,7 @@
           "bytes": 118102
         }
       },
-      "processedAt": "2026-12-27T16:11:52+00:00"
+      "processedAt": "2026-12-27T16:23:47+00:00"
     },
     {
       "id": "bento_art/devochka-s-pchelkoy",
@@ -96,7 +96,7 @@
           "bytes": 87456
         }
       },
-      "processedAt": "2026-12-27T16:11:53+00:00"
+      "processedAt": "2026-12-27T16:23:49+00:00"
     },
     {
       "id": "bento_art/devushka-za-stolom",
@@ -125,7 +125,7 @@
           "bytes": 178878
         }
       },
-      "processedAt": "2026-12-27T16:11:54+00:00"
+      "processedAt": "2026-12-27T16:23:50+00:00"
     },
     {
       "id": "bento_art/devushka-u-stolika",
@@ -154,7 +154,7 @@
           "bytes": 134806
         }
       },
-      "processedAt": "2026-12-27T16:11:55+00:00"
+      "processedAt": "2026-12-27T16:23:51+00:00"
     },
     {
       "id": "bento_art/edinorog-hello",
@@ -183,7 +183,7 @@
           "bytes": 136562
         }
       },
-      "processedAt": "2026-12-27T16:11:56+00:00"
+      "processedAt": "2026-12-27T16:23:52+00:00"
     },
     {
       "id": "bento_art/kedy",
@@ -212,7 +212,7 @@
           "bytes": 112828
         }
       },
-      "processedAt": "2026-12-27T16:11:57+00:00"
+      "processedAt": "2026-12-27T16:23:53+00:00"
     },
     {
       "id": "bento_art/kit-4-goda",
@@ -241,7 +241,7 @@
           "bytes": 123480
         }
       },
-      "processedAt": "2026-12-27T16:11:59+00:00"
+      "processedAt": "2026-12-27T16:23:54+00:00"
     },
     {
       "id": "bento_art/plyazh",
@@ -270,7 +270,7 @@
           "bytes": 106258
         }
       },
-      "processedAt": "2026-12-27T16:12:00+00:00"
+      "processedAt": "2026-12-27T16:23:56+00:00"
     },
     {
       "id": "bento_art/s-dnem-rozhdeniya-kiryusha",
@@ -299,7 +299,7 @@
           "bytes": 167976
         }
       },
-      "processedAt": "2026-12-27T16:12:01+00:00"
+      "processedAt": "2026-12-27T16:23:57+00:00"
     },
     {
       "id": "bento_art/serdtse-v-podarok",
@@ -328,7 +328,7 @@
           "bytes": 44552
         }
       },
-      "processedAt": "2026-12-27T16:12:02+00:00"
+      "processedAt": "2026-12-27T16:23:58+00:00"
     },
     {
       "id": "bento_art/traktor-3-godika",
@@ -357,7 +357,7 @@
           "bytes": 152634
         }
       },
-      "processedAt": "2026-12-27T16:12:03+00:00"
+      "processedAt": "2026-12-27T16:23:59+00:00"
     },
     {
       "id": "bento_art/tsvetochnaya-polyanka",
@@ -386,7 +386,7 @@
           "bytes": 89922
         }
       },
-      "processedAt": "2026-12-27T16:12:04+00:00"
+      "processedAt": "2026-12-27T16:24:00+00:00"
     },
     {
       "id": "bento_min/happy-birthday-shalfey",
@@ -415,7 +415,7 @@
           "bytes": 79516
         }
       },
-      "processedAt": "2026-12-27T16:12:05+00:00"
+      "processedAt": "2026-12-27T16:24:01+00:00"
     },
     {
       "id": "bento_min/lyubov",
@@ -445,7 +445,7 @@
           "bytes": 40996
         }
       },
-      "processedAt": "2026-12-27T16:12:06+00:00"
+      "processedAt": "2026-12-27T16:24:02+00:00"
     },
     {
       "id": "bento_min/vetochka-tsvetov",
@@ -474,7 +474,7 @@
           "bytes": 129954
         }
       },
-      "processedAt": "2026-12-27T16:12:07+00:00"
+      "processedAt": "2026-12-27T16:24:03+00:00"
     },
     {
       "id": "bento_min/lyubimoy-mame",
@@ -503,7 +503,7 @@
           "bytes": 209836
         }
       },
-      "processedAt": "2026-12-27T16:12:09+00:00"
+      "processedAt": "2026-12-27T16:24:04+00:00"
     },
     {
       "id": "bento_min/s-dnem-rozhdeniya-mamochka",
@@ -532,7 +532,7 @@
           "bytes": 154210
         }
       },
-      "processedAt": "2026-12-27T16:12:10+00:00"
+      "processedAt": "2026-12-27T16:24:06+00:00"
     },
     {
       "id": "bento_min/uzhe-ne-persik",
@@ -561,7 +561,7 @@
           "bytes": 65818
         }
       },
-      "processedAt": "2026-12-27T16:12:11+00:00"
+      "processedAt": "2026-12-27T16:24:07+00:00"
     },
     {
       "id": "bento_xl/belyy-s-yagodami",
@@ -590,7 +590,7 @@
           "bytes": 55572
         }
       },
-      "processedAt": "2026-12-27T16:12:12+00:00"
+      "processedAt": "2026-12-27T16:24:08+00:00"
     },
     {
       "id": "bento_xl/dvuhyarusnyy-s-vishney",
@@ -619,7 +619,7 @@
           "bytes": 108022
         }
       },
-      "processedAt": "2026-12-27T16:12:13+00:00"
+      "processedAt": "2026-12-27T16:24:09+00:00"
     },
     {
       "id": "bento_xl/klubnika-s-belym-kremom",
@@ -648,7 +648,7 @@
           "bytes": 94924
         }
       },
-      "processedAt": "2026-12-27T16:12:14+00:00"
+      "processedAt": "2026-12-27T16:24:10+00:00"
     },
     {
       "id": "bento_xl/klubnichnaya-polyana",
@@ -677,7 +677,7 @@
           "bytes": 137138
         }
       },
-      "processedAt": "2026-12-27T16:12:15+00:00"
+      "processedAt": "2026-12-27T16:24:11+00:00"
     },
     {
       "id": "bento_xl/razrez-s-klubnikoy",
@@ -706,7 +706,7 @@
           "bytes": 51746
         }
       },
-      "processedAt": "2026-12-27T16:12:16+00:00"
+      "processedAt": "2026-12-27T16:24:12+00:00"
     },
     {
       "id": "bento_xl/s-klubnikoy-i-foto",
@@ -735,7 +735,7 @@
           "bytes": 74794
         }
       },
-      "processedAt": "2026-12-27T16:12:17+00:00"
+      "processedAt": "2026-12-27T16:24:13+00:00"
     },
     {
       "id": "cake_to_go/mini-nabor-6-sht",
@@ -764,16 +764,45 @@
           "bytes": 215680
         }
       },
-      "processedAt": "2026-12-27T16:12:19+00:00"
+      "processedAt": "2026-12-27T16:24:15+00:00"
+    },
+    {
+      "id": "process/elena-portret",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/about_Елена портрет.jpg",
+      "about": true,
+      "title": "Елена портрет",
+      "trim": "выкл",
+      "variants": {
+        "4x5": {
+          "src": "media/process/elena-portret-4x5.webp",
+          "thumb": "media/process/elena-portret-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 121226
+        },
+        "1x1": {
+          "src": "media/process/elena-portret-1x1.webp",
+          "thumb": "media/process/elena-portret-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 95910
+        }
+      },
+      "processedAt": "2026-12-27T16:24:16+00:00"
     },
     {
       "id": "process/elena-s-bento",
       "category": "process",
       "published": true,
-      "source": "raw_screens/process/about_Елена с бенто.jpg",
-      "about": true,
+      "source": "raw_screens/process/Елена с бенто.jpg",
       "title": "Елена с бенто",
-      "trim": "выкл",
+      "trim": "UI не найден",
       "variants": {
         "4x5": {
           "src": "media/process/elena-s-bento-4x5.webp",
@@ -794,7 +823,7 @@
           "bytes": 166050
         }
       },
-      "processedAt": "2026-12-27T16:12:20+00:00"
+      "processedAt": "2026-12-27T16:24:17+00:00"
     },
     {
       "id": "process/elena-s-tortom",
@@ -823,36 +852,7 @@
           "bytes": 277564
         }
       },
-      "processedAt": "2026-12-27T16:12:21+00:00"
-    },
-    {
-      "id": "process/elena-portret",
-      "category": "process",
-      "published": true,
-      "source": "raw_screens/process/Елена — портрет.jpg",
-      "title": "Елена — портрет",
-      "trim": "не скриншот",
-      "variants": {
-        "4x5": {
-          "src": "media/process/elena-portret-4x5.webp",
-          "thumb": "media/process/elena-portret-4x5-thumb.webp",
-          "width": 1080,
-          "height": 1350,
-          "thumbWidth": 480,
-          "thumbHeight": 600,
-          "bytes": 108882
-        },
-        "1x1": {
-          "src": "media/process/elena-portret-1x1.webp",
-          "thumb": "media/process/elena-portret-1x1-thumb.webp",
-          "width": 1080,
-          "height": 1080,
-          "thumbWidth": 480,
-          "thumbHeight": 480,
-          "bytes": 89268
-        }
-      },
-      "processedAt": "2026-12-27T16:12:22+00:00"
+      "processedAt": "2026-12-27T16:24:18+00:00"
     },
     {
       "id": "process/konditerskie-nasadki",
@@ -881,7 +881,7 @@
           "bytes": 488534
         }
       },
-      "processedAt": "2026-12-27T16:12:23+00:00"
+      "processedAt": "2026-12-27T16:24:20+00:00"
     },
     {
       "id": "process/konferentsiya",
@@ -910,7 +910,7 @@
           "bytes": 54912
         }
       },
-      "processedAt": "2026-12-27T16:12:24+00:00"
+      "processedAt": "2026-12-27T16:24:21+00:00"
     },
     {
       "id": "process/kraft-boks-s-lentoy",
@@ -939,7 +939,7 @@
           "bytes": 233876
         }
       },
-      "processedAt": "2026-12-27T16:12:26+00:00"
+      "processedAt": "2026-12-27T16:24:22+00:00"
     },
     {
       "id": "process/kremovye-tsvety",
@@ -968,7 +968,7 @@
           "bytes": 38820
         }
       },
-      "processedAt": "2026-12-27T16:12:27+00:00"
+      "processedAt": "2026-12-27T16:24:23+00:00"
     },
     {
       "id": "process/podarok-s-tsvetami",
@@ -997,7 +997,7 @@
           "bytes": 77854
         }
       },
-      "processedAt": "2026-12-27T16:12:28+00:00"
+      "processedAt": "2026-12-27T16:24:24+00:00"
     },
     {
       "id": "process/razrez-s-yagodnoy-nachinkoy",
@@ -1026,7 +1026,7 @@
           "bytes": 295434
         }
       },
-      "processedAt": "2026-12-27T16:12:29+00:00"
+      "processedAt": "2026-12-27T16:24:25+00:00"
     },
     {
       "id": "process/rozovaya-lenta",
@@ -1055,7 +1055,7 @@
           "bytes": 134634
         }
       },
-      "processedAt": "2026-12-27T16:12:30+00:00"
+      "processedAt": "2026-12-27T16:24:26+00:00"
     },
     {
       "id": "process/svechi-i-dekor",
@@ -1084,7 +1084,7 @@
           "bytes": 288336
         }
       },
-      "processedAt": "2026-12-27T16:12:31+00:00"
+      "processedAt": "2026-12-27T16:24:28+00:00"
     },
     {
       "id": "process/stopka-boksov",
@@ -1113,7 +1113,7 @@
           "bytes": 118128
         }
       },
-      "processedAt": "2026-12-27T16:12:32+00:00"
+      "processedAt": "2026-12-27T16:24:29+00:00"
     },
     {
       "id": "process/upakovka-s-dzhutom",
@@ -1142,7 +1142,7 @@
           "bytes": 195396
         }
       },
-      "processedAt": "2026-12-27T16:12:33+00:00"
+      "processedAt": "2026-12-27T16:24:30+00:00"
     },
     {
       "id": "reviews/otzyv-lenochka-privet",
@@ -1171,7 +1171,7 @@
           "bytes": 37736
         }
       },
-      "processedAt": "2026-12-27T16:12:34+00:00"
+      "processedAt": "2026-12-27T16:24:31+00:00"
     },
     {
       "id": "reviews/otzyv-bolshoy-tort",
@@ -1200,7 +1200,7 @@
           "bytes": 92082
         }
       },
-      "processedAt": "2026-12-27T16:12:35+00:00"
+      "processedAt": "2026-12-27T16:24:32+00:00"
     },
     {
       "id": "reviews/otzyv-vkusneyshiy-tort",
@@ -1229,7 +1229,7 @@
           "bytes": 92888
         }
       },
-      "processedAt": "2026-12-27T16:12:36+00:00"
+      "processedAt": "2026-12-27T16:24:33+00:00"
     },
     {
       "id": "reviews/otzyv-vkusnyy-tortik",
@@ -1258,7 +1258,7 @@
           "bytes": 26908
         }
       },
-      "processedAt": "2026-12-27T16:12:37+00:00"
+      "processedAt": "2026-12-27T16:24:34+00:00"
     },
     {
       "id": "reviews/otzyv-kosmicheskiy-tortik",
@@ -1287,7 +1287,7 @@
           "bytes": 34710
         }
       },
-      "processedAt": "2026-12-27T16:12:38+00:00"
+      "processedAt": "2026-12-27T16:24:35+00:00"
     },
     {
       "id": "reviews/otzyv-s-dnem-rozhdeniya",
@@ -1316,7 +1316,7 @@
           "bytes": 25502
         }
       },
-      "processedAt": "2026-12-27T16:12:39+00:00"
+      "processedAt": "2026-12-27T16:24:36+00:00"
     },
     {
       "id": "reviews/otzyv-seme",
@@ -1345,7 +1345,7 @@
           "bytes": 159836
         }
       },
-      "processedAt": "2026-12-27T16:12:40+00:00"
+      "processedAt": "2026-12-27T16:24:37+00:00"
     },
     {
       "id": "reviews/otzyv-feyhoa-favorit",
@@ -1374,7 +1374,7 @@
           "bytes": 55192
         }
       },
-      "processedAt": "2026-12-27T16:12:41+00:00"
+      "processedAt": "2026-12-27T16:24:38+00:00"
     },
     {
       "id": "tiramisu/v-bokalah",
@@ -1403,7 +1403,7 @@
           "bytes": 81476
         }
       },
-      "processedAt": "2026-12-27T16:12:42+00:00"
+      "processedAt": "2026-12-27T16:24:39+00:00"
     },
     {
       "id": "tiramisu/v-kremanke",
@@ -1432,7 +1432,7 @@
           "bytes": 136746
         }
       },
-      "processedAt": "2026-12-27T16:12:43+00:00"
+      "processedAt": "2026-12-27T16:24:41+00:00"
     },
     {
       "id": "tiramisu/v-stakanchikah",
@@ -1461,7 +1461,7 @@
           "bytes": 202102
         }
       },
-      "processedAt": "2026-12-27T16:12:44+00:00"
+      "processedAt": "2026-12-27T16:24:49+00:00"
     }
   ]
 }
