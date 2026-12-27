@@ -9,7 +9,7 @@ export const CONFIG = Object.freeze({
   telegramHandle: '@lenashakhray',
   // На GitHub Pages (демо без бэкенда) API относительный, чтобы не стучаться в корень домена
   apiBase: typeof location !== 'undefined' && /\.github\.io$/i.test(location.hostname) ? './api' : '/api',
-  mediaManifest: 'media/manifest.json',
+  mediaManifest: './media/manifest.json',
   iconSprite: 'assets/icons.svg',
   orderPrefix: 'BH',
 });

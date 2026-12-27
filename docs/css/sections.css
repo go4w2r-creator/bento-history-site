@@ -994,6 +994,9 @@
 
 /* ===== Подвал ===== */
 .footer { padding: 34px 0 26px; background: var(--cream-2); border-top: 1px solid var(--line); }
+@media (max-width: 899px) {
+  .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
 .footer__inner { display: grid; gap: 22px; }
 .footer__brand p { margin-top: 10px; max-width: 300px; font-size: .84rem; line-height: 1.55; color: var(--ink-soft); }
 .footer__col h4 {

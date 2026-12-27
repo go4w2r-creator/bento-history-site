@@ -27,9 +27,12 @@ async function loadFonts() {
   const wanted = [
     '600 76px "Cormorant Garamond"',
     'italic 600 62px "Cormorant Garamond"',
+    'italic 500 46px "Cormorant Garamond"',
+    '600 46px "Cormorant Garamond"',
     '700 20px "Manrope"',
     '600 27px "Manrope"',
     '500 27px "Manrope"',
+    '500 16px "Manrope"',
   ];
   try {
     await Promise.all(wanted.map((f) => document.fonts.load(f, 'Bento history 0123456789 ₽')));
@@ -50,7 +53,7 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function wrapLines(ctx, text, maxWidth) {
+function wrapLines(ctx, text, maxWidth, maxLines = Infinity) {
   const words = String(text).split(/\s+/).filter(Boolean);
   const lines = [];
   let cur = '';
@@ -64,7 +67,16 @@ function wrapLines(ctx, text, maxWidth) {
     }
   }
   if (cur) lines.push(cur);
-  return lines.length ? lines : [''];
+  if (!lines.length) return [''];
+  if (lines.length <= maxLines) return lines;
+  // Лишние строки сворачиваем в последнюю с многоточием, чтобы не вылезти за макет
+  const kept = lines.slice(0, maxLines);
+  let last = `${kept[maxLines - 1]} ${lines.slice(maxLines).join(' ')}`;
+  while (last.length > 1 && ctx.measureText(`${last}…`).width > maxWidth) {
+    last = last.slice(0, -1).trimEnd();
+  }
+  kept[maxLines - 1] = `${last}…`;
+  return kept;
 }
 
 function drawCoverImage(ctx, img, x, y, w, h, r) {
@@ -224,11 +236,13 @@ function drawCard(ctx, order, refImage) {
     [23, 17, 12, 30],
     [21, 16, 8, 27],
     [19, 15, 5, 25],
+    [17, 14, 4, 22],
+    [16, 13, 3, 20],
   ];
   let layout = null;
   for (const [vf, lf, rg, lh] of sizes) {
     ctx.font = `500 ${vf}px ${BODY}`;
-    const items = rows.map((row) => ({ ...row, lines: wrapLines(ctx, row.value, valueMax) }));
+    const items = rows.map((row) => ({ ...row, lines: wrapLines(ctx, row.value, valueMax, 3) }));
     const height = items.reduce((sum, it) => sum + Math.max(lh * it.lines.length + rg, 58), 0);
     layout = { items, vf, lf, rg, lh };
     if (rowsTop + height <= rowsBottomLimit) break;

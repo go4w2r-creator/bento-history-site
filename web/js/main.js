@@ -124,11 +124,13 @@ function initMobileBars() {
   if (!mobileBar || !builderBar || !builder) return;
 
   const summaryCard = document.querySelector('.summary-card');
+  const footer = document.querySelector('.footer');
 
   let builderVisible = false;
   let summaryVisible = false;
+  let footerVisible = false;
   const update = () => {
-    const showMobile = window.scrollY > 460 && !builderVisible;
+    const showMobile = window.scrollY > 460 && !builderVisible && !footerVisible;
     mobileBar.classList.toggle('is-visible', showMobile);
     mobileBar.setAttribute('aria-hidden', String(!showMobile));
     // Нижняя панель конструктора прячется, когда видна тёмная карточка «Ваш заказ»,
@@ -155,6 +157,16 @@ function initMobileBars() {
         });
       }, { threshold: 0.15 });
       summaryIo.observe(summaryCard);
+    }
+
+    if (footer) {
+      const footerIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          footerVisible = entry.isIntersecting;
+          update();
+        });
+      }, { threshold: 0.05 });
+      footerIo.observe(footer);
     }
   }
   window.addEventListener('scroll', update, { passive: true });
