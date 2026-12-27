@@ -252,12 +252,25 @@ function renderBentoPreview() {
   }
   const lineH = Math.round(fontSize * 1.12);
   const startY = 124 - ((lines.length - 1) * lineH) / 2 + fontSize * 0.32;
+  const fill = placeholder ? '#A99E94' : textColor.hex;
+
+  // Собираем tspan через DOM API (innerHTML на SVG <g> ненадёжен в мобильных браузерах)
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  while (dom.bpText.firstChild) dom.bpText.removeChild(dom.bpText.firstChild);
   dom.bpText.setAttribute('font-size', String(fontSize));
-  dom.bpText.setAttribute('fill', placeholder ? '#A99E94' : textColor.hex);
-  dom.bpText.setAttribute('fill-opacity', placeholder ? '.7' : '1');
-  dom.bpText.innerHTML = lines
-    .map((line, i) => `<tspan x="180" y="${(startY + i * lineH).toFixed(1)}">${escapeHtml(line)}</tspan>`)
-    .join('');
+  dom.bpText.setAttribute('fill', fill);
+  dom.bpText.setAttribute('fill-opacity', placeholder ? '.75' : '1');
+  dom.bpText.setAttribute('text-anchor', 'middle');
+  dom.bpText.setAttribute('transform', 'translate(0 0)');
+  lines.forEach((line, i) => {
+    const tspan = document.createElementNS(SVG_NS, 'tspan');
+    tspan.setAttribute('x', '180');
+    tspan.setAttribute('y', (startY + i * lineH).toFixed(1));
+    tspan.setAttribute('fill', fill);
+    tspan.setAttribute('text-anchor', 'middle');
+    tspan.textContent = line;
+    dom.bpText.appendChild(tspan);
+  });
 }
 
 function renderIdeas() {
@@ -379,9 +392,12 @@ function selectDate(iso) {
 
 // ---------- Пошаговый визард ----------
 function scrollToBuilder() {
-  const section = document.getElementById('constructor');
-  if (!section) return;
-  const top = section.getBoundingClientRect().top + window.scrollY - 78;
+  // Скроллим к самому визарду (полоска шагов + активная карточка), а не к интро секции
+  const target = document.querySelector('.wizard') || document.getElementById('constructor');
+  if (!target) return;
+  const header = document.querySelector('.header');
+  const headerH = header ? header.getBoundingClientRect().height : 68;
+  const top = target.getBoundingClientRect().top + window.scrollY - headerH - 8;
   window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
 

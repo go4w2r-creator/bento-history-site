@@ -342,16 +342,12 @@
 .builder__steps { display: grid; gap: 14px; min-width: 0; }
 
 .wizard__bar {
-  position: sticky;
-  top: 68px;
-  z-index: 30;
+  position: relative;
   margin-bottom: 14px;
   padding: 12px 14px 12px;
   border: 1.5px solid var(--line);
   border-radius: 22px;
-  background: rgba(255, 253, 249, .94);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: #FFFDF9;
   box-shadow: 0 14px 30px -24px rgba(74, 50, 35, .55);
 }
 .wizard__top { display: flex; align-items: center; gap: 10px; }
@@ -1167,9 +1163,10 @@
   .wizard__dots { order: 3; width: 100%; justify-content: space-between; }
   .wizard__dot { width: 28px; height: 28px; font-size: .66rem; }
   .wizard__back { padding: 0 10px; }
-  .swatch-row { align-items: flex-start; }
-  .swatch-row__label { width: 52px; padding-top: 11px; }
-  .swatch { width: 36px; height: 36px; }
+  .swatch-row { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .swatch-row__label { width: auto; padding-top: 0; }
+  .swatches { flex-wrap: nowrap; gap: 4px; }
+  .swatch { width: 34px; height: 34px; }
   .cert-promo { flex-wrap: wrap; }
   .cert-promo__text { flex: 1 1 calc(100% - 56px); }
   .cert-promo .btn { flex: 1 1 100%; }
