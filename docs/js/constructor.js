@@ -584,7 +584,6 @@ function resetOrderCard() {
   if (dom.orderPreviewImg) dom.orderPreviewImg.removeAttribute('src');
   if (dom.orderShare) dom.orderShare.hidden = true;
   if (dom.orderDownload) dom.orderDownload.hidden = true;
-  if (dom.orderDownloadAlt) dom.orderDownloadAlt.hidden = true;
 }
 
 function setupOrderActions(order, blob) {
@@ -606,22 +605,14 @@ function setupOrderActions(order, blob) {
 
   if (dom.orderPreviewImg) dom.orderPreviewImg.src = cardUrl;
   if (dom.orderPreview) dom.orderPreview.hidden = false;
+  // «Поделиться файлом» — только если браузер умеет, «Скачать визитку» доступна всегда
   if (dom.orderShare) dom.orderShare.hidden = !files;
   if (dom.orderDownload) {
     dom.orderDownload.href = cardUrl;
     dom.orderDownload.download = cardFile.name;
-    dom.orderDownload.hidden = Boolean(files); // fallback-кнопка, если «Поделиться» недоступно
+    dom.orderDownload.hidden = false;
   }
-  if (dom.orderDownloadAlt) {
-    dom.orderDownloadAlt.href = cardUrl;
-    dom.orderDownloadAlt.download = cardFile.name;
-    dom.orderDownloadAlt.hidden = !files;
-  }
-  if (files) {
-    dom.orderCopyStatus.textContent = 'Карточка готова. Нажмите «Отправить карточку» и выберите MAX или Telegram.';
-  } else {
-    dom.orderCopyStatus.textContent = 'Браузер не умеет делиться файлами: скачайте карточку и отправьте её в MAX или Telegram. Текст заказа уже скопирован.';
-  }
+  dom.orderCopyStatus.textContent = 'Текст заказа готов. Нажмите «Отправить в Telegram» или «Написать в MAX» — останется вставить его в чат.';
   dom.orderCopyStatus.classList.remove('is-error');
 }
 
@@ -641,9 +632,9 @@ async function openOrderModal(order) {
 
   const ok = await copyText(lastOrderText);
   if (ok) {
-    dom.orderCopyStatus.textContent = 'Текст заказа уже скопирован — вставьте его в чат MAX или Telegram.';
+    dom.orderCopyStatus.textContent = 'Текст заказа уже скопирован. Нажмите «Отправить в Telegram» или «Написать в MAX» — останется вставить его в чат.';
   } else {
-    dom.orderCopyStatus.textContent = 'Скопируйте текст кнопкой ниже и отправьте его в MAX или Telegram.';
+    dom.orderCopyStatus.textContent = 'Нажмите «Написать в MAX» или «Отправить в Telegram» — текст заказа подставится или скопируется автоматически.';
     dom.orderCopyStatus.classList.add('is-error');
   }
 
@@ -745,7 +736,6 @@ export function initConstructor() {
   dom.orderTelegram = document.getElementById('order-telegram');
   dom.orderShare = document.getElementById('order-share');
   dom.orderDownload = document.getElementById('order-download');
-  dom.orderDownloadAlt = document.getElementById('order-download-alt');
   dom.orderPreview = document.getElementById('order-preview');
   dom.orderPreviewImg = document.getElementById('order-preview-img');
   dom.wizardBack = document.getElementById('wizard-back');
@@ -899,9 +889,10 @@ export function initConstructor() {
     e.preventDefault();
     const ok = await copyText(lastOrderText);
     dom.orderCopyStatus.textContent = ok
-      ? 'Текст заказа скопирован — вставьте его в чат с Еленой в MAX.'
-      : 'Скопируйте текст кнопкой ниже и вставьте его в чат с Еленой в MAX.';
+      ? 'Текст заказа скопирован — нажмите «Вставить» в чате.'
+      : 'Не удалось скопировать автоматически — нажмите «Скопировать текст» и вставьте в чат MAX.';
     dom.orderCopyStatus.classList.toggle('is-error', !ok);
+    if (ok) showToast('Текст заказа скопирован — нажмите «Вставить» в чате');
     window.location.href = CONFIG.maxUrl;
   });
   dom.orderCopy.addEventListener('click', async () => {

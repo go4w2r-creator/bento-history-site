@@ -484,6 +484,26 @@
 }
 .order-card__hint.is-error { background: #F7E5DF; color: var(--danger); }
 .order-card__actions { display: grid; gap: 8px; margin-top: 2px; }
+.order-card__secondary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.order-card__secondary .btn {
+  flex: 1 1 130px;
+  min-height: 40px;
+  padding: 0 .7rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: .76rem;
+  font-weight: 600;
+}
+.order-card__secondary .btn:hover { border-color: var(--line-strong); background: var(--cream-2); color: var(--ink); }
 .order-card__row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .order-card__row .btn { padding: 0 .7rem; }
 .order-card__foot {

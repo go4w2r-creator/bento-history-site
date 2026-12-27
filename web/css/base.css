@@ -140,6 +140,8 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--caramel-dark); font-weigh
 }
 .btn--primary:hover { background: var(--caramel-dark); transform: translateY(-1px); }
 
+.btn--dark { background: var(--ink); color: var(--cream); }
+.btn--dark:hover { background: #3D3632; transform: translateY(-1px); }
 .btn--ghost { border-color: var(--line-strong); color: var(--ink); }
 .btn--ghost:hover { border-color: var(--ink); background: rgba(255, 253, 249, .7); }
 

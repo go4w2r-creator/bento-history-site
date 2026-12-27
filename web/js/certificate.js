@@ -298,22 +298,16 @@ function applyCertActions(blob) {
 
   if (dom.previewImg) dom.previewImg.src = certUrl;
   if (dom.preview) dom.preview.hidden = false;
+  // «Поделиться файлом» — только если браузер умеет, «Скачать сертификат» доступна всегда
   if (dom.share) dom.share.hidden = !canShareFiles;
   if (dom.download) {
     dom.download.href = certUrl;
     dom.download.download = filename;
-    dom.download.hidden = canShareFiles;
-  }
-  if (dom.downloadAlt) {
-    dom.downloadAlt.href = certUrl;
-    dom.downloadAlt.download = filename;
-    dom.downloadAlt.hidden = !canShareFiles;
+    dom.download.hidden = false;
   }
   if (dom.status) {
     dom.status.classList.remove('is-error');
-    dom.status.textContent = canShareFiles
-      ? 'Открытка готова. Нажмите «Отправить открытку» и выберите чат с получателем.'
-      : 'Открытка готова: скачайте PNG и отправьте получателю.';
+    dom.status.textContent = 'Открытка готова. Нажмите «Отправить в Telegram» или «Написать в MAX» — останется вставить текст в чат.';
   }
 }
 
@@ -387,7 +381,6 @@ export function initCertificate() {
     status: document.getElementById('cert-status'),
     share: document.getElementById('cert-share'),
     download: document.getElementById('cert-download'),
-    downloadAlt: document.getElementById('cert-download-alt'),
     copy: document.getElementById('cert-copy'),
     max: document.getElementById('cert-max'),
     telegram: document.getElementById('cert-telegram'),
@@ -451,8 +444,14 @@ export function initCertificate() {
 
   dom.max?.addEventListener('click', async (e) => {
     e.preventDefault();
-    await copyText(certText());
-    showToast('Текст сертификата скопирован — вставьте его в чат MAX');
+    const ok = await copyText(certText());
+    if (dom.status) {
+      dom.status.classList.toggle('is-error', !ok);
+      dom.status.textContent = ok
+        ? 'Текст сертификата скопирован — нажмите «Вставить» в чате.'
+        : 'Не удалось скопировать автоматически — нажмите «Скопировать текст» и вставьте в чат MAX.';
+    }
+    if (ok) showToast('Текст сертификата скопирован — нажмите «Вставить» в чате');
     window.location.href = CONFIG.maxUrl;
   });
 }
