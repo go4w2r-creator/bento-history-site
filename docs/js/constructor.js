@@ -2,8 +2,21 @@
 import { CONFIG, escapeHtml, formatPrice, icon } from './config.js';
 import { CREAMS, EXTRAS, FILLINGS, FORMATS, SPONGES } from './data.js';
 import { fetchSlots, formatLongDate, monthTitle } from './slots.js';
+import { orderCardFilename, renderOrderCardBlob } from './order-card.js';
 
 const MAX_REF_BYTES = 8 * 1024 * 1024;
+const AUTO_ADVANCE_MS = 220;
+// Шаги визарда: 1 шаг на экране, 7-й — итоговая карточка «Ваш заказ»
+const WIZARD_STEPS = [
+  { id: 'format', name: 'Формат' },
+  { id: 'sponge', name: 'Бисквит' },
+  { id: 'cream', name: 'Крем' },
+  { id: 'filling', name: 'Начинка' },
+  { id: 'decor', name: 'Декор и дополнения' },
+  { id: 'date', name: 'Дата' },
+  { id: 'summary', name: 'Итог · Ваш заказ' },
+];
+const STEP_BY_ID = Object.fromEntries(WIZARD_STEPS.map((st, i) => [st.id, i]));
 const INSCRIPTION_MAX = 40;
 const STORAGE_KEY = 'bh_orders';
 const STEP_LABELS = {
@@ -23,6 +36,8 @@ const state = {
   inscription: '',
   referenceName: '',
   extras: new Set(),
+  step: 0,
+  visited: new Set([0]),
 };
 
 const today = new Date();
@@ -36,8 +51,15 @@ const cal = {
 };
 
 let refObjectUrl = null;
+let refFile = null;
 let lastOrderText = '';
+let lastOrder = null;
+let cardBlob = null;
+let cardFile = null;
+let cardUrl = null;
+let shareFiles = null;
 let toastTimer = null;
+let autoTimer = null;
 
 const dom = {};
 
@@ -147,6 +169,8 @@ function renderSummary() {
     .join('');
   dom.summaryTotal.textContent = formatPrice(calcTotal());
 
+  if (dom.wizardToSummary) dom.wizardToSummary.disabled = !state.date;
+
   // мобильная плашка в конструкторе
   if (dom.builderBarTotal) dom.builderBarTotal.textContent = formatPrice(calcTotal());
   if (dom.builderBarHint) {
@@ -194,6 +218,7 @@ function renderReferencePreview() {
 function resetReference() {
   if (refObjectUrl) URL.revokeObjectURL(refObjectUrl);
   refObjectUrl = null;
+  refFile = null;
   state.referenceName = '';
   if (dom.refInput) dom.refInput.value = '';
   renderReferencePreview();
@@ -266,6 +291,83 @@ function selectDate(iso) {
   clearStepInvalid('date');
   renderCalendar();
   renderSummary();
+  if (state.step === STEP_BY_ID.date) scheduleAdvance(STEP_BY_ID.date);
+}
+
+// ---------- Пошаговый визард ----------
+function scrollToBuilder() {
+  const section = document.getElementById('constructor');
+  if (!section) return;
+  const top = section.getBoundingClientRect().top + window.scrollY - 78;
+  window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
+
+function stepSelected(id) {
+  if (id === 'format') return Boolean(byId(FORMATS, state.format));
+  if (id === 'sponge') return Boolean(byId(SPONGES, state.sponge));
+  if (id === 'cream') return Boolean(byId(CREAMS, state.cream));
+  if (id === 'filling') return Boolean(byId(FILLINGS, state.filling));
+  if (id === 'date') return Boolean(state.date);
+  return true; // decor и summary необязательны/итог
+}
+
+function renderWizardDots() {
+  if (!dom.wizardDots) return;
+  dom.wizardDots.innerHTML = WIZARD_STEPS.map((st, i) => {
+    const current = i === state.step;
+    const visited = state.visited.has(i);
+    const done = visited && !current;
+    const disabled = !visited && i > state.step;
+    const cls = ['wizard__dot'];
+    if (current) cls.push('is-current');
+    else if (done) cls.push('is-done');
+    return `<button class="${cls.join(' ')}" type="button" data-wizard-dot="${i}"
+      aria-label="Шаг ${i + 1}: ${escapeHtml(st.name)}" aria-current="${current ? 'step' : 'false'}"
+      ${disabled ? 'disabled' : ''}>${i + 1}</button>`;
+  }).join('');
+}
+
+function showStep(index, { scroll = true } = {}) {
+  const idx = Math.max(0, Math.min(WIZARD_STEPS.length - 1, index));
+  clearTimeout(autoTimer);
+  state.step = idx;
+  state.visited.add(idx);
+  const cur = WIZARD_STEPS[idx];
+  dom.form.querySelectorAll('[data-step]').forEach((el) => {
+    el.hidden = el.dataset.step !== cur.id;
+  });
+  if (dom.wizardCount) dom.wizardCount.textContent = `Шаг ${idx + 1} из ${WIZARD_STEPS.length}`;
+  if (dom.wizardName) dom.wizardName.textContent = cur.name;
+  if (dom.wizardFill) dom.wizardFill.style.width = `${((idx + 1) / WIZARD_STEPS.length) * 100}%`;
+  if (dom.wizardBack) dom.wizardBack.disabled = idx === 0;
+  if (dom.builderBarNext) dom.builderBarNext.textContent = idx === WIZARD_STEPS.length - 1 ? 'Оформить' : 'Далее →';
+  renderWizardDots();
+  if (cur.id === 'summary') renderSummary();
+  if (scroll) scrollToBuilder();
+}
+
+function scheduleAdvance(fromStep) {
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => {
+    if (state.step !== fromStep) return;
+    if (!stepSelected(WIZARD_STEPS[fromStep].id)) return;
+    showStep(fromStep + 1);
+  }, AUTO_ADVANCE_MS);
+}
+
+function goNext() {
+  const cur = WIZARD_STEPS[state.step];
+  if (!stepSelected(cur.id)) {
+    const el = dom.form.querySelector(`[data-step="${cur.id}"]`);
+    el?.classList.add('is-invalid');
+    if (dom.error) {
+      dom.error.hidden = false;
+      dom.error.textContent = `Сначала выберите: ${STEP_LABELS[cur.id] || cur.name.toLowerCase()}.`;
+    }
+    return;
+  }
+  if (state.step < WIZARD_STEPS.length - 1) showStep(state.step + 1);
+  else dom.form.requestSubmit();
 }
 
 // ---------- Визитка заказа ----------
@@ -372,8 +474,71 @@ function renderOrderCard(order, text) {
   return text;
 }
 
+function loadRefImage() {
+  if (!refObjectUrl) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = refObjectUrl;
+  });
+}
+
+function resetOrderCard() {
+  if (cardUrl) URL.revokeObjectURL(cardUrl);
+  cardUrl = null;
+  cardBlob = null;
+  cardFile = null;
+  shareFiles = null;
+  if (dom.orderPreview) dom.orderPreview.hidden = true;
+  if (dom.orderPreviewImg) dom.orderPreviewImg.removeAttribute('src');
+  if (dom.orderShare) dom.orderShare.hidden = true;
+  if (dom.orderDownload) dom.orderDownload.hidden = true;
+  if (dom.orderDownloadAlt) dom.orderDownloadAlt.hidden = true;
+}
+
+function setupOrderActions(order, blob) {
+  if (cardUrl) URL.revokeObjectURL(cardUrl);
+  cardBlob = blob;
+  cardUrl = URL.createObjectURL(blob);
+  cardFile = new File([blob], orderCardFilename(order), { type: 'image/png' });
+
+  // navigator.share с файлами: [карточка] или [карточка, референс]
+  const canShareApi = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
+  let files = null;
+  if (canShareApi) {
+    const candidates = refFile ? [[cardFile, refFile], [cardFile]] : [[cardFile]];
+    files = candidates.find((list) => {
+      try { return navigator.canShare({ files: list }); } catch { return false; }
+    }) || null;
+  }
+  shareFiles = files;
+
+  if (dom.orderPreviewImg) dom.orderPreviewImg.src = cardUrl;
+  if (dom.orderPreview) dom.orderPreview.hidden = false;
+  if (dom.orderShare) dom.orderShare.hidden = !files;
+  if (dom.orderDownload) {
+    dom.orderDownload.href = cardUrl;
+    dom.orderDownload.download = cardFile.name;
+    dom.orderDownload.hidden = Boolean(files); // fallback-кнопка, если «Поделиться» недоступно
+  }
+  if (dom.orderDownloadAlt) {
+    dom.orderDownloadAlt.href = cardUrl;
+    dom.orderDownloadAlt.download = cardFile.name;
+    dom.orderDownloadAlt.hidden = !files;
+  }
+  if (files) {
+    dom.orderCopyStatus.textContent = 'Карточка готова. Нажмите «Отправить карточку» и выберите MAX или Telegram.';
+  } else {
+    dom.orderCopyStatus.textContent = 'Браузер не умеет делиться файлами: скачайте карточку и отправьте её в MAX или Telegram. Текст заказа уже скопирован.';
+  }
+  dom.orderCopyStatus.classList.remove('is-error');
+}
+
 async function openOrderModal(order) {
+  lastOrder = order;
   lastOrderText = buildOrderText(order);
+  resetOrderCard();
   renderOrderCard(order, lastOrderText);
   // Telegram: личный чат Елены с уже подставленным текстом заказа
   if (dom.orderTelegram) {
@@ -391,6 +556,16 @@ async function openOrderModal(order) {
     dom.orderCopyStatus.textContent = 'Скопируйте текст кнопкой ниже и отправьте его в MAX или Telegram.';
     dom.orderCopyStatus.classList.add('is-error');
   }
+
+  // PNG-карточка заказа (canvas) для «Поделиться» или скачивания
+  try {
+    const refImage = await loadRefImage();
+    const blob = await renderOrderCardBlob(order, { refImage });
+    if (!dom.orderModal.hidden && lastOrder === order) setupOrderActions(order, blob);
+  } catch {
+    dom.orderCopyStatus.textContent = 'Не удалось собрать карточку — отправьте текст заказа в MAX или Telegram.';
+    dom.orderCopyStatus.classList.add('is-error');
+  }
 }
 
 function closeOrderModal() {
@@ -398,6 +573,7 @@ function closeOrderModal() {
   dom.orderModal.classList.remove('is-open');
   dom.orderModal.hidden = true;
   document.body.classList.remove('is-locked');
+  resetOrderCard();
   dom.submit?.focus({ preventScroll: true });
 }
 
@@ -419,10 +595,8 @@ function onSubmit(e) {
   if (missing.length) {
     missing.forEach((step) => dom.form.querySelector(`[data-step="${step}"]`)?.classList.add('is-invalid'));
     dom.error.hidden = false;
-    dom.error.textContent = `Осталось выбрать: ${missing.map((m) => STEP_LABELS[m]).join(', ')}. Шаги подсвечены выше.`;
-    const first = dom.form.querySelector(`[data-step="${missing[0]}"]`);
-    first?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
-    first?.querySelector('input:not([disabled])')?.focus({ preventScroll: true });
+    dom.error.textContent = `Осталось выбрать: ${missing.map((m) => STEP_LABELS[m]).join(', ')}.`;
+    showStep(STEP_BY_ID[missing[0]] ?? 0);
     return;
   }
   dom.error.hidden = true;
@@ -441,6 +615,7 @@ export function selectFormat(id) {
   clearStepInvalid('format');
   syncSelections();
   renderSummary();
+  showStep(STEP_BY_ID.sponge);
 }
 
 // ---------- Инициализация ----------
@@ -478,6 +653,18 @@ export function initConstructor() {
   dom.orderCopyStatus = document.getElementById('order-copy-status');
   dom.orderMax = document.getElementById('order-max');
   dom.orderTelegram = document.getElementById('order-telegram');
+  dom.orderShare = document.getElementById('order-share');
+  dom.orderDownload = document.getElementById('order-download');
+  dom.orderDownloadAlt = document.getElementById('order-download-alt');
+  dom.orderPreview = document.getElementById('order-preview');
+  dom.orderPreviewImg = document.getElementById('order-preview-img');
+  dom.wizardBack = document.getElementById('wizard-back');
+  dom.wizardCount = document.getElementById('wizard-count');
+  dom.wizardName = document.getElementById('wizard-name');
+  dom.wizardDots = document.getElementById('wizard-dots');
+  dom.wizardFill = document.getElementById('wizard-fill');
+  dom.wizardToSummary = document.getElementById('wizard-to-summary');
+  dom.builderBarNext = document.getElementById('builder-bar-next');
 
   dom.formatOptions.innerHTML = FORMATS.map(formatOption).join('');
   dom.spongeOptions.innerHTML = SPONGES.map((s) => choiceOption(s, 'sponge')).join('');
@@ -506,6 +693,10 @@ export function initConstructor() {
     if (t.type === 'radio') clearStepInvalid(t.name);
     syncSelections();
     renderSummary();
+    // Одиночный выбор (формат/бисквит/крем/начинка) — плавный автопереход
+    if (t.type === 'radio' && t.name in STEP_BY_ID && t.name !== 'date') {
+      scheduleAdvance(STEP_BY_ID[t.name]);
+    }
   });
 
   // Надпись
@@ -532,6 +723,7 @@ export function initConstructor() {
     }
     if (refObjectUrl) URL.revokeObjectURL(refObjectUrl);
     refObjectUrl = URL.createObjectURL(file);
+    refFile = file;
     state.referenceName = file.name;
     renderReferencePreview();
     renderSummary();
@@ -590,6 +782,66 @@ export function initConstructor() {
     if (ok) showToast('Текст заказа скопирован');
   });
 
+  // Визард: назад, точки шагов, кнопки «Далее»/«Пропустить»
+  dom.wizardBack?.addEventListener('click', () => {
+    if (state.step > 0) showStep(state.step - 1);
+  });
+  dom.wizardDots?.addEventListener('click', (e) => {
+    const dot = e.target.closest('[data-wizard-dot]');
+    if (!dot || dot.disabled) return;
+    const idx = Number(dot.dataset.wizardDot);
+    if (Number.isInteger(idx) && state.visited.has(idx)) showStep(idx);
+  });
+  dom.form.addEventListener('click', (e) => {
+    const next = e.target.closest('[data-wizard-next]');
+    if (next) {
+      const target = STEP_BY_ID[next.dataset.wizardNext];
+      if (target !== undefined) {
+        if (target > state.step && !stepSelected(WIZARD_STEPS[state.step].id)) {
+          goNext();
+        } else {
+          clearTimeout(autoTimer);
+          showStep(target);
+        }
+      }
+      return;
+    }
+    if (e.target.closest('[data-wizard-skip]')) {
+      showStep(STEP_BY_ID.date);
+    }
+  });
+  dom.builderBarNext?.addEventListener('click', goNext);
+
+  // Поделиться PNG-карточкой через системное меню (MAX / Telegram и др.)
+  dom.orderShare?.addEventListener('click', async () => {
+    if (!shareFiles || !shareFiles.length) return;
+    const payload = { title: 'Заказ Bento_history', text: lastOrderText };
+    const tryShare = async (files) => {
+      await navigator.share({ ...payload, files });
+    };
+    try {
+      await tryShare(shareFiles);
+      dom.orderCopyStatus.textContent = 'Карточка отправлена. Елена получит заказ в выбранном чате.';
+      dom.orderCopyStatus.classList.remove('is-error');
+    } catch (err) {
+      if (err && err.name === 'AbortError') return; // пользователь закрыл меню
+      // С референсом не получилось — пробуем только карточку
+      if (shareFiles.length > 1) {
+        try {
+          await tryShare([cardFile]);
+          dom.orderCopyStatus.textContent = 'Карточка отправлена. Референс пришлите отдельным сообщением.';
+          dom.orderCopyStatus.classList.remove('is-error');
+          return;
+        } catch (err2) {
+          if (err2 && err2.name === 'AbortError') return;
+        }
+      }
+      dom.orderCopyStatus.textContent = 'Не удалось открыть «Поделиться» — скачайте PNG или отправьте текст в MAX / Telegram.';
+      dom.orderCopyStatus.classList.add('is-error');
+    }
+  });
+
+  showStep(0, { scroll: false });
   renderSummary();
   loadMonth();
 }

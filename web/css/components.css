@@ -465,6 +465,14 @@
   color: var(--caramel-dark);
   line-height: 1;
 }
+.order-card__preview {
+  margin: 2px 0 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--cream-2);
+}
+.order-card__preview img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .order-card__hint {
   padding: 10px 12px;
   border-radius: 14px;

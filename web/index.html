@@ -206,12 +206,24 @@
         <div class="section-head reveal">
           <p class="eyebrow">Конструктор</p>
           <h2 id="builder-title">Соберите свой <em>бенто</em></h2>
-          <p class="section-lead">Шесть простых шагов — и у вас готовая визитка заказа. Её можно сразу отправить Елене в MAX или Telegram: она подтвердит дату и детали.</p>
+          <p class="section-lead">Семь простых шагов — и у вас готовая карточка заказа. Её можно сразу отправить Елене в MAX или Telegram: она подтвердит дату и детали.</p>
         </div>
 
         <form class="builder__layout" id="builder-form" novalidate>
+          <div class="wizard__bar">
+            <div class="wizard__top">
+              <button class="wizard__back" type="button" id="wizard-back">← Назад</button>
+              <div class="wizard__meta">
+                <span class="wizard__count" id="wizard-count">Шаг 1 из 7</span>
+                <strong class="wizard__name" id="wizard-name">Формат</strong>
+              </div>
+              <div class="wizard__dots" id="wizard-dots" role="group" aria-label="Шаги конструктора"></div>
+            </div>
+            <div class="wizard__track" aria-hidden="true"><span id="wizard-fill"></span></div>
+            <p class="builder__error" id="builder-error" role="alert" hidden></p>
+          </div>
           <div class="builder__steps">
-            <fieldset class="step reveal" data-step="format">
+            <fieldset class="step" data-step="format">
               <legend class="step__head">
                 <span class="step__num">01</span>
                 <span class="step__title">Формат</span>
@@ -220,7 +232,7 @@
               <div class="option-grid option-grid--formats" id="format-options"></div>
             </fieldset>
 
-            <fieldset class="step reveal" data-step="sponge">
+            <fieldset class="step" data-step="sponge">
               <legend class="step__head">
                 <span class="step__num">02</span>
                 <span class="step__title">Бисквит</span>
@@ -229,7 +241,7 @@
               <div class="option-grid option-grid--fillings" id="sponge-options"></div>
             </fieldset>
 
-            <fieldset class="step reveal" data-step="cream">
+            <fieldset class="step" data-step="cream">
               <legend class="step__head">
                 <span class="step__num">03</span>
                 <span class="step__title">Крем</span>
@@ -238,7 +250,7 @@
               <div class="option-grid" id="cream-options"></div>
             </fieldset>
 
-            <fieldset class="step reveal" data-step="filling">
+            <fieldset class="step" data-step="filling">
               <legend class="step__head">
                 <span class="step__num">04</span>
                 <span class="step__title">Начинка</span>
@@ -247,7 +259,7 @@
               <div class="option-grid option-grid--fillings" id="filling-options"></div>
             </fieldset>
 
-            <fieldset class="step reveal" data-step="decor">
+            <fieldset class="step" data-step="decor">
               <legend class="step__head">
                 <span class="step__num">05</span>
                 <span class="step__title">Декор и дополнения</span>
@@ -283,9 +295,14 @@
                 <span class="decor-block__title">Дополнить заказ</span>
                 <div class="option-grid option-grid--extras" id="extras-options"></div>
               </div>
+
+              <div class="step__nav">
+                <button class="btn btn--primary" type="button" data-wizard-next="date">Выбрать дату →</button>
+                <button class="btn btn--ghost" type="button" data-wizard-skip>Пропустить</button>
+              </div>
             </fieldset>
 
-            <fieldset class="step reveal" data-step="date">
+            <fieldset class="step" data-step="date">
               <legend class="step__head">
                 <span class="step__num">06</span>
                 <span class="step__title">Дата</span>
@@ -309,22 +326,24 @@
                 </p>
                 <p class="calendar__selected" id="cal-selected" aria-live="polite">Дата пока не выбрана</p>
               </div>
-            </fieldset>
-          </div>
-
-          <aside class="builder__summary" aria-label="Ваш заказ">
-            <div class="summary-card">
-              <p class="summary-card__title">Ваш заказ</p>
-              <div class="summary-card__rows" id="summary-rows"></div>
-              <div class="summary-card__total">
-                <span>Итого</span>
-                <strong id="summary-total">1 500 ₽</strong>
+              <div class="step__nav">
+                <button class="btn btn--primary" type="button" id="wizard-to-summary" data-wizard-next="summary" disabled>К итогу →</button>
               </div>
-              <p class="builder__error" id="builder-error" role="alert" hidden></p>
-              <button class="btn btn--primary btn--block" type="submit" id="builder-submit">Оформить заказ</button>
-              <p class="summary-card__note">Оплата и способ получения — после подтверждения заказа Еленой. Визитка заказа с номером откроется сразу.</p>
-            </div>
-          </aside>
+            </fieldset>
+
+            <section class="step step--summary" data-step="summary" aria-label="Ваш заказ" hidden>
+              <div class="summary-card">
+                <p class="summary-card__title">Ваш заказ</p>
+                <div class="summary-card__rows" id="summary-rows"></div>
+                <div class="summary-card__total">
+                  <span>Итого</span>
+                  <strong id="summary-total">1 500 ₽</strong>
+                </div>
+                <button class="btn btn--primary btn--block" type="submit" id="builder-submit">Оформить заказ</button>
+                <p class="summary-card__note">Оплата и способ получения — после подтверждения заказа Еленой. Визитка заказа с номером откроется сразу.</p>
+              </div>
+            </section>
+          </div>
         </form>
       </div>
     </section>
@@ -432,7 +451,7 @@
       <span class="builder-bar__total" id="builder-bar-total">1 500 ₽</span>
       <span class="builder-bar__hint" id="builder-bar-hint">Осталось выбрать: бисквит, крем, начинку, дату</span>
     </div>
-    <button class="btn btn--primary" type="submit" form="builder-form">Оформить</button>
+    <button class="btn btn--primary" type="button" id="builder-bar-next">Далее →</button>
   </div>
 
   <!-- ===== Лайтбокс ===== -->
@@ -469,11 +488,17 @@
         <span>Итого</span>
         <strong id="order-total"></strong>
       </div>
+      <figure class="order-card__preview" id="order-preview" hidden>
+        <img id="order-preview-img" alt="Карточка заказа Bento_history" width="1080" height="1350" loading="lazy" decoding="async">
+      </figure>
       <p class="order-card__hint" id="order-copy-status" aria-live="polite">Копируем текст заказа…</p>
       <div class="order-card__actions">
-        <a class="btn btn--primary btn--block" id="order-max" href="https://max.ru/u/f9LHodD0cOL2_KRAy_2PGE5l8AlgdNVjkbwATxlfwxLDPVFBfDryxAQCSeY">Открыть MAX и отправить</a>
+        <button class="btn btn--primary btn--block" type="button" id="order-share" hidden>Отправить карточку в MAX / Telegram</button>
+        <a class="btn btn--primary btn--block" id="order-download" href="#" download hidden>Скачать карточку (PNG)</a>
         <div class="order-card__row">
           <button class="btn btn--ghost btn--sm" type="button" id="order-copy">Скопировать текст</button>
+          <a class="btn btn--ghost btn--sm" id="order-download-alt" href="#" download hidden>Скачать PNG</a>
+          <a class="btn btn--ghost btn--sm" id="order-max" href="https://max.ru/u/f9LHodD0cOL2_KRAy_2PGE5l8AlgdNVjkbwATxlfwxLDPVFBfDryxAQCSeY">MAX</a>
           <a class="btn btn--ghost btn--sm" id="order-telegram" href="https://t.me/lenashakhray" target="_blank" rel="noopener" data-link="telegram">Telegram</a>
         </div>
       </div>
