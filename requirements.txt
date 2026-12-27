@@ -1,0 +1,2 @@
+# Python-зависимости медиа-пайплайна (scripts/process_media.py)
+Pillow>=10.0

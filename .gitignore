@@ -1,0 +1,28 @@
+# Зависимости
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Сборка фронтенда
+web/dist/
+
+# Секреты
+.env
+.env.*
+!.env.example
+
+# Боевые данные и бэкапы
+data/*.db
+data/*.sqlite*
+data/backups/
+*.bak
+
+# Исходники и сгенерированное медиа (в git только заглушки и README)
+raw_screens/**
+!raw_screens/README.md
+!raw_screens/.gitkeep
+!raw_screens/*/.gitkeep
+public/media/**
+!public/media/.gitkeep
+public/uploads/**
