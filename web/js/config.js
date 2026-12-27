@@ -7,7 +7,8 @@ export const CONFIG = Object.freeze({
   maxUrl: 'https://max.ru/',
   telegramUrl: 'https://t.me/bento_history',
   telegramHandle: '@bento_history',
-  apiBase: '/api',
+  // На GitHub Pages (демо без бэкенда) API относительный, чтобы не стучаться в корень домена
+  apiBase: typeof location !== 'undefined' && /\.github\.io$/i.test(location.hostname) ? './api' : '/api',
   mediaManifest: 'media/manifest.json',
   iconSprite: 'assets/icons.svg',
   orderPrefix: 'BH',

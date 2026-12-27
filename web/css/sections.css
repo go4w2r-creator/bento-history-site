@@ -168,6 +168,17 @@
   background: radial-gradient(circle, rgba(255, 249, 240, .5), transparent 68%);
   pointer-events: none;
 }
+.about__photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px 22px 22px 64px;
+  background: rgba(255, 249, 240, .35);
+  box-shadow: 0 16px 30px -24px rgba(74, 50, 35, .7);
+}
+.about__photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 28%; }
+.about__card.has-photo { background: linear-gradient(155deg, #F3E6DA 0%, #E2C4AC 100%); }
+.about__card.has-photo .about__monogram { display: none; }
 .about__monogram {
   font-family: var(--font-display);
   font-style: italic;
@@ -438,7 +449,14 @@
   gap: 9px;
   padding: 9px 10px;
 }
-.option--choice .option__badge { position: static; flex: none; align-self: flex-start; }
+/* Бейдж «Хит» и др. — в верхнем углу карточки, чтобы не сжимать название на 360px */
+.option--choice .option__badge {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  z-index: 1;
+  box-shadow: 0 4px 10px -6px rgba(74, 50, 35, .5);
+}
 
 .option--extra {
   align-items: center;

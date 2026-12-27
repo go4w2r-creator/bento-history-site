@@ -39,6 +39,9 @@ CATEGORIES = [
 ]
 UNSORTED = "_unsorted"
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+# Служебные префиксы имени: hero_ -> hero:true (кадр для первого экрана),
+# about_ -> about:true (фото в блок «О кондитере»); префикс в title не попадает.
+FLAG_PREFIXES = ("hero_", "about_")
 
 # Итоговые форматы: соотношение сторон -> (ширина кадра, ширина миниатюры)
 RATIOS = {"4x5": ((4, 5), 1080, 480), "1x1": ((1, 1), 1080, 480)}
@@ -82,6 +85,20 @@ def slugify(stem: str) -> str:
     text = "".join(_TR.get(ch, ch) for ch in stem.lower())
     text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
     return text or "photo"
+
+
+def split_flags(stem: str) -> tuple[str, set[str]]:
+    """«hero_Любовь» -> («Любовь», {"hero"})."""
+    flags: set[str] = set()
+    while True:
+        low = stem.lower()
+        for prefix in FLAG_PREFIXES:
+            if low.startswith(prefix) and len(stem) > len(prefix):
+                flags.add(prefix[:-1])
+                stem = stem[len(prefix):]
+                break
+        else:
+            return stem, flags
 
 
 def _longest_run(flags: list[bool], max_gap: int) -> tuple[int, int] | None:
@@ -302,11 +319,12 @@ def process_file(
     ratios: list[str],
     trim_mode: str,
     grade: bool,
+    title_stem: str | None = None,
 ) -> dict:
     """Обрабатывает один исходник, возвращает запись manifest (без id/source)."""
     img = open_image(path)
     clean, trim_status = trim_social_ui(img, trim_mode)
-    title = re.sub(r"\s+", " ", path.stem.replace("_", " ")).strip()
+    title = re.sub(r"\s+", " ", (title_stem or path.stem).replace("_", " ")).strip()
     variants: dict[str, dict] = {}
     for key in ratios:
         (rw, rh), full_w, thumb_w = RATIOS[key]
@@ -399,14 +417,16 @@ def main(argv: list[str] | None = None) -> int:
         source = _rel_to_root(path)
         category = resolve_category(path, src, args.category)
         existing = by_source.get(source)
+        clean_stem, flags = split_flags(path.stem)
 
         if existing and not args.force:
-            if all((out_root / v["src"].removeprefix("media/")).exists() for v in existing["variants"].values()):
+            flags_same = all(bool(existing.get(f)) == (f in flags) for f in ("hero", "about"))
+            if flags_same and all((out_root / v["src"].removeprefix("media/")).exists() for v in existing["variants"].values()):
                 skipped += 1
                 continue
 
         # id = <категория>/<slug>; при смене категории или коллизии — новый slug
-        base_slug = slugify(path.stem)
+        base_slug = slugify(clean_stem)
         if existing and existing.get("category") == category:
             item_id = existing["id"]
         else:
@@ -421,7 +441,9 @@ def main(argv: list[str] | None = None) -> int:
         cat_dir.mkdir(parents=True, exist_ok=True)
         try:
             entry = process_file(
-                path, category, slug, cat_dir, ratios, args.trim, not args.no_color
+                path, category, slug, cat_dir, ratios,
+                "off" if flags else args.trim,  # hero_/about_ — заведомо чистые фото
+                not args.no_color, title_stem=clean_stem,
             )
         except (UnidentifiedImageError, OSError, ValueError) as exc:
             errors.append(f"{source}: {exc}")
@@ -443,6 +465,7 @@ def main(argv: list[str] | None = None) -> int:
             "category": category,
             "published": category != UNSORTED,
             "source": source,
+            **{f: True for f in sorted(flags)},
             **entry,
         }
         manifest["items"].append(item)

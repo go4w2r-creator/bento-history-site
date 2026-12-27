@@ -44,20 +44,43 @@ export function setHeroPhoto(items) {
   const order = ['bento_art', 'pp_bez_sahara', 'bento_min', 'bento_xl', 'cake_to_go', 'tiramisu'];
   const img = document.querySelector('[data-hero-photo]');
   if (!img) return;
-  for (const cat of order) {
-    const item = items.find((i) => i.category === cat && i.variants?.['4x5']);
-    if (!item) continue;
-    const v = item.variants['4x5'];
-    img.src = v.src;
-    img.srcset = `${v.thumb} ${v.thumbWidth}w, ${v.src} ${v.width}w`;
-    img.sizes = '(min-width: 900px) 460px, 92vw';
-    img.width = v.width;
-    img.height = v.height;
-    img.alt = `Бенто-торт Bento_history — ${item.title || 'работа кондитера'}`;
-    img.hidden = false;
-    img.closest('.hero__frame')?.classList.add('has-photo');
-    return;
-  }
+  // Приоритет — кадр с флагом hero:true в manifest (префикс hero_ у исходника),
+  // иначе первое фото из порядка категорий.
+  const candidates = [
+    items.find((i) => i.hero === true && i.variants?.['4x5']),
+    ...order.map((cat) => items.find((i) => i.category === cat && i.variants?.['4x5'])),
+  ].filter(Boolean);
+  const item = candidates[0];
+  if (!item) return;
+  const v = item.variants['4x5'];
+  img.src = v.src;
+  img.srcset = `${v.thumb} ${v.thumbWidth}w, ${v.src} ${v.width}w`;
+  img.sizes = '(min-width: 900px) 460px, 92vw';
+  img.width = v.width;
+  img.height = v.height;
+  img.alt = `Бенто-торт Bento_history — ${item.title || 'работа кондитера'}`;
+  img.hidden = false;
+  img.closest('.hero__frame')?.classList.add('has-photo');
+}
+
+export function setAboutPhoto(items) {
+  const wrap = document.querySelector('[data-about-photo]');
+  const img = wrap?.querySelector('img');
+  if (!wrap || !img) return;
+  // Фото кондитера — запись с флагом about:true (префикс about_ у исходника)
+  const item = items.find((i) => i.about === true && i.variants?.['4x5']);
+  if (!item) return;
+  const v = item.variants['4x5'];
+  img.src = v.src;
+  img.srcset = `${v.thumb} ${v.thumbWidth}w, ${v.src} ${v.width}w`;
+  img.sizes = '(min-width: 900px) 400px, 92vw';
+  img.width = v.width;
+  img.height = v.height;
+  img.alt = `Елена Шахрай, кондитер Bento_history${item.title ? ' — ' + item.title.toLowerCase() : ''}`;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  wrap.hidden = false;
+  wrap.closest('.about__card')?.classList.add('has-photo');
 }
 
 function renderFilters() {

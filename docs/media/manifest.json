@@ -1,0 +1,1467 @@
+{
+  "generatedAt": "2026-12-27T16:12:44+00:00",
+  "categories": [
+    "bento_min",
+    "bento_art",
+    "bento_xl",
+    "cake_to_go",
+    "tiramisu",
+    "pp_bez_sahara",
+    "reviews",
+    "process"
+  ],
+  "items": [
+    {
+      "id": "bento_art/bolshaya-semya",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Большая семья.jpg",
+      "title": "Большая семья",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/bolshaya-semya-4x5.webp",
+          "thumb": "media/bento_art/bolshaya-semya-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 151598
+        },
+        "1x1": {
+          "src": "media/bento_art/bolshaya-semya-1x1.webp",
+          "thumb": "media/bento_art/bolshaya-semya-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 123132
+        }
+      },
+      "processedAt": "2026-12-27T16:11:51+00:00"
+    },
+    {
+      "id": "bento_art/dva-kota-7-let",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Два кота, 7 лет.jpg",
+      "title": "Два кота, 7 лет",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/dva-kota-7-let-4x5.webp",
+          "thumb": "media/bento_art/dva-kota-7-let-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 141216
+        },
+        "1x1": {
+          "src": "media/bento_art/dva-kota-7-let-1x1.webp",
+          "thumb": "media/bento_art/dva-kota-7-let-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 118102
+        }
+      },
+      "processedAt": "2026-12-27T16:11:52+00:00"
+    },
+    {
+      "id": "bento_art/devochka-s-pchelkoy",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Девочка с пчёлкой.jpg",
+      "title": "Девочка с пчёлкой",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/devochka-s-pchelkoy-4x5.webp",
+          "thumb": "media/bento_art/devochka-s-pchelkoy-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 106536
+        },
+        "1x1": {
+          "src": "media/bento_art/devochka-s-pchelkoy-1x1.webp",
+          "thumb": "media/bento_art/devochka-s-pchelkoy-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 87456
+        }
+      },
+      "processedAt": "2026-12-27T16:11:53+00:00"
+    },
+    {
+      "id": "bento_art/devushka-za-stolom",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Девушка за столом.jpg",
+      "title": "Девушка за столом",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/devushka-za-stolom-4x5.webp",
+          "thumb": "media/bento_art/devushka-za-stolom-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 226684
+        },
+        "1x1": {
+          "src": "media/bento_art/devushka-za-stolom-1x1.webp",
+          "thumb": "media/bento_art/devushka-za-stolom-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 178878
+        }
+      },
+      "processedAt": "2026-12-27T16:11:54+00:00"
+    },
+    {
+      "id": "bento_art/devushka-u-stolika",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Девушка у столика.jpg",
+      "title": "Девушка у столика",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/devushka-u-stolika-4x5.webp",
+          "thumb": "media/bento_art/devushka-u-stolika-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 171948
+        },
+        "1x1": {
+          "src": "media/bento_art/devushka-u-stolika-1x1.webp",
+          "thumb": "media/bento_art/devushka-u-stolika-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 134806
+        }
+      },
+      "processedAt": "2026-12-27T16:11:55+00:00"
+    },
+    {
+      "id": "bento_art/edinorog-hello",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Единорог HELLO.jpg",
+      "title": "Единорог HELLO",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/edinorog-hello-4x5.webp",
+          "thumb": "media/bento_art/edinorog-hello-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 156818
+        },
+        "1x1": {
+          "src": "media/bento_art/edinorog-hello-1x1.webp",
+          "thumb": "media/bento_art/edinorog-hello-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 136562
+        }
+      },
+      "processedAt": "2026-12-27T16:11:56+00:00"
+    },
+    {
+      "id": "bento_art/kedy",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Кеды.jpg",
+      "title": "Кеды",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/kedy-4x5.webp",
+          "thumb": "media/bento_art/kedy-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 134916
+        },
+        "1x1": {
+          "src": "media/bento_art/kedy-1x1.webp",
+          "thumb": "media/bento_art/kedy-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 112828
+        }
+      },
+      "processedAt": "2026-12-27T16:11:57+00:00"
+    },
+    {
+      "id": "bento_art/kit-4-goda",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Кит, 4 года.jpg",
+      "title": "Кит, 4 года",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/kit-4-goda-4x5.webp",
+          "thumb": "media/bento_art/kit-4-goda-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 147358
+        },
+        "1x1": {
+          "src": "media/bento_art/kit-4-goda-1x1.webp",
+          "thumb": "media/bento_art/kit-4-goda-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 123480
+        }
+      },
+      "processedAt": "2026-12-27T16:11:59+00:00"
+    },
+    {
+      "id": "bento_art/plyazh",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Пляж.jpg",
+      "title": "Пляж",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/plyazh-4x5.webp",
+          "thumb": "media/bento_art/plyazh-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 126160
+        },
+        "1x1": {
+          "src": "media/bento_art/plyazh-1x1.webp",
+          "thumb": "media/bento_art/plyazh-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 106258
+        }
+      },
+      "processedAt": "2026-12-27T16:12:00+00:00"
+    },
+    {
+      "id": "bento_art/s-dnem-rozhdeniya-kiryusha",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/С днём рождения, Кирюша.jpg",
+      "title": "С днём рождения, Кирюша",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/s-dnem-rozhdeniya-kiryusha-4x5.webp",
+          "thumb": "media/bento_art/s-dnem-rozhdeniya-kiryusha-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 199220
+        },
+        "1x1": {
+          "src": "media/bento_art/s-dnem-rozhdeniya-kiryusha-1x1.webp",
+          "thumb": "media/bento_art/s-dnem-rozhdeniya-kiryusha-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 167976
+        }
+      },
+      "processedAt": "2026-12-27T16:12:01+00:00"
+    },
+    {
+      "id": "bento_art/serdtse-v-podarok",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Сердце в подарок.jpg",
+      "title": "Сердце в подарок",
+      "trim": "не скриншот",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/serdtse-v-podarok-4x5.webp",
+          "thumb": "media/bento_art/serdtse-v-podarok-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 52538
+        },
+        "1x1": {
+          "src": "media/bento_art/serdtse-v-podarok-1x1.webp",
+          "thumb": "media/bento_art/serdtse-v-podarok-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 44552
+        }
+      },
+      "processedAt": "2026-12-27T16:12:02+00:00"
+    },
+    {
+      "id": "bento_art/traktor-3-godika",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Трактор, 3 годика.jpg",
+      "title": "Трактор, 3 годика",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/traktor-3-godika-4x5.webp",
+          "thumb": "media/bento_art/traktor-3-godika-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 188424
+        },
+        "1x1": {
+          "src": "media/bento_art/traktor-3-godika-1x1.webp",
+          "thumb": "media/bento_art/traktor-3-godika-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 152634
+        }
+      },
+      "processedAt": "2026-12-27T16:12:03+00:00"
+    },
+    {
+      "id": "bento_art/tsvetochnaya-polyanka",
+      "category": "bento_art",
+      "published": true,
+      "source": "raw_screens/bento_art/Цветочная полянка.jpg",
+      "title": "Цветочная полянка",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_art/tsvetochnaya-polyanka-4x5.webp",
+          "thumb": "media/bento_art/tsvetochnaya-polyanka-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 106832
+        },
+        "1x1": {
+          "src": "media/bento_art/tsvetochnaya-polyanka-1x1.webp",
+          "thumb": "media/bento_art/tsvetochnaya-polyanka-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 89922
+        }
+      },
+      "processedAt": "2026-12-27T16:12:04+00:00"
+    },
+    {
+      "id": "bento_min/happy-birthday-shalfey",
+      "category": "bento_min",
+      "published": true,
+      "source": "raw_screens/bento_min/Happy Birthday, шалфей.jpg",
+      "title": "Happy Birthday, шалфей",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_min/happy-birthday-shalfey-4x5.webp",
+          "thumb": "media/bento_min/happy-birthday-shalfey-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 87072
+        },
+        "1x1": {
+          "src": "media/bento_min/happy-birthday-shalfey-1x1.webp",
+          "thumb": "media/bento_min/happy-birthday-shalfey-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 79516
+        }
+      },
+      "processedAt": "2026-12-27T16:12:05+00:00"
+    },
+    {
+      "id": "bento_min/lyubov",
+      "category": "bento_min",
+      "published": true,
+      "source": "raw_screens/bento_min/hero_Любовь.jpg",
+      "hero": true,
+      "title": "Любовь",
+      "trim": "выкл",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_min/lyubov-4x5.webp",
+          "thumb": "media/bento_min/lyubov-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 48900
+        },
+        "1x1": {
+          "src": "media/bento_min/lyubov-1x1.webp",
+          "thumb": "media/bento_min/lyubov-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 40996
+        }
+      },
+      "processedAt": "2026-12-27T16:12:06+00:00"
+    },
+    {
+      "id": "bento_min/vetochka-tsvetov",
+      "category": "bento_min",
+      "published": true,
+      "source": "raw_screens/bento_min/Веточка цветов.jpg",
+      "title": "Веточка цветов",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_min/vetochka-tsvetov-4x5.webp",
+          "thumb": "media/bento_min/vetochka-tsvetov-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 173728
+        },
+        "1x1": {
+          "src": "media/bento_min/vetochka-tsvetov-1x1.webp",
+          "thumb": "media/bento_min/vetochka-tsvetov-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 129954
+        }
+      },
+      "processedAt": "2026-12-27T16:12:07+00:00"
+    },
+    {
+      "id": "bento_min/lyubimoy-mame",
+      "category": "bento_min",
+      "published": true,
+      "source": "raw_screens/bento_min/Любимой маме.jpg",
+      "title": "Любимой маме",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_min/lyubimoy-mame-4x5.webp",
+          "thumb": "media/bento_min/lyubimoy-mame-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 272164
+        },
+        "1x1": {
+          "src": "media/bento_min/lyubimoy-mame-1x1.webp",
+          "thumb": "media/bento_min/lyubimoy-mame-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 209836
+        }
+      },
+      "processedAt": "2026-12-27T16:12:09+00:00"
+    },
+    {
+      "id": "bento_min/s-dnem-rozhdeniya-mamochka",
+      "category": "bento_min",
+      "published": true,
+      "source": "raw_screens/bento_min/С днём рождения, мамочка.jpg",
+      "title": "С днём рождения, мамочка",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_min/s-dnem-rozhdeniya-mamochka-4x5.webp",
+          "thumb": "media/bento_min/s-dnem-rozhdeniya-mamochka-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 207150
+        },
+        "1x1": {
+          "src": "media/bento_min/s-dnem-rozhdeniya-mamochka-1x1.webp",
+          "thumb": "media/bento_min/s-dnem-rozhdeniya-mamochka-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 154210
+        }
+      },
+      "processedAt": "2026-12-27T16:12:10+00:00"
+    },
+    {
+      "id": "bento_min/uzhe-ne-persik",
+      "category": "bento_min",
+      "published": true,
+      "source": "raw_screens/bento_min/Уже не персик.jpg",
+      "title": "Уже не персик",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_min/uzhe-ne-persik-4x5.webp",
+          "thumb": "media/bento_min/uzhe-ne-persik-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 86008
+        },
+        "1x1": {
+          "src": "media/bento_min/uzhe-ne-persik-1x1.webp",
+          "thumb": "media/bento_min/uzhe-ne-persik-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 65818
+        }
+      },
+      "processedAt": "2026-12-27T16:12:11+00:00"
+    },
+    {
+      "id": "bento_xl/belyy-s-yagodami",
+      "category": "bento_xl",
+      "published": true,
+      "source": "raw_screens/bento_xl/Белый с ягодами.jpg",
+      "title": "Белый с ягодами",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_xl/belyy-s-yagodami-4x5.webp",
+          "thumb": "media/bento_xl/belyy-s-yagodami-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 66814
+        },
+        "1x1": {
+          "src": "media/bento_xl/belyy-s-yagodami-1x1.webp",
+          "thumb": "media/bento_xl/belyy-s-yagodami-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 55572
+        }
+      },
+      "processedAt": "2026-12-27T16:12:12+00:00"
+    },
+    {
+      "id": "bento_xl/dvuhyarusnyy-s-vishney",
+      "category": "bento_xl",
+      "published": true,
+      "source": "raw_screens/bento_xl/Двухъярусный с вишней.jpg",
+      "title": "Двухъярусный с вишней",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_xl/dvuhyarusnyy-s-vishney-4x5.webp",
+          "thumb": "media/bento_xl/dvuhyarusnyy-s-vishney-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 135636
+        },
+        "1x1": {
+          "src": "media/bento_xl/dvuhyarusnyy-s-vishney-1x1.webp",
+          "thumb": "media/bento_xl/dvuhyarusnyy-s-vishney-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 108022
+        }
+      },
+      "processedAt": "2026-12-27T16:12:13+00:00"
+    },
+    {
+      "id": "bento_xl/klubnika-s-belym-kremom",
+      "category": "bento_xl",
+      "published": true,
+      "source": "raw_screens/bento_xl/Клубника с белым кремом.jpg",
+      "title": "Клубника с белым кремом",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_xl/klubnika-s-belym-kremom-4x5.webp",
+          "thumb": "media/bento_xl/klubnika-s-belym-kremom-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 118516
+        },
+        "1x1": {
+          "src": "media/bento_xl/klubnika-s-belym-kremom-1x1.webp",
+          "thumb": "media/bento_xl/klubnika-s-belym-kremom-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 94924
+        }
+      },
+      "processedAt": "2026-12-27T16:12:14+00:00"
+    },
+    {
+      "id": "bento_xl/klubnichnaya-polyana",
+      "category": "bento_xl",
+      "published": true,
+      "source": "raw_screens/bento_xl/Клубничная поляна.jpg",
+      "title": "Клубничная поляна",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_xl/klubnichnaya-polyana-4x5.webp",
+          "thumb": "media/bento_xl/klubnichnaya-polyana-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 159286
+        },
+        "1x1": {
+          "src": "media/bento_xl/klubnichnaya-polyana-1x1.webp",
+          "thumb": "media/bento_xl/klubnichnaya-polyana-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 137138
+        }
+      },
+      "processedAt": "2026-12-27T16:12:15+00:00"
+    },
+    {
+      "id": "bento_xl/razrez-s-klubnikoy",
+      "category": "bento_xl",
+      "published": true,
+      "source": "raw_screens/bento_xl/Разрез с клубникой.jpg",
+      "title": "Разрез с клубникой",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_xl/razrez-s-klubnikoy-4x5.webp",
+          "thumb": "media/bento_xl/razrez-s-klubnikoy-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 66630
+        },
+        "1x1": {
+          "src": "media/bento_xl/razrez-s-klubnikoy-1x1.webp",
+          "thumb": "media/bento_xl/razrez-s-klubnikoy-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 51746
+        }
+      },
+      "processedAt": "2026-12-27T16:12:16+00:00"
+    },
+    {
+      "id": "bento_xl/s-klubnikoy-i-foto",
+      "category": "bento_xl",
+      "published": true,
+      "source": "raw_screens/bento_xl/С клубникой и фото.jpg",
+      "title": "С клубникой и фото",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/bento_xl/s-klubnikoy-i-foto-4x5.webp",
+          "thumb": "media/bento_xl/s-klubnikoy-i-foto-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 83182
+        },
+        "1x1": {
+          "src": "media/bento_xl/s-klubnikoy-i-foto-1x1.webp",
+          "thumb": "media/bento_xl/s-klubnikoy-i-foto-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 74794
+        }
+      },
+      "processedAt": "2026-12-27T16:12:17+00:00"
+    },
+    {
+      "id": "cake_to_go/mini-nabor-6-sht",
+      "category": "cake_to_go",
+      "published": true,
+      "source": "raw_screens/cake_to_go/Мини-набор 6 шт.jpg",
+      "title": "Мини-набор 6 шт",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/cake_to_go/mini-nabor-6-sht-4x5.webp",
+          "thumb": "media/cake_to_go/mini-nabor-6-sht-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 254422
+        },
+        "1x1": {
+          "src": "media/cake_to_go/mini-nabor-6-sht-1x1.webp",
+          "thumb": "media/cake_to_go/mini-nabor-6-sht-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 215680
+        }
+      },
+      "processedAt": "2026-12-27T16:12:19+00:00"
+    },
+    {
+      "id": "process/elena-s-bento",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/about_Елена с бенто.jpg",
+      "about": true,
+      "title": "Елена с бенто",
+      "trim": "выкл",
+      "variants": {
+        "4x5": {
+          "src": "media/process/elena-s-bento-4x5.webp",
+          "thumb": "media/process/elena-s-bento-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 206144
+        },
+        "1x1": {
+          "src": "media/process/elena-s-bento-1x1.webp",
+          "thumb": "media/process/elena-s-bento-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 166050
+        }
+      },
+      "processedAt": "2026-12-27T16:12:20+00:00"
+    },
+    {
+      "id": "process/elena-s-tortom",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Елена с тортом.jpg",
+      "title": "Елена с тортом",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/process/elena-s-tortom-4x5.webp",
+          "thumb": "media/process/elena-s-tortom-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 330142
+        },
+        "1x1": {
+          "src": "media/process/elena-s-tortom-1x1.webp",
+          "thumb": "media/process/elena-s-tortom-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 277564
+        }
+      },
+      "processedAt": "2026-12-27T16:12:21+00:00"
+    },
+    {
+      "id": "process/elena-portret",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Елена — портрет.jpg",
+      "title": "Елена — портрет",
+      "trim": "не скриншот",
+      "variants": {
+        "4x5": {
+          "src": "media/process/elena-portret-4x5.webp",
+          "thumb": "media/process/elena-portret-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 108882
+        },
+        "1x1": {
+          "src": "media/process/elena-portret-1x1.webp",
+          "thumb": "media/process/elena-portret-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 89268
+        }
+      },
+      "processedAt": "2026-12-27T16:12:22+00:00"
+    },
+    {
+      "id": "process/konditerskie-nasadki",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Кондитерские насадки.jpg",
+      "title": "Кондитерские насадки",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/process/konditerskie-nasadki-4x5.webp",
+          "thumb": "media/process/konditerskie-nasadki-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 612892
+        },
+        "1x1": {
+          "src": "media/process/konditerskie-nasadki-1x1.webp",
+          "thumb": "media/process/konditerskie-nasadki-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 488534
+        }
+      },
+      "processedAt": "2026-12-27T16:12:23+00:00"
+    },
+    {
+      "id": "process/konferentsiya",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Конференция.jpg",
+      "title": "Конференция",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/process/konferentsiya-4x5.webp",
+          "thumb": "media/process/konferentsiya-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 63586
+        },
+        "1x1": {
+          "src": "media/process/konferentsiya-1x1.webp",
+          "thumb": "media/process/konferentsiya-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 54912
+        }
+      },
+      "processedAt": "2026-12-27T16:12:24+00:00"
+    },
+    {
+      "id": "process/kraft-boks-s-lentoy",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Крафт-бокс с лентой.jpg",
+      "title": "Крафт-бокс с лентой",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/process/kraft-boks-s-lentoy-4x5.webp",
+          "thumb": "media/process/kraft-boks-s-lentoy-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 279096
+        },
+        "1x1": {
+          "src": "media/process/kraft-boks-s-lentoy-1x1.webp",
+          "thumb": "media/process/kraft-boks-s-lentoy-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 233876
+        }
+      },
+      "processedAt": "2026-12-27T16:12:26+00:00"
+    },
+    {
+      "id": "process/kremovye-tsvety",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Кремовые цветы.jpg",
+      "title": "Кремовые цветы",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/process/kremovye-tsvety-4x5.webp",
+          "thumb": "media/process/kremovye-tsvety-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 47982
+        },
+        "1x1": {
+          "src": "media/process/kremovye-tsvety-1x1.webp",
+          "thumb": "media/process/kremovye-tsvety-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 38820
+        }
+      },
+      "processedAt": "2026-12-27T16:12:27+00:00"
+    },
+    {
+      "id": "process/podarok-s-tsvetami",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Подарок с цветами.jpg",
+      "title": "Подарок с цветами",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/process/podarok-s-tsvetami-4x5.webp",
+          "thumb": "media/process/podarok-s-tsvetami-4x5-thumb.webp",
+          "width": 916,
+          "height": 1145,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 67426
+        },
+        "1x1": {
+          "src": "media/process/podarok-s-tsvetami-1x1.webp",
+          "thumb": "media/process/podarok-s-tsvetami-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 77854
+        }
+      },
+      "processedAt": "2026-12-27T16:12:28+00:00"
+    },
+    {
+      "id": "process/razrez-s-yagodnoy-nachinkoy",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Разрез с ягодной начинкой.jpg",
+      "title": "Разрез с ягодной начинкой",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/process/razrez-s-yagodnoy-nachinkoy-4x5.webp",
+          "thumb": "media/process/razrez-s-yagodnoy-nachinkoy-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 393746
+        },
+        "1x1": {
+          "src": "media/process/razrez-s-yagodnoy-nachinkoy-1x1.webp",
+          "thumb": "media/process/razrez-s-yagodnoy-nachinkoy-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 295434
+        }
+      },
+      "processedAt": "2026-12-27T16:12:29+00:00"
+    },
+    {
+      "id": "process/rozovaya-lenta",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Розовая лента.jpg",
+      "title": "Розовая лента",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/process/rozovaya-lenta-4x5.webp",
+          "thumb": "media/process/rozovaya-lenta-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 180616
+        },
+        "1x1": {
+          "src": "media/process/rozovaya-lenta-1x1.webp",
+          "thumb": "media/process/rozovaya-lenta-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 134634
+        }
+      },
+      "processedAt": "2026-12-27T16:12:30+00:00"
+    },
+    {
+      "id": "process/svechi-i-dekor",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Свечи и декор.jpg",
+      "title": "Свечи и декор",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/process/svechi-i-dekor-4x5.webp",
+          "thumb": "media/process/svechi-i-dekor-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 381880
+        },
+        "1x1": {
+          "src": "media/process/svechi-i-dekor-1x1.webp",
+          "thumb": "media/process/svechi-i-dekor-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 288336
+        }
+      },
+      "processedAt": "2026-12-27T16:12:31+00:00"
+    },
+    {
+      "id": "process/stopka-boksov",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Стопка боксов.jpg",
+      "title": "Стопка боксов",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/process/stopka-boksov-4x5.webp",
+          "thumb": "media/process/stopka-boksov-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 130792
+        },
+        "1x1": {
+          "src": "media/process/stopka-boksov-1x1.webp",
+          "thumb": "media/process/stopka-boksov-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 118128
+        }
+      },
+      "processedAt": "2026-12-27T16:12:32+00:00"
+    },
+    {
+      "id": "process/upakovka-s-dzhutom",
+      "category": "process",
+      "published": true,
+      "source": "raw_screens/process/Упаковка с джутом.jpg",
+      "title": "Упаковка с джутом",
+      "trim": "не скриншот",
+      "variants": {
+        "4x5": {
+          "src": "media/process/upakovka-s-dzhutom-4x5.webp",
+          "thumb": "media/process/upakovka-s-dzhutom-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 227494
+        },
+        "1x1": {
+          "src": "media/process/upakovka-s-dzhutom-1x1.webp",
+          "thumb": "media/process/upakovka-s-dzhutom-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 195396
+        }
+      },
+      "processedAt": "2026-12-27T16:12:33+00:00"
+    },
+    {
+      "id": "reviews/otzyv-lenochka-privet",
+      "category": "reviews",
+      "published": true,
+      "source": "raw_screens/reviews/Отзыв — Леночка, привет.jpg",
+      "title": "Отзыв — Леночка, привет",
+      "trim": "блок не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/reviews/otzyv-lenochka-privet-4x5.webp",
+          "thumb": "media/reviews/otzyv-lenochka-privet-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 47208
+        },
+        "1x1": {
+          "src": "media/reviews/otzyv-lenochka-privet-1x1.webp",
+          "thumb": "media/reviews/otzyv-lenochka-privet-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 37736
+        }
+      },
+      "processedAt": "2026-12-27T16:12:34+00:00"
+    },
+    {
+      "id": "reviews/otzyv-bolshoy-tort",
+      "category": "reviews",
+      "published": true,
+      "source": "raw_screens/reviews/Отзыв — большой торт.jpg",
+      "title": "Отзыв — большой торт",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/reviews/otzyv-bolshoy-tort-4x5.webp",
+          "thumb": "media/reviews/otzyv-bolshoy-tort-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 114594
+        },
+        "1x1": {
+          "src": "media/reviews/otzyv-bolshoy-tort-1x1.webp",
+          "thumb": "media/reviews/otzyv-bolshoy-tort-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 92082
+        }
+      },
+      "processedAt": "2026-12-27T16:12:35+00:00"
+    },
+    {
+      "id": "reviews/otzyv-vkusneyshiy-tort",
+      "category": "reviews",
+      "published": true,
+      "source": "raw_screens/reviews/Отзыв — вкуснейший торт.jpg",
+      "title": "Отзыв — вкуснейший торт",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/reviews/otzyv-vkusneyshiy-tort-4x5.webp",
+          "thumb": "media/reviews/otzyv-vkusneyshiy-tort-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 103582
+        },
+        "1x1": {
+          "src": "media/reviews/otzyv-vkusneyshiy-tort-1x1.webp",
+          "thumb": "media/reviews/otzyv-vkusneyshiy-tort-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 92888
+        }
+      },
+      "processedAt": "2026-12-27T16:12:36+00:00"
+    },
+    {
+      "id": "reviews/otzyv-vkusnyy-tortik",
+      "category": "reviews",
+      "published": true,
+      "source": "raw_screens/reviews/Отзыв — вкусный тортик.jpg",
+      "title": "Отзыв — вкусный тортик",
+      "trim": "блок не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/reviews/otzyv-vkusnyy-tortik-4x5.webp",
+          "thumb": "media/reviews/otzyv-vkusnyy-tortik-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 27822
+        },
+        "1x1": {
+          "src": "media/reviews/otzyv-vkusnyy-tortik-1x1.webp",
+          "thumb": "media/reviews/otzyv-vkusnyy-tortik-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 26908
+        }
+      },
+      "processedAt": "2026-12-27T16:12:37+00:00"
+    },
+    {
+      "id": "reviews/otzyv-kosmicheskiy-tortik",
+      "category": "reviews",
+      "published": true,
+      "source": "raw_screens/reviews/Отзыв — космический тортик.jpg",
+      "title": "Отзыв — космический тортик",
+      "trim": "блок не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/reviews/otzyv-kosmicheskiy-tortik-4x5.webp",
+          "thumb": "media/reviews/otzyv-kosmicheskiy-tortik-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 35292
+        },
+        "1x1": {
+          "src": "media/reviews/otzyv-kosmicheskiy-tortik-1x1.webp",
+          "thumb": "media/reviews/otzyv-kosmicheskiy-tortik-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 34710
+        }
+      },
+      "processedAt": "2026-12-27T16:12:38+00:00"
+    },
+    {
+      "id": "reviews/otzyv-s-dnem-rozhdeniya",
+      "category": "reviews",
+      "published": true,
+      "source": "raw_screens/reviews/Отзыв — с днём рождения.jpg",
+      "title": "Отзыв — с днём рождения",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/reviews/otzyv-s-dnem-rozhdeniya-4x5.webp",
+          "thumb": "media/reviews/otzyv-s-dnem-rozhdeniya-4x5-thumb.webp",
+          "width": 885,
+          "height": 1106,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 38700
+        },
+        "1x1": {
+          "src": "media/reviews/otzyv-s-dnem-rozhdeniya-1x1.webp",
+          "thumb": "media/reviews/otzyv-s-dnem-rozhdeniya-1x1-thumb.webp",
+          "width": 885,
+          "height": 885,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 25502
+        }
+      },
+      "processedAt": "2026-12-27T16:12:39+00:00"
+    },
+    {
+      "id": "reviews/otzyv-seme",
+      "category": "reviews",
+      "published": true,
+      "source": "raw_screens/reviews/Отзыв — семье.jpg",
+      "title": "Отзыв — семье",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/reviews/otzyv-seme-4x5.webp",
+          "thumb": "media/reviews/otzyv-seme-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 172924
+        },
+        "1x1": {
+          "src": "media/reviews/otzyv-seme-1x1.webp",
+          "thumb": "media/reviews/otzyv-seme-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 159836
+        }
+      },
+      "processedAt": "2026-12-27T16:12:40+00:00"
+    },
+    {
+      "id": "reviews/otzyv-feyhoa-favorit",
+      "category": "reviews",
+      "published": true,
+      "source": "raw_screens/reviews/Отзыв — фейхоа фаворит.jpg",
+      "title": "Отзыв — фейхоа фаворит",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/reviews/otzyv-feyhoa-favorit-4x5.webp",
+          "thumb": "media/reviews/otzyv-feyhoa-favorit-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 63574
+        },
+        "1x1": {
+          "src": "media/reviews/otzyv-feyhoa-favorit-1x1.webp",
+          "thumb": "media/reviews/otzyv-feyhoa-favorit-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 55192
+        }
+      },
+      "processedAt": "2026-12-27T16:12:41+00:00"
+    },
+    {
+      "id": "tiramisu/v-bokalah",
+      "category": "tiramisu",
+      "published": true,
+      "source": "raw_screens/tiramisu/В бокалах.jpg",
+      "title": "В бокалах",
+      "trim": "UI срезан",
+      "variants": {
+        "4x5": {
+          "src": "media/tiramisu/v-bokalah-4x5.webp",
+          "thumb": "media/tiramisu/v-bokalah-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 96528
+        },
+        "1x1": {
+          "src": "media/tiramisu/v-bokalah-1x1.webp",
+          "thumb": "media/tiramisu/v-bokalah-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 81476
+        }
+      },
+      "processedAt": "2026-12-27T16:12:42+00:00"
+    },
+    {
+      "id": "tiramisu/v-kremanke",
+      "category": "tiramisu",
+      "published": true,
+      "source": "raw_screens/tiramisu/В креманке.jpg",
+      "title": "В креманке",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/tiramisu/v-kremanke-4x5.webp",
+          "thumb": "media/tiramisu/v-kremanke-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 165940
+        },
+        "1x1": {
+          "src": "media/tiramisu/v-kremanke-1x1.webp",
+          "thumb": "media/tiramisu/v-kremanke-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 136746
+        }
+      },
+      "processedAt": "2026-12-27T16:12:43+00:00"
+    },
+    {
+      "id": "tiramisu/v-stakanchikah",
+      "category": "tiramisu",
+      "published": true,
+      "source": "raw_screens/tiramisu/В стаканчиках.jpg",
+      "title": "В стаканчиках",
+      "trim": "UI не найден",
+      "variants": {
+        "4x5": {
+          "src": "media/tiramisu/v-stakanchikah-4x5.webp",
+          "thumb": "media/tiramisu/v-stakanchikah-4x5-thumb.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 480,
+          "thumbHeight": 600,
+          "bytes": 254732
+        },
+        "1x1": {
+          "src": "media/tiramisu/v-stakanchikah-1x1.webp",
+          "thumb": "media/tiramisu/v-stakanchikah-1x1-thumb.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 480,
+          "thumbHeight": 480,
+          "bytes": 202102
+        }
+      },
+      "processedAt": "2026-12-27T16:12:44+00:00"
+    }
+  ]
+}

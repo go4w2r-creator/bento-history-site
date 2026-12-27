@@ -2,7 +2,7 @@
 import { CONFIG, escapeHtml, formatPrice, icon } from './config.js';
 import { EXTRAS, FAQ, MENU, STEPS } from './data.js';
 import {
-  initGallery, initLightbox, loadManifest, renderReviews, setHeroPhoto,
+  initGallery, initLightbox, loadManifest, renderReviews, setAboutPhoto, setHeroPhoto,
 } from './gallery.js';
 import { initConstructor, selectFormat } from './constructor.js';
 
@@ -122,13 +122,19 @@ function initMobileBars() {
   const builder = document.getElementById('constructor');
   if (!mobileBar || !builderBar || !builder) return;
 
+  const summaryCard = document.querySelector('.summary-card');
+
   let builderVisible = false;
+  let summaryVisible = false;
   const update = () => {
     const showMobile = window.scrollY > 460 && !builderVisible;
     mobileBar.classList.toggle('is-visible', showMobile);
     mobileBar.setAttribute('aria-hidden', String(!showMobile));
-    builderBar.classList.toggle('is-visible', builderVisible);
-    builderBar.setAttribute('aria-hidden', String(!builderVisible));
+    // Нижняя панель конструктора прячется, когда видна тёмная карточка «Ваш заказ»,
+    // чтобы не дублировать кнопку «Оформить».
+    const showBuilder = builderVisible && !summaryVisible;
+    builderBar.classList.toggle('is-visible', showBuilder);
+    builderBar.setAttribute('aria-hidden', String(!showBuilder));
   };
 
   if ('IntersectionObserver' in window) {
@@ -139,6 +145,16 @@ function initMobileBars() {
       });
     }, { threshold: 0.08 });
     io.observe(builder);
+
+    if (summaryCard) {
+      const summaryIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          summaryVisible = entry.isIntersecting;
+          update();
+        });
+      }, { threshold: 0.15 });
+      summaryIo.observe(summaryCard);
+    }
   }
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
@@ -163,6 +179,7 @@ function initContacts() {
 async function initMedia() {
   const items = await loadManifest();
   setHeroPhoto(items);
+  setAboutPhoto(items);
   initGallery(items);
   renderReviews(items);
 }

@@ -14,6 +14,7 @@ bento-history-site/
 ├── raw_screens/          # исходники по категориям (read-only)
 ├── scripts/
 │   ├── process_media.py  # медиа-пайплайн
+│   ├── build_pages.mjs   # сборка статики для GitHub Pages в docs/
 │   └── dev_server.mjs    # локальный предпросмотр (web/ + /media)
 ├── server/               # этап 4: Express API + SQLite
 │   ├── index.mjs
@@ -34,7 +35,7 @@ bento-history-site/
 
 ## Медиа-пайплайн
 - `raw_screens/<категория>/*` → `public/media/<категория>/<slug>-{4x5,1x1}{,-thumb}.webp` + `manifest.json`.
-- Запись manifest: `id`, `category`, `published`, `source`, `title`, `trim`, `variants{4x5,1x1}`, `processedAt`.
+- Запись manifest: `id`, `category`, `published`, `source`, `title`, `trim`, `variants{4x5,1x1}`, `processedAt`; опционально `hero:true` / `about:true` (префиксы `hero_` / `about_` у имени исходника; обрезка UI для них выключена).
 - Исходники не изменяются; повторный запуск пропускает готовое; удалённые/перенесённые исходники вычищаются.
 
 ## API (этап 4, префикс `/api`)

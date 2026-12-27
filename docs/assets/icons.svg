@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Иллюстрации форматов и вкусов (палитра Bento_history) -->
+  <symbol id="i-bento-min" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
+    <rect x="20" y="27" width="56" height="42" rx="11" fill="#FFF9F0" stroke="#C98A6B" stroke-width="3"/>
+    <rect x="26" y="33" width="44" height="30" rx="6" fill="#F1D9B8"/>
+    <circle cx="37" cy="49" r="7" fill="#FFF9F0"/><circle cx="59" cy="49" r="7" fill="#FFF9F0"/><circle cx="48" cy="45" r="7.5" fill="#FFF9F0"/>
+    <circle cx="48" cy="43" r="2.8" fill="#B84A5B"/>
+    <circle cx="38" cy="55" r="1.8" fill="#6F8763"/><circle cx="58" cy="55" r="1.8" fill="#6F8763"/>
+    <circle cx="48" cy="37" r="1.6" fill="#C98A6B"/>
+  </symbol>
+  <symbol id="i-bento-art" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
+    <rect x="20" y="27" width="56" height="42" rx="11" fill="#FFF9F0" stroke="#C98A6B" stroke-width="3"/>
+    <rect x="26" y="33" width="44" height="30" rx="6" fill="#F1D9B8"/>
+    <path d="M48 57c-8.5-5.2-12.5-9.2-12.5-13.8 0-3.1 2.4-5.4 5.4-5.4 2.7 0 5.1 1.6 7.1 4.2 2-2.6 4.4-4.2 7.1-4.2 3 0 5.4 2.3 5.4 5.4C60.5 47.8 56.5 51.8 48 57z" fill="#C98A6B"/>
+    <circle cx="34" cy="40" r="2" fill="#FFF9F0"/><circle cx="62" cy="54" r="2" fill="#FFF9F0"/>
+  </symbol>
+  <symbol id="i-bento-pp" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#E7EEE0"/>
+    <rect x="20" y="27" width="56" height="42" rx="11" fill="#FFF9F0" stroke="#8FA37E" stroke-width="3"/>
+    <rect x="26" y="33" width="44" height="30" rx="6" fill="#DCE7CF"/>
+    <path d="M48 58c0-10 5-17 15-19-1 10-6 17-15 19z" fill="#8FA37E"/>
+    <path d="M48 58c0-7-4-12-11-14 1 7 5 12 11 14z" fill="#6F8763"/>
+    <circle cx="36" cy="41" r="2.2" fill="#C98A6B"/><circle cx="60" cy="43" r="2" fill="#C98A6B"/><circle cx="59" cy="55" r="1.8" fill="#C98A6B"/>
+  </symbol>
+  <symbol id="i-bento-xl" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
+    <rect x="14" y="27" width="68" height="44" rx="12" fill="#FFF9F0" stroke="#C98A6B" stroke-width="3"/>
+    <rect x="20" y="33" width="56" height="32" rx="7" fill="#F1D9B8"/>
+    <circle cx="32" cy="45" r="6" fill="#FFF9F0"/><circle cx="46" cy="43" r="6" fill="#FFF9F0"/><circle cx="61" cy="45" r="6" fill="#FFF9F0"/>
+    <circle cx="39" cy="55" r="5" fill="#FFF9F0"/><circle cx="54" cy="56" r="5" fill="#FFF9F0"/>
+    <circle cx="32" cy="43" r="2.2" fill="#B84A5B"/><circle cx="61" cy="43" r="2.2" fill="#8E2F3C"/><circle cx="46" cy="41" r="2" fill="#C98A6B"/>
+    <circle cx="39" cy="53" r="1.8" fill="#6F8763"/><circle cx="54" cy="54" r="1.8" fill="#6F8763"/>
+  </symbol>
+  <symbol id="i-cake-to-go" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
+    <path d="M32 30h32l-4.5 42c-.5 4-3.6 6-7 6h-9c-3.4 0-6.5-2-7-6L32 30z" fill="#FFF9F0" stroke="#C98A6B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M35.5 42h25l-1.3 12H36.8l-1.3-12z" fill="#F1D9B8"/>
+    <path d="M38 60h20l-1 9c-.3 2.6-2.4 4-4.8 4h-8.4c-2.4 0-4.5-1.4-4.8-4l-1-9z" fill="#E9C9A8"/>
+    <ellipse cx="48" cy="30" rx="16" ry="5" fill="#FFF9F0" stroke="#C98A6B" stroke-width="3"/>
+    <circle cx="48" cy="25" r="4.5" fill="#FFF9F0" stroke="#C98A6B" stroke-width="2.5"/>
+    <circle cx="48" cy="24" r="1.7" fill="#B84A5B"/>
+  </symbol>
+  <symbol id="i-cake-mini" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
+    <g stroke="#C98A6B" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M20 42h16l-2.2 25c-.2 2.4-2 3.8-4.2 3.8h-3.2c-2.2 0-4-1.4-4.2-3.8L20 42z" fill="#FFF9F0"/>
+      <path d="M60 42h16l-2.2 25c-.2 2.4-2 3.8-4.2 3.8h-3.2c-2.2 0-4-1.4-4.2-3.8L60 42z" fill="#FFF9F0"/>
+      <path d="M40 36h16l-2.2 31c-.2 2.4-2 3.8-4.2 3.8h-3.2c-2.2 0-4-1.4-4.2-3.8L40 36z" fill="#FFF9F0"/>
+    </g>
+    <path d="M42.2 47h11.6l-.9 12H43.1l-.9-12z" fill="#F1D9B8"/>
+    <path d="M22.2 53h11.6l-.7 10H22.9l-.7-10z" fill="#F1D9B8"/>
+    <path d="M62.2 53h11.6l-.7 10H62.9l-.7-10z" fill="#F1D9B8"/>
+    <circle cx="48" cy="33" r="4" fill="#FFF9F0" stroke="#C98A6B" stroke-width="2.4"/><circle cx="48" cy="32" r="1.6" fill="#B84A5B"/>
+    <circle cx="28" cy="39" r="3" fill="#FFF9F0" stroke="#C98A6B" stroke-width="2.2"/>
+    <circle cx="68" cy="39" r="3" fill="#FFF9F0" stroke="#C98A6B" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="i-tiramisu" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
+    <rect x="28" y="22" width="40" height="52" rx="7" fill="#FFF9F0" stroke="#C98A6B" stroke-width="3"/>
+    <rect x="31.5" y="26" width="33" height="9" fill="#5B3A2A"/>
+    <rect x="31.5" y="36" width="33" height="8" fill="#F1D9B8"/>
+    <rect x="31.5" y="45" width="33" height="8" fill="#FFF9F0"/>
+    <rect x="31.5" y="54" width="33" height="7" fill="#F1D9B8"/>
+    <rect x="31.5" y="62" width="33" height="6" fill="#5B3A2A"/>
+    <circle cx="40" cy="30.5" r="1.3" fill="#E9D3B8"/><circle cx="55" cy="30.5" r="1.3" fill="#E9D3B8"/>
+  </symbol>
+  <symbol id="i-vanilla" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F6ECDF"/>
+    <g fill="#FFF9F0" stroke="#D9B48F" stroke-width="2.4">
+      <ellipse cx="48" cy="31" rx="6.5" ry="12"/><ellipse cx="48" cy="65" rx="6.5" ry="12"/>
+      <ellipse cx="31" cy="48" rx="12" ry="6.5"/><ellipse cx="65" cy="48" rx="12" ry="6.5"/>
+    </g>
+    <circle cx="48" cy="48" r="6.5" fill="#E9C98A"/>
+    <path d="M63 68c6-2 10-7 11-13" stroke="#8B5A44" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-chocolate" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
+    <g transform="rotate(-14 48 48)">
+      <rect x="28" y="26" width="40" height="44" rx="6" fill="#5B3A2A"/>
+      <g fill="#7A4E39">
+        <rect x="32" y="30" width="15" height="16" rx="3"/><rect x="49" y="30" width="15" height="16" rx="3"/>
+        <rect x="32" y="48" width="15" height="16" rx="3"/><rect x="49" y="48" width="15" height="16" rx="3"/>
+      </g>
+      <path d="M32 30h15v4H32z" fill="#8B5A44" opacity=".55"/>
+    </g>
+  </symbol>
+  <symbol id="i-lemon" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#FBF0CF"/>
+    <circle cx="48" cy="48" r="24" fill="#F2D45C" stroke="#D9B23E" stroke-width="3"/>
+    <circle cx="48" cy="48" r="19" fill="#F8E38A"/>
+    <g stroke="#FFF9F0" stroke-width="2.4" stroke-linecap="round">
+      <line x1="48" y1="30" x2="48" y2="66"/><line x1="66" y1="48" x2="30" y2="48"/>
+      <line x1="57" y1="63.6" x2="39" y2="32.4"/><line x1="57" y1="32.4" x2="39" y2="63.6"/>
+    </g>
+    <circle cx="48" cy="48" r="3" fill="#FFF9F0"/>
+  </symbol>
+  <symbol id="i-cream-cheese" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F6ECDF"/>
+    <ellipse cx="48" cy="60" rx="20" ry="9" fill="#FFF9F0" stroke="#D9B48F" stroke-width="2.5"/>
+    <ellipse cx="48" cy="49" rx="14" ry="7" fill="#FFF9F0" stroke="#D9B48F" stroke-width="2.5"/>
+    <ellipse cx="48" cy="39" rx="8" ry="5" fill="#FFF9F0" stroke="#D9B48F" stroke-width="2.5"/>
+    <path d="M48 34c0-4 3-6 6-5" stroke="#D9B48F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="42" cy="63" r="1.8" fill="#C98A6B"/><circle cx="54" cy="64" r="1.8" fill="#B84A5B"/>
+  </symbol>
+  <symbol id="i-cream-chocolate" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
+    <ellipse cx="48" cy="60" rx="20" ry="9" fill="#7A4E39" stroke="#5B3A2A" stroke-width="2.5"/>
+    <ellipse cx="48" cy="49" rx="14" ry="7" fill="#8B5A44" stroke="#5B3A2A" stroke-width="2.5"/>
+    <ellipse cx="48" cy="39" rx="8" ry="5" fill="#7A4E39" stroke="#5B3A2A" stroke-width="2.5"/>
+    <path d="M48 34c0-4 3-6 6-5" stroke="#5B3A2A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="42" cy="63" r="1.8" fill="#E9D3B8"/><circle cx="54" cy="64" r="1.8" fill="#E9D3B8"/>
+  </symbol>
+  <symbol id="i-cherry" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
+    <path d="M40 56c0-12 4-20 12-28M58 60c0-12-2-20-6-32" stroke="#6F8763" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M52 28c5-3 9-2 12 2-5 2-9 1-12-2z" fill="#8FA37E"/>
+    <circle cx="38" cy="62" r="11" fill="#A63647"/><circle cx="34" cy="58" r="3" fill="#C96372" opacity=".8"/>
+    <circle cx="60" cy="64" r="10" fill="#8E2F3C"/><circle cx="56.5" cy="60.5" r="2.6" fill="#C96372" opacity=".7"/>
+  </symbol>
+  <symbol id="i-strawberry" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F6ECDF"/>
+    <path d="M48 70c-10-6-18-15-18-25 0-8 7-14 18-14s18 6 18 14c0 10-8 19-18 25z" fill="#D95757"/>
+    <path d="M48 31c-5 0-9-2-11-6 4-1 7 0 9 2 1-3 3-5 6-6-1 4-1 7 0 9 3-2 6-3 10-2-3 4-8 6-14 3z" fill="#6F8763"/>
+    <g fill="#FBE7B5">
+      <circle cx="42" cy="43" r="1.6"/><circle cx="54" cy="44" r="1.6"/><circle cx="48" cy="50" r="1.6"/>
+      <circle cx="39" cy="53" r="1.6"/><circle cx="57" cy="54" r="1.6"/><circle cx="48" cy="61" r="1.6"/>
+    </g>
+  </symbol>
+  <symbol id="i-banana" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F6ECDF"/>
+    <path d="M27 36c2 20 16 33 37 30 5-1 8-4 8-8-14 4-28-3-34-20-1-3-4-5-7-5-3 0-5 1-4 3z" fill="#EBC66A" stroke="#D2A84C" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M29 33c-2-1-4 0-4 3" stroke="#8B6B3A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M68 58c2 0 4 1 4 3" stroke="#8B6B3A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-caramel" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F6ECDF"/>
+    <rect x="26" y="32" width="44" height="33" rx="9" fill="#D99A5B"/>
+    <path d="M26 44c7 5 15 5 22 0s15-5 22 0" stroke="#B8783F" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g fill="#FFF9F0">
+      <circle cx="38" cy="53" r="1.8"/><circle cx="50" cy="55" r="1.8"/><circle cx="60" cy="52" r="1.8"/><circle cx="45" cy="60" r="1.5"/><circle cx="55" cy="60" r="1.5"/>
+    </g>
+  </symbol>
+  <symbol id="i-peanut" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F6ECDF"/>
+    <g transform="rotate(35 48 48)">
+      <ellipse cx="48" cy="37" rx="12" ry="15" fill="#D2A36F" stroke="#B58452" stroke-width="2.5"/>
+      <ellipse cx="48" cy="59" rx="12" ry="15" fill="#D2A36F" stroke="#B58452" stroke-width="2.5"/>
+      <path d="M40 46c5 3 11 3 16 0" stroke="#B58452" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <g stroke="#B58452" stroke-width="2" opacity=".55" stroke-linecap="round">
+        <line x1="43" y1="31" x2="43" y2="40"/><line x1="53" y1="31" x2="53" y2="40"/>
+        <line x1="43" y1="56" x2="43" y2="65"/><line x1="53" y1="56" x2="53" y2="65"/>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="i-feijoa" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#E7EEE0"/>
+    <ellipse cx="52" cy="50" rx="22" ry="26" fill="#8FA37E"/>
+    <ellipse cx="44" cy="46" rx="18" ry="22" fill="#A9B79A"/>
+    <ellipse cx="44" cy="46" rx="12" ry="16" fill="#F3EBC9"/>
+    <ellipse cx="44" cy="46" rx="6" ry="9" fill="#FFFDF5" opacity=".8"/>
+    <g fill="#5B3A2A" opacity=".5">
+      <circle cx="40" cy="40" r="1"/><circle cx="47" cy="38" r="1"/><circle cx="44" cy="45" r="1"/>
+      <circle cx="39" cy="48" r="1"/><circle cx="48" cy="50" r="1"/><circle cx="44" cy="55" r="1"/>
+    </g>
+    <path d="M62 26c4 1 7 4 8 8-4 0-7-2-8-8z" fill="#6F8763"/>
+  </symbol>
+  <symbol id="i-candle" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F6ECDF"/>
+    <path d="M48 41c-5-4-4-10 0-15 5 5 6 11 0 15z" fill="#E9B44C"/>
+    <path d="M48 39c-2-2-2-5 0-8 2 3 3 6 0 8z" fill="#FFF3C4"/>
+    <line x1="48" y1="41" x2="48" y2="44" stroke="#5B3A2A" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="39" y="44" width="18" height="31" rx="4" fill="#FFF9F0" stroke="#C98A6B" stroke-width="3"/>
+    <circle cx="48" cy="53" r="2" fill="#C98A6B"/><circle cx="48" cy="61" r="2" fill="#C98A6B"/><circle cx="48" cy="69" r="2" fill="#C98A6B"/>
+  </symbol>
+
+  <!-- Интерфейсные иконки (наследуют currentColor) -->
+  <symbol id="i-check" viewBox="0 0 96 96">
+    <path d="M20 50l18 18 38-40" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 96 96">
+    <path d="M26 26l44 44M70 26L26 70" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 96 96">
+    <path d="M20 48h52M48 24l24 24-24 24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 96 96">
+    <path d="M30 18c-6 0-12 6-12 13 0 26 21 47 47 47 7 0 13-6 13-12 0-2-1-4-3-5l-12-6c-2-1-4-1-6 1l-5 6c-8-4-14-10-18-18l6-5c2-2 2-4 1-6l-6-12c-1-2-3-3-5-3z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-gift" viewBox="0 0 96 96">
+    <rect x="14" y="36" width="68" height="14" rx="5" fill="currentColor"/>
+    <rect x="20" y="50" width="56" height="32" rx="5" fill="currentColor"/>
+    <rect x="43" y="36" width="10" height="46" fill="#FAF7F2" opacity=".8"/>
+    <path d="M48 36c-8-12-22-10-22-2 0 4 6 4 22 2zm0 0c8-12 22-10 22-2 0 4-6 4-22 2z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-leaf" viewBox="0 0 96 96">
+    <path d="M78 18C44 18 20 34 20 60c0 8 4 14 10 18 4-24 20-38 40-44-18 10-30 24-34 44 6 2 12 2 18 0 18-8 26-32 24-60z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-chat" viewBox="0 0 96 96">
+    <path d="M18 22h60a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10H48L28 86V70H18A10 10 0 0 1 8 60V32a10 10 0 0 1 10-10z" fill="currentColor"/>
+    <g fill="#FFF9F0"><circle cx="32" cy="46" r="4.5"/><circle cx="48" cy="46" r="4.5"/><circle cx="64" cy="46" r="4.5"/></g>
+  </symbol>
+  <symbol id="i-send" viewBox="0 0 96 96">
+    <path d="M86 12L8 44l26 10 8 26 14-18 20 14z" fill="currentColor"/>
+    <path d="M34 54l34-28-24 34" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-linejoin="round" opacity=".7"/>
+  </symbol>
+  <symbol id="i-sparkle" viewBox="0 0 96 96">
+    <path d="M48 10l8 24 24 8-24 8-8 24-8-24-24-8 24-8z" fill="currentColor"/>
+    <path d="M74 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="currentColor" opacity=".7"/>
+  </symbol>
+</svg>

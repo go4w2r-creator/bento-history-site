@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img" aria-label="Бенто-торт Bento_history с ягодами, кремом и фейхоа">
+  <defs>
+    <linearGradient id="hb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7EBDF"/>
+      <stop offset="1" stop-color="#E8D3C1"/>
+    </linearGradient>
+    <radialGradient id="hb-glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0" stop-color="#FFF9F1" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#FFF9F1" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="hb-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#7A4E39" flood-opacity=".28"/>
+    </filter>
+    <filter id="hb-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#7A4E39" flood-opacity=".2"/>
+    </filter>
+  </defs>
+
+  <!-- фон-арка -->
+  <path d="M24 760V316a296 296 0 0 1 592 0v444z" fill="url(#hb-bg)"/>
+  <ellipse cx="320" cy="330" rx="250" ry="230" fill="url(#hb-glow)"/>
+
+  <!-- декоративные веточки -->
+  <g stroke="#8FA37E" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75">
+    <path d="M92 610c18-44 46-72 92-86"/>
+    <path d="M128 572c-2-14 4-26 16-34M156 552c4-14 14-24 28-28M112 596c-10-8-16-18-18-30"/>
+    <path d="M548 200c-8 30-24 52-52 66"/>
+    <path d="M526 226c10 2 18 8 22 18M512 246c10 4 16 12 18 22"/>
+  </g>
+  <g fill="#A9B79A" opacity=".85">
+    <ellipse cx="136" cy="546" rx="9" ry="5" transform="rotate(-40 136 546)"/>
+    <ellipse cx="168" cy="530" rx="10" ry="5" transform="rotate(-25 168 530)"/>
+    <ellipse cx="106" cy="582" rx="9" ry="5" transform="rotate(-65 106 582)"/>
+    <ellipse cx="540" cy="222" rx="9" ry="5" transform="rotate(40 540 222)"/>
+    <ellipse cx="522" cy="252" rx="9" ry="5" transform="rotate(55 522 252)"/>
+  </g>
+
+  <!-- тень под коробкой -->
+  <ellipse cx="320" cy="648" rx="205" ry="34" fill="#7A4E39" opacity=".16"/>
+
+  <!-- бенто-коробка (вид сверху) -->
+  <g transform="rotate(-5 320 440)" filter="url(#hb-shadow)">
+    <rect x="150" y="268" width="340" height="340" rx="64" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="6"/>
+    <rect x="176" y="294" width="288" height="288" rx="44" fill="#F1D9B8"/>
+    <rect x="188" y="306" width="264" height="264" rx="36" fill="#FFF9F0"/>
+
+    <!-- кремовые завитки по углам -->
+    <g filter="url(#hb-soft)">
+      <ellipse cx="232" cy="350" rx="30" ry="20" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="232" cy="338" rx="20" ry="13" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="232" cy="329" rx="11" ry="8" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="408" cy="350" rx="30" ry="20" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="408" cy="338" rx="20" ry="13" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="408" cy="329" rx="11" ry="8" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="232" cy="530" rx="30" ry="20" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="232" cy="518" rx="20" ry="13" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="232" cy="509" rx="11" ry="8" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="408" cy="530" rx="30" ry="20" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="408" cy="518" rx="20" ry="13" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+      <ellipse cx="408" cy="509" rx="11" ry="8" fill="#FFFDF8" stroke="#EAD8C8" stroke-width="3"/>
+    </g>
+
+    <!-- сердечко-медальон -->
+    <g filter="url(#hb-soft)">
+      <circle cx="320" cy="438" r="64" fill="#F3E4DA"/>
+      <circle cx="320" cy="438" r="54" fill="#FFFDF8" stroke="#E6C9B4" stroke-width="3"/>
+      <path d="M320 470c-26-16-38-28-38-42 0-10 7.5-17 17-17 8.5 0 16 5 21 13 5-8 12.5-13 21-13 9.5 0 17 7 17 17 0 14-12 26-38 42z" fill="#C98A6B"/>
+      <circle cx="305" cy="428" r="4" fill="#FFF9F0" opacity=".7"/>
+    </g>
+
+    <!-- клубника -->
+    <g>
+      <path d="M280 360c-16-10-28-24-28-40 0-13 11-22 28-22s28 9 28 22c0 16-12 30-28 40z" fill="#D95757"/>
+      <path d="M280 298c-8 0-14-3-17-9 6-2 11 0 14 3 2-5 5-8 9-10-1 6-1 11 0 14 5-3 10-5 16-3-5 6-13 9-22 5z" fill="#6F8763"/>
+      <g fill="#FBE7B5">
+        <circle cx="270" cy="318" r="2.2"/><circle cx="288" cy="320" r="2.2"/><circle cx="279" cy="330" r="2.2"/>
+        <circle cx="266" cy="336" r="2.2"/><circle cx="292" cy="338" r="2.2"/><circle cx="279" cy="350" r="2.2"/>
+      </g>
+    </g>
+    <g transform="translate(334 468) rotate(14)">
+      <path d="M0 36c-14-9-25-21-25-36 0-12 10-20 25-20s25 8 25 20c0 15-11 27-25 36z" fill="#C9484C"/>
+      <path d="M0-20c-7 0-13-3-15-8 5-2 10 0 12 3 2-4 5-7 8-9-1 5-1 10 0 13 4-3 9-4 14-3-4 6-11 8-19 4z" fill="#6F8763"/>
+      <g fill="#FBE7B5"><circle cx="-9" cy="2" r="2"/><circle cx="8" cy="4" r="2"/><circle cx="0" cy="13" r="2"/><circle cx="-8" cy="20" r="2"/><circle cx="9" cy="22" r="2"/></g>
+    </g>
+
+    <!-- фейхоа (половинки) -->
+    <g transform="translate(232 434)">
+      <ellipse cx="0" cy="0" rx="26" ry="32" fill="#8FA37E"/>
+      <ellipse cx="-5" cy="-3" rx="20" ry="25" fill="#A9B79A"/>
+      <ellipse cx="-5" cy="-3" rx="13" ry="17" fill="#F3EBC9"/>
+      <ellipse cx="-5" cy="-3" rx="6" ry="9" fill="#FFFDF5" opacity=".8"/>
+      <g fill="#5B3A2A" opacity=".5">
+        <circle cx="-10" cy="-11" r="1.3"/><circle cx="-1" cy="-13" r="1.3"/><circle cx="-5" cy="-4" r="1.3"/>
+        <circle cx="-11" cy="-1" r="1.3"/><circle cx="1" cy="2" r="1.3"/><circle cx="-5" cy="8" r="1.3"/>
+      </g>
+    </g>
+    <g transform="translate(376 418) rotate(24)">
+      <ellipse cx="0" cy="0" rx="22" ry="28" fill="#8FA37E"/>
+      <ellipse cx="-4" cy="-2" rx="16" ry="21" fill="#A9B79A"/>
+      <ellipse cx="-4" cy="-2" rx="10" ry="14" fill="#F3EBC9"/>
+      <g fill="#5B3A2A" opacity=".5"><circle cx="-8" cy="-8" r="1.1"/><circle cx="0" cy="-10" r="1.1"/><circle cx="-4" cy="-1" r="1.1"/><circle cx="-8" cy="4" r="1.1"/><circle cx="1" cy="5" r="1.1"/></g>
+    </g>
+
+    <!-- вишня -->
+    <g>
+      <path d="M300 540c2-14 8-24 18-32M332 546c0-12-2-22-6-34" stroke="#6F8763" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="296" cy="552" r="15" fill="#A63647"/><circle cx="291" cy="547" r="4" fill="#C96372" opacity=".8"/>
+      <circle cx="330" cy="556" r="13" fill="#8E2F3C"/><circle cx="326" cy="552" r="3.5" fill="#C96372" opacity=".7"/>
+    </g>
+
+    <!-- фисташковая крошка -->
+    <g fill="#8FA37E">
+      <circle cx="352" cy="372" r="4"/><circle cx="366" cy="386" r="3"/><circle cx="338" cy="390" r="3.5"/>
+      <circle cx="268" cy="470" r="3.5"/><circle cx="352" cy="490" r="3"/><circle cx="300" cy="512" r="3"/>
+      <circle cx="262" cy="404" r="3"/><circle cx="378" cy="470" r="3"/>
+    </g>
+    <g fill="#C98A6B">
+      <circle cx="372" cy="360" r="3"/><circle cx="258" cy="384" r="3"/><circle cx="344" cy="530" r="3"/><circle cx="286" cy="392" r="2.5"/>
+    </g>
+  </g>
+
+  <!-- подарочная бирка -->
+  <g transform="translate(432 556) rotate(12)" filter="url(#hb-soft)">
+    <path d="M0 0h112a10 10 0 0 1 10 10v58a10 10 0 0 1-10 10H0l-22-39z" fill="#FFFDF8" stroke="#E6C9B4" stroke-width="3"/>
+    <circle cx="12" cy="39" r="6" fill="#F3E4DA" stroke="#C98A6B" stroke-width="2.5"/>
+    <path d="M30 39h72M30 27h48M30 51h36" stroke="#E2C7B3" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-34 16c-26-6-42-20-46-40" stroke="#C98A6B" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- маленькие искры -->
+  <g fill="#C98A6B" opacity=".55">
+    <path d="M118 268l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+    <path d="M552 612l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+  </g>
+</svg>

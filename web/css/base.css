@@ -57,6 +57,7 @@ img { height: auto; }
 a { color: inherit; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
+a, label, summary, .work-card, .review-card, .chip, .menu-card, .option { -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 
 :focus-visible {
