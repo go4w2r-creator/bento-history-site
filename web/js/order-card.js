@@ -84,18 +84,26 @@ function drawCoverImage(ctx, img, x, y, w, h, r) {
 }
 
 function buildRows(order) {
+  const creamColor = order.creamColor || { name: 'Молочный', hex: '#F5EBDD' };
+  const inscriptionColor = order.inscriptionColor || { name: 'Графит', hex: '#2B2623' };
   const rows = [
-    ['Формат', `${order.format.name} · ${order.format.meta} — ${formatPrice(order.format.price)}`],
-    ['Бисквит', order.sponge.name],
-    ['Крем', order.cream.name],
-    ['Начинка', order.filling.name],
-    ['Дата', formatLongDate(order.date)],
+    { label: 'Формат', value: `${order.format.name} · ${order.format.meta} — ${formatPrice(order.format.price)}` },
+    { label: 'Бисквит', value: order.sponge.name },
+    { label: 'Крем', value: `${order.cream.name} · ${creamColor.name.toLowerCase()}`, swatch: creamColor.hex },
+    { label: 'Начинка', value: order.filling.name },
+    { label: 'Дата', value: formatLongDate(order.date) },
   ];
-  if (order.inscription) rows.push(['Надпись', `«${order.inscription}»`]);
-  if (order.extras.length) {
-    rows.push(['Допы', order.extras.map((e) => `${e.name} (+${formatPrice(e.price)})`).join(', ')]);
+  if (order.inscription) {
+    rows.push({
+      label: 'Надпись',
+      value: `«${order.inscription}» · ${inscriptionColor.name.toLowerCase()}`,
+      swatch: inscriptionColor.hex,
+    });
   }
-  if (order.referenceName) rows.push(['Референс', 'прикреплён к заказу']);
+  if (order.extras.length) {
+    rows.push({ label: 'Допы', value: order.extras.map((e) => `${e.name} (+${formatPrice(e.price)})`).join(', ') });
+  }
+  if (order.referenceName) rows.push({ label: 'Референс', value: 'прикреплён к заказу' });
   return rows;
 }
 
@@ -220,7 +228,7 @@ function drawCard(ctx, order, refImage) {
   let layout = null;
   for (const [vf, lf, rg, lh] of sizes) {
     ctx.font = `500 ${vf}px ${BODY}`;
-    const items = rows.map(([label, value]) => ({ label, lines: wrapLines(ctx, value, valueMax) }));
+    const items = rows.map((row) => ({ ...row, lines: wrapLines(ctx, row.value, valueMax) }));
     const height = items.reduce((sum, it) => sum + Math.max(lh * it.lines.length + rg, 58), 0);
     layout = { items, vf, lf, rg, lh };
     if (rowsTop + height <= rowsBottomLimit) break;
@@ -243,6 +251,20 @@ function drawCard(ctx, order, refImage) {
     item.lines.forEach((line, i) => {
       ctx.fillText(line, right, y + vf - 2 + i * lh);
     });
+    // Кружок-образец цвета крема/надписи перед значением
+    if (item.swatch && item.lines.length === 1) {
+      const tw = ctx.measureText(item.lines[0]).width;
+      const r = Math.max(8, vf * 0.42);
+      const cx = right - tw - r - 14;
+      const cy = y + vf - 2 - vf * 0.33;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = item.swatch;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(43, 38, 35, .22)';
+      ctx.stroke();
+    }
 
     y += blockH;
     ctx.strokeStyle = C.line;
@@ -313,3 +335,8 @@ export async function renderOrderCardBlob(order, { refImage = null } = {}) {
 export function orderCardFilename(order) {
   return `Bento_history-${order.number}.png`;
 }
+
+// Общие помощники для других canvas-генераторов (сертификат)
+export { roundRect, wrapLines, loadFonts, drawCoverImage };
+export const PALETTE = C;
+export const CARD_FONTS = { DISPLAY, BODY };

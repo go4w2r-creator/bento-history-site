@@ -5,6 +5,7 @@ import {
   initGallery, initLightbox, loadManifest, renderReviews, setAboutPhoto, setHeroPhoto,
 } from './gallery.js';
 import { initConstructor, selectFormat } from './constructor.js';
+import { initCertificate } from './certificate.js';
 
 function initHeader() {
   const header = document.querySelector('.header');
@@ -192,6 +193,18 @@ initContacts();
 initMobileBars();
 initLightbox();
 initConstructor();
+initCertificate();
 initYear();
 initMedia();
 initReveal();
+
+// PWA: регистрация Service Worker (только по http/https, файловый протокол пропускаем)
+function initServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  if (!/^https?:$/.test(location.protocol)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+initServiceWorker();

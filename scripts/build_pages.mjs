@@ -11,7 +11,7 @@ const MEDIA = path.join(ROOT, 'public', 'media');
 const OUT = path.join(ROOT, 'docs');
 
 // Что пересобираем в docs/: только артефакты сайта, markdown-документацию не трогаем
-const GENERATED = ['index.html', 'css', 'js', 'assets', 'media', '.nojekyll'];
+const GENERATED = ['index.html', 'manifest.webmanifest', 'sw.js', 'css', 'js', 'assets', 'media', '.nojekyll'];
 
 async function exists(p) {
   try { await stat(p); return true; } catch { return false; }

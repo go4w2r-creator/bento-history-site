@@ -1,6 +1,8 @@
 // Интерактивный конструктор заказа + «визитка заказа» для MAX / Telegram.
 import { CONFIG, escapeHtml, formatPrice, icon } from './config.js';
-import { CREAMS, EXTRAS, FILLINGS, FORMATS, SPONGES } from './data.js';
+import {
+  CREAMS, CREAM_COLORS, EXTRAS, FILLINGS, FORMATS, INSCRIPTION_COLORS, INSCRIPTION_IDEAS, SPONGES,
+} from './data.js';
 import { fetchSlots, formatLongDate, monthTitle } from './slots.js';
 import { orderCardFilename, renderOrderCardBlob } from './order-card.js';
 
@@ -36,6 +38,10 @@ const state = {
   inscription: '',
   referenceName: '',
   extras: new Set(),
+  creamColor: 'milk',
+  inscriptionColor: 'graphite',
+  ideasOpen: false,
+  ideasCat: INSCRIPTION_IDEAS[0].id,
   step: 0,
   visited: new Set([0]),
 };
@@ -144,8 +150,10 @@ function renderSummary() {
   rows.push(sponge
     ? { label: 'Бисквит', value: sponge.name }
     : { label: 'Бисквит', value: 'не выбран', missing: 'sponge' });
+  const creamColor = byId(CREAM_COLORS, state.creamColor) || CREAM_COLORS[0];
+  const inscriptionColor = byId(INSCRIPTION_COLORS, state.inscriptionColor) || INSCRIPTION_COLORS[0];
   rows.push(cream
-    ? { label: 'Крем', value: cream.name }
+    ? { label: 'Крем', value: `${cream.name} · ${creamColor.name.toLowerCase()}` }
     : { label: 'Крем', value: 'не выбран', missing: 'cream' });
   rows.push(filling
     ? { label: 'Начинка', value: filling.name }
@@ -154,7 +162,7 @@ function renderSummary() {
     ? { label: 'Дата', value: formatLongDate(state.date) }
     : { label: 'Дата', value: 'не выбрана', missing: 'date' });
   if (state.inscription.trim()) {
-    rows.push({ label: 'Надпись', value: `«${state.inscription.trim()}»` });
+    rows.push({ label: 'Надпись', value: `«${state.inscription.trim()}» · ${inscriptionColor.name.toLowerCase()}` });
   }
   if (state.referenceName) rows.push({ label: 'Референс', value: 'прикреплён' });
   for (const ex of EXTRAS) {
@@ -194,6 +202,81 @@ function clearStepInvalid(stepName) {
   const step = dom.form.querySelector(`[data-step="${stepName}"]`);
   if (step) step.classList.remove('is-invalid');
   if (!dom.form.querySelector('.step.is-invalid')) dom.error.hidden = true;
+}
+
+// ---------- Live-превью бенто, цвета и идеи надписи ----------
+function renderSwatches() {
+  if (dom.creamColors) {
+    dom.creamColors.innerHTML = CREAM_COLORS.map((c) => `<button class="swatch${c.id === state.creamColor ? ' is-selected' : ''}" type="button"
+      data-cream-color="${c.id}" style="--sw:${c.hex}" title="${escapeHtml(c.name)}"
+      aria-label="Крем: ${escapeHtml(c.name)}" aria-pressed="${c.id === state.creamColor}"></button>`).join('');
+  }
+  if (dom.inscriptionColors) {
+    dom.inscriptionColors.innerHTML = INSCRIPTION_COLORS.map((c) => `<button class="swatch${c.id === state.inscriptionColor ? ' is-selected' : ''}${c.id === 'white' ? ' swatch--white' : ''}" type="button"
+      data-inscription-color="${c.id}" style="--sw:${c.hex}" title="${escapeHtml(c.name)}"
+      aria-label="Надпись: ${escapeHtml(c.name)}" aria-pressed="${c.id === state.inscriptionColor}"></button>`).join('');
+  }
+}
+
+function wrapInscription(text, maxChars) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = '';
+  for (const word of words) {
+    const next = cur ? `${cur} ${word}` : word;
+    if (next.length <= maxChars || !cur) cur = next;
+    else { lines.push(cur); cur = word; }
+  }
+  if (cur) lines.push(cur);
+  return lines.slice(0, 4);
+}
+
+function renderBentoPreview() {
+  if (!dom.bpTop || !dom.bpText) return;
+  const creamColor = byId(CREAM_COLORS, state.creamColor) || CREAM_COLORS[0];
+  const textColor = byId(INSCRIPTION_COLORS, state.inscriptionColor) || INSCRIPTION_COLORS[0];
+  dom.bpTop.setAttribute('fill', creamColor.hex);
+
+  const raw = state.inscription.trim();
+  const placeholder = !raw;
+  const text = raw || 'Ваша надпись';
+  // Подбираем размер и перенос, чтобы фраза до 40 символов красиво легла на торт
+  let fontSize = 22;
+  let maxChars = 12;
+  if (text.length > 12) { fontSize = 19; maxChars = 14; }
+  if (text.length > 28) { fontSize = 16; maxChars = 17; }
+  let lines = wrapInscription(text, maxChars);
+  if (lines.length > 3) {
+    fontSize = 14;
+    lines = wrapInscription(text, 20);
+  }
+  const lineH = Math.round(fontSize * 1.12);
+  const startY = 124 - ((lines.length - 1) * lineH) / 2 + fontSize * 0.32;
+  dom.bpText.setAttribute('font-size', String(fontSize));
+  dom.bpText.setAttribute('fill', placeholder ? '#A99E94' : textColor.hex);
+  dom.bpText.setAttribute('fill-opacity', placeholder ? '.7' : '1');
+  dom.bpText.innerHTML = lines
+    .map((line, i) => `<tspan x="180" y="${(startY + i * lineH).toFixed(1)}">${escapeHtml(line)}</tspan>`)
+    .join('');
+}
+
+function renderIdeas() {
+  if (!dom.ideasChips || !dom.ideasList) return;
+  dom.ideasChips.innerHTML = INSCRIPTION_IDEAS.map((cat) => `<button class="chip${cat.id === state.ideasCat ? ' is-active' : ''}" type="button"
+    data-idea-cat="${cat.id}" aria-pressed="${cat.id === state.ideasCat}">${escapeHtml(cat.label)}</button>`).join('');
+  const cat = INSCRIPTION_IDEAS.find((c) => c.id === state.ideasCat) || INSCRIPTION_IDEAS[0];
+  dom.ideasList.innerHTML = cat.items
+    .map((phrase) => `<button class="idea" type="button" data-idea="${escapeHtml(phrase)}">${escapeHtml(phrase)}</button>`)
+    .join('');
+}
+
+function applyInscription(value) {
+  const text = String(value).slice(0, INSCRIPTION_MAX);
+  state.inscription = text;
+  if (dom.inscription) dom.inscription.value = text;
+  if (dom.inscriptionCount) dom.inscriptionCount.textContent = `${text.length}/${INSCRIPTION_MAX}`;
+  renderBentoPreview();
+  renderSummary();
 }
 
 // ---------- Референс ----------
@@ -343,6 +426,7 @@ function showStep(index, { scroll = true } = {}) {
   if (dom.builderBarNext) dom.builderBarNext.textContent = idx === WIZARD_STEPS.length - 1 ? 'Оформить' : 'Далее →';
   renderWizardDots();
   if (cur.id === 'summary') renderSummary();
+  if (cur.id === 'decor') renderBentoPreview();
   if (scroll) scrollToBuilder();
 }
 
@@ -386,6 +470,8 @@ function buildOrder() {
     extras,
     date: state.date,
     inscription: state.inscription.trim(),
+    creamColor: byId(CREAM_COLORS, state.creamColor) || CREAM_COLORS[0],
+    inscriptionColor: byId(INSCRIPTION_COLORS, state.inscriptionColor) || INSCRIPTION_COLORS[0],
     referenceName: state.referenceName,
     total: fmt.price + extras.reduce((sum, e) => sum + e.price, 0),
   };
@@ -398,11 +484,13 @@ function buildOrderText(order) {
     '',
     `Формат: ${order.format.name} (${order.format.meta}) — ${formatPrice(order.format.price)}`,
     `Бисквит: ${order.sponge.name}`,
-    `Крем: ${order.cream.name}`,
+    `Крем: ${order.cream.name} (цвет крема: ${order.creamColor?.name || 'молочный'})`,
     `Начинка: ${order.filling.name}`,
     `Дата: ${formatLongDate(order.date)}`,
   ];
-  if (order.inscription) lines.push(`Надпись: «${order.inscription}»`);
+  if (order.inscription) {
+    lines.push(`Надпись: «${order.inscription}» (цвет: ${order.inscriptionColor?.name || 'графит'})`);
+  }
   if (order.extras.length) {
     lines.push(`Допы: ${order.extras.map((e) => `${e.name} (+${formatPrice(e.price)})`).join(', ')}`);
   }
@@ -456,11 +544,13 @@ function renderOrderCard(order, text) {
   const rows = [
     ['Формат', `${order.format.name} · ${order.format.meta}`, order.format.price],
     ['Бисквит', order.sponge.name],
-    ['Крем', order.cream.name],
+    ['Крем', `${order.cream.name} · ${(order.creamColor?.name || 'молочный').toLowerCase()}`],
     ['Начинка', order.filling.name],
     ['Дата', formatLongDate(order.date)],
   ];
-  if (order.inscription) rows.push(['Надпись', `«${order.inscription}»`]);
+  if (order.inscription) {
+    rows.push(['Надпись', `«${order.inscription}» · ${(order.inscriptionColor?.name || 'графит').toLowerCase()}`]);
+  }
   for (const ex of order.extras) rows.push(['Доп', ex.name, ex.price]);
   if (order.referenceName) rows.push(['Референс', 'пришлю фото в чат']);
   dom.orderLines.innerHTML = rows
@@ -665,6 +755,14 @@ export function initConstructor() {
   dom.wizardFill = document.getElementById('wizard-fill');
   dom.wizardToSummary = document.getElementById('wizard-to-summary');
   dom.builderBarNext = document.getElementById('builder-bar-next');
+  dom.bpTop = document.getElementById('bp-top');
+  dom.bpText = document.getElementById('bp-text');
+  dom.creamColors = document.getElementById('cream-colors');
+  dom.inscriptionColors = document.getElementById('inscription-colors');
+  dom.ideasToggle = document.getElementById('ideas-toggle');
+  dom.ideasPanel = document.getElementById('ideas-panel');
+  dom.ideasChips = document.getElementById('ideas-chips');
+  dom.ideasList = document.getElementById('ideas-list');
 
   dom.formatOptions.innerHTML = FORMATS.map(formatOption).join('');
   dom.spongeOptions.innerHTML = SPONGES.map((s) => choiceOption(s, 'sponge')).join('');
@@ -699,12 +797,45 @@ export function initConstructor() {
     }
   });
 
-  // Надпись
-  dom.inscription.addEventListener('input', () => {
-    state.inscription = dom.inscription.value.slice(0, INSCRIPTION_MAX);
-    if (dom.inscription.value !== state.inscription) dom.inscription.value = state.inscription;
-    dom.inscriptionCount.textContent = `${state.inscription.length}/${INSCRIPTION_MAX}`;
+  // Надпись + live-превью
+  dom.inscription.addEventListener('input', () => applyInscription(dom.inscription.value));
+
+  // Цвета крема и надписи
+  dom.creamColors?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cream-color]');
+    if (!btn) return;
+    state.creamColor = btn.dataset.creamColor;
+    renderSwatches();
+    renderBentoPreview();
     renderSummary();
+  });
+  dom.inscriptionColors?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-inscription-color]');
+    if (!btn) return;
+    state.inscriptionColor = btn.dataset.inscriptionColor;
+    renderSwatches();
+    renderBentoPreview();
+    renderSummary();
+  });
+
+  // Генератор идей для надписи
+  dom.ideasToggle?.addEventListener('click', () => {
+    state.ideasOpen = !state.ideasOpen;
+    if (dom.ideasPanel) dom.ideasPanel.hidden = !state.ideasOpen;
+    dom.ideasToggle.setAttribute('aria-expanded', String(state.ideasOpen));
+    if (state.ideasOpen) renderIdeas();
+  });
+  dom.ideasChips?.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-idea-cat]');
+    if (!chip) return;
+    state.ideasCat = chip.dataset.ideaCat;
+    renderIdeas();
+  });
+  dom.ideasList?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-idea]');
+    if (!btn) return;
+    applyInscription(btn.dataset.idea);
+    showToast('Надпись подставлена — можно поправить под себя');
   });
 
   // Референс
@@ -841,6 +972,9 @@ export function initConstructor() {
     }
   });
 
+  renderSwatches();
+  renderBentoPreview();
+  renderIdeas();
   showStep(0, { scroll: false });
   renderSummary();
   loadMonth();
