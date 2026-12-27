@@ -2,7 +2,7 @@
 
 ## Текущее состояние (2026-12-27)
 - Медиа: 50 реальных фото из Загрузок разложены в `raw_screens/<категория>/` (bento_art 13, process 13, reviews 8, bento_min 6, bento_xl 6, tiramisu 3, cake_to_go 1; pp_bez_sahara пусто), прогнан `process_media.py --force` → `public/media/` (WebP 4:5 + 1:1 + миниатюры + `manifest.json`).
-- Флаги имени в `process_media.py`: `hero_` → `hero:true` (без обрезки UI), `about_` → `about:true`; префикс не попадает в `title`/`slug`. Hero — `bento_min/lyubov` («Любовь»), фото «О кондитере» — `process/elena-s-bento`.
+- Флаги имени в `process_media.py`: `hero_` → `hero:true` (без обрезки UI), `about_` → `about:true`; префикс не попадает в `title`/`slug`. Hero — `bento_min/lyubov` («Любовь»), фото «О кондитере» — `process/elena-portret` (портрет в шоколадной футболке, ручная обрезка 4:5 по грудь; «Елена с бенто» — в галерее процесса).
 - UI: бейдж «Хит» вынесен в верхний угол карточки (`option--choice .option__badge`), `builder-bar` скрывается через IntersectionObserver при видимой `.summary-card`, tap-highlight отключён для ссылок/карточек/чипов.
 - GitHub Pages: `node scripts/build_pages.mjs` собирает `docs/` (web + media + `.nojekyll`, все пути относительные). На `*.github.io` `apiBase='./api'` → календарь работает на локальном расписании.
 - Шрифты и иконки локальные; бэкенда нет (этап 4+ впереди).
