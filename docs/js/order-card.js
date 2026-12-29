@@ -105,7 +105,12 @@ function buildRows(order) {
     { label: 'Крем', value: `${order.cream.name} · ${creamColor.name.toLowerCase()}`, swatch: creamColor.hex },
     { label: 'Начинка', value: order.filling.name },
     { label: 'Дата', value: formatLongDate(order.date) },
+    { label: 'Получение', value: order.delivery || 'Самовывоз (Чехов)' },
+    { label: 'Время', value: order.timeSlot || 'Уточнить в чате' },
   ];
+  if (order.deliveryMode === 'delivery' && order.address) {
+    rows.push({ label: 'Адрес', value: order.address });
+  }
   if (order.inscription) {
     rows.push({
       label: 'Надпись',

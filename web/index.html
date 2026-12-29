@@ -95,10 +95,15 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__inner">
         <div class="hero__visual">
-          <div class="hero__frame">
-            <img class="hero__art" src="./assets/hero-bento.svg" width="640" height="760" fetchpriority="high"
+          <div class="hero__frame has-photo">
+            <img class="hero__art" src="./assets/hero-bento.svg" width="640" height="760"
+                 alt="" aria-hidden="true">
+            <img class="hero__photo" data-hero-photo
+                 src="./media/bento_min/lyubov-4x5.webp"
+                 srcset="./media/bento_min/lyubov-4x5-thumb.webp 540w, ./media/bento_min/lyubov-4x5.webp 1080w"
+                 sizes="(min-width: 900px) 440px, 92vw"
+                 width="1080" height="1350" fetchpriority="high" decoding="async"
                  alt="Бенто-торт Bento_history">
-            <img class="hero__photo" data-hero-photo alt="Бенто-торт Bento_history" width="1080" height="1350" hidden>
           </div>
           <div class="hero__float hero__float--top" aria-hidden="true">
             <span class="hero__float-k">~500 г</span>
@@ -238,7 +243,7 @@
         <div class="section-head reveal">
           <p class="eyebrow">Конструктор</p>
           <h2 id="builder-title">Соберите свой <em>бенто</em></h2>
-          <p class="section-lead">Семь простых шагов — и у вас готовая карточка заказа. Её можно сразу отправить Елене в MAX или Telegram: она подтвердит дату и детали.</p>
+          <p class="section-lead">Пять простых шагов — и у вас готовая карточка заказа. Её можно сразу отправить Елене в MAX или Telegram: она подтвердит дату и детали.</p>
         </div>
 
         <form class="builder__layout" id="builder-form" novalidate>
@@ -246,7 +251,7 @@
             <div class="wizard__top">
               <button class="wizard__back" type="button" id="wizard-back">← Назад</button>
               <div class="wizard__meta">
-                <span class="wizard__count" id="wizard-count">Шаг 1 из 7</span>
+                <span class="wizard__count" id="wizard-count">Шаг 1 из 5</span>
                 <strong class="wizard__name" id="wizard-name">Формат</strong>
               </div>
               <div class="wizard__dots" id="wizard-dots" role="group" aria-label="Шаги конструктора"></div>
@@ -264,37 +269,49 @@
               <div class="option-grid option-grid--formats" id="format-options"></div>
             </fieldset>
 
-            <fieldset class="step" data-step="sponge">
+            <fieldset class="step" data-step="flavor">
               <legend class="step__head">
                 <span class="step__num">02</span>
-                <span class="step__title">Бисквит</span>
-                <span class="step__hint">Входит в стоимость</span>
+                <span class="step__title">Вкус</span>
+                <span class="step__hint">Готовый или свой</span>
               </legend>
-              <div class="option-grid option-grid--fillings" id="sponge-options"></div>
-            </fieldset>
 
-            <fieldset class="step" data-step="cream">
-              <legend class="step__head">
-                <span class="step__num">03</span>
-                <span class="step__title">Крем</span>
-                <span class="step__hint">Входит в стоимость</span>
-              </legend>
-              <div class="option-grid" id="cream-options"></div>
-            </fieldset>
+              <div class="flavor-mode" id="flavor-ready-block">
+                <p class="decor-block__title">Готовый вкус в 1 клик</p>
+                <div class="ready-flavors" id="ready-flavors-options"></div>
+              </div>
 
-            <fieldset class="step" data-step="filling">
-              <legend class="step__head">
-                <span class="step__num">04</span>
-                <span class="step__title">Начинка</span>
-                <span class="step__hint">Входит в стоимость</span>
-              </legend>
-              <div class="option-grid option-grid--fillings" id="filling-options"></div>
+              <div class="flavor-custom">
+                <button class="ideas-toggle flavor-custom__toggle" type="button" id="flavor-custom-toggle" aria-expanded="false" aria-controls="flavor-custom-panel">
+                  Собрать свой вкус
+                </button>
+                <div class="flavor-custom__panel" id="flavor-custom-panel" hidden>
+                  <div class="decor-block">
+                    <span class="decor-block__title">Бисквит</span>
+                    <div class="option-grid option-grid--fillings" id="sponge-options"></div>
+                  </div>
+                  <div class="decor-block">
+                    <span class="decor-block__title">Крем</span>
+                    <div class="option-grid" id="cream-options"></div>
+                  </div>
+                  <div class="decor-block">
+                    <span class="decor-block__title">Начинка</span>
+                    <div class="option-grid option-grid--fillings" id="filling-options"></div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="field__foot" id="flavor-status" style="margin-top:10px;">Выберите готовый вкус или соберите свой.</p>
+
+              <div class="step__nav">
+                <button class="btn btn--primary" type="button" data-wizard-next="decor">К декору →</button>
+              </div>
             </fieldset>
 
             <fieldset class="step" data-step="decor">
               <legend class="step__head">
-                <span class="step__num">05</span>
-                <span class="step__title">Декор и дополнения</span>
+                <span class="step__num">03</span>
+                <span class="step__title">Декор и референс</span>
                 <span class="step__hint">По желанию</span>
               </legend>
 
@@ -385,8 +402,8 @@
 
             <fieldset class="step" data-step="date">
               <legend class="step__head">
-                <span class="step__num">06</span>
-                <span class="step__title">Дата</span>
+                <span class="step__num">04</span>
+                <span class="step__title">Дата и получение</span>
                 <span class="step__hint">Свободные окошки</span>
               </legend>
               <div class="calendar">
@@ -407,6 +424,27 @@
                 </p>
                 <p class="calendar__selected" id="cal-selected" aria-live="polite">Дата пока не выбрана</p>
               </div>
+
+              <div class="decor-block delivery-block">
+                <span class="decor-block__title">Как получить заказ</span>
+                <div class="option-grid option-grid--delivery" id="delivery-options"></div>
+                <p class="field__foot delivery-note" id="delivery-note">Самовывоз: г. Чехов, точный адрес уточним после подтверждения. Доставка: стоимость уточним при подтверждении.</p>
+              </div>
+
+              <div class="decor-block">
+                <span class="decor-block__title">Удобное окно времени</span>
+                <div class="option-grid option-grid--times" id="time-options"></div>
+              </div>
+
+              <div class="decor-block" id="address-wrap" hidden>
+                <label class="decor-block__title" for="delivery-address">Улица / ориентир (для доставки)</label>
+                <div class="field">
+                  <input class="field__input" id="delivery-address" name="deliveryAddress" type="text" maxlength="120"
+                         autocomplete="street-address" placeholder="Например: ул. Чехова, рядом с парком">
+                  <div class="field__foot"><span>Точный адрес и стоимость доставки подтвердит Елена в чате.</span></div>
+                </div>
+              </div>
+
               <div class="step__nav">
                 <button class="btn btn--primary" type="button" id="wizard-to-summary" data-wizard-next="summary" disabled>К итогу →</button>
               </div>
@@ -578,8 +616,8 @@
         <a class="btn btn--primary btn--block" id="order-telegram" href="https://t.me/lenashakhray" target="_blank" rel="noopener" data-link="telegram">Отправить в Telegram</a>
         <a class="btn btn--dark btn--block" id="order-max" href="https://max.ru/u/f9LHodD0cOL2_KRAy_2PGE5l8AlgdNVjkbwATxlfwxLDPVFBfDryxAQCSeY">Написать в MAX</a>
         <div class="order-card__secondary">
-          <button class="btn btn--ghost btn--sm" type="button" id="order-share" hidden>Поделиться файлом</button>
-          <a class="btn btn--ghost btn--sm" id="order-download" href="#" download hidden>Скачать визитку (PNG)</a>
+          <button class="btn btn--ghost btn--sm" type="button" id="order-share" hidden>Поделиться</button>
+          <a class="btn btn--ghost btn--sm" id="order-download" href="#" download hidden>Скачать PNG</a>
           <button class="btn btn--ghost btn--sm" type="button" id="order-copy">Скопировать текст</button>
         </div>
       </div>

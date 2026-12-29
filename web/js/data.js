@@ -219,4 +219,18 @@ export const INSCRIPTION_COLORS = [
   { id: 'white', name: 'Белый', hex: '#FFF9F0' },
 ];
 
+// Получение и окна времени (задел под Яндекс Доставку / API)
+export const DELIVERY_MODES = [
+  { id: 'pickup', name: 'Самовывоз (Чехов)', meta: 'Точный адрес уточним после подтверждения' },
+  { id: 'delivery', name: 'Доставка по Чехову и району', meta: 'Стоимость уточним при подтверждении' },
+];
+
+export const TIME_SLOTS = [
+  { id: '10-13', name: '10:00–13:00' },
+  { id: '13-16', name: '13:00–16:00' },
+  { id: '16-19', name: '16:00–19:00' },
+  { id: '19-21', name: '19:00–21:00' },
+  { id: 'chat', name: 'Уточнить в чате' },
+];
+
 export const CERT_AMOUNTS = [1500, 2000, 3000];

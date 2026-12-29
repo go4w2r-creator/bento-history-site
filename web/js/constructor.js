@@ -138,6 +138,85 @@ function extraOption(ex) {
   </label>`;
 }
 
+function readyFlavorOption(flavor) {
+  const active = state.readyFlavor && state.readyFlavor.id === flavor.id && flavorComplete();
+  return `<button class="ready-pick${active ? ' is-active' : ''}" type="button" data-ready-flavor="${escapeHtml(flavor.id)}" aria-pressed="${active}">
+    <span class="ready-pick__icon">${icon(flavor.icon)}</span>
+    <span class="ready-pick__body">
+      <span class="ready-pick__name">${escapeHtml(flavor.name)}</span>
+      <span class="ready-pick__meta">${escapeHtml(flavor.composition)}</span>
+    </span>
+    <span class="ready-pick__check" aria-hidden="true">${icon('check')}</span>
+  </button>`;
+}
+
+function deliveryOption(mode) {
+  const checked = state.deliveryMode === mode.id;
+  return `<label class="option option--choice option--delivery${checked ? ' is-selected' : ''}">
+    <input class="sr-only" type="radio" name="deliveryMode" value="${mode.id}" ${checked ? 'checked' : ''}>
+    <span class="option__body">
+      <span class="option__name">${escapeHtml(mode.name)}</span>
+      <span class="option__meta">${escapeHtml(mode.meta)}</span>
+    </span>
+  </label>`;
+}
+
+function timeOption(slot) {
+  const checked = state.timeSlot === slot.id;
+  return `<label class="option option--choice option--time${checked ? ' is-selected' : ''}">
+    <input class="sr-only" type="radio" name="timeSlot" value="${slot.id}" ${checked ? 'checked' : ''}>
+    <span class="option__body">
+      <span class="option__name">${escapeHtml(slot.name)}</span>
+    </span>
+  </label>`;
+}
+
+function syncDeliveryVisibility() {
+  if (!dom.addressWrap) return;
+  const isDelivery = state.deliveryMode === 'delivery';
+  dom.addressWrap.hidden = !isDelivery;
+  if (!isDelivery) {
+    state.address = '';
+    if (dom.addressInput) dom.addressInput.value = '';
+  }
+  if (dom.deliveryNote) {
+    dom.deliveryNote.textContent = isDelivery
+      ? 'Доставка по Чехову и району. Стоимость и точный адрес уточним при подтверждении.'
+      : 'Самовывоз: г. Чехов, точный адрес уточним после подтверждения. Доставка: стоимость уточним при подтверждении.';
+  }
+}
+
+function syncFlavorMode() {
+  if (dom.readyFlavors) {
+    dom.readyFlavors.querySelectorAll('[data-ready-flavor]').forEach((btn) => {
+      const active = state.readyFlavor && state.readyFlavor.id === btn.dataset.readyFlavor && flavorComplete();
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+  if (dom.flavorCustomPanel) {
+    const open = state.flavorMode === 'custom';
+    dom.flavorCustomPanel.hidden = !open;
+    if (dom.flavorCustomToggle) {
+      dom.flavorCustomToggle.setAttribute('aria-expanded', String(open));
+      dom.flavorCustomToggle.textContent = open ? 'Скрыть «Свой вкус»' : 'Собрать свой вкус';
+    }
+  }
+  if (dom.flavorStatus) {
+    if (state.readyFlavor && flavorComplete()) {
+      dom.flavorStatus.textContent = `Выбран готовый вкус: ${state.readyFlavor.name}. Можно перейти дальше или собрать свой вариант.`;
+    } else if (flavorComplete()) {
+      dom.flavorStatus.textContent = 'Свой вкус собран: бисквит, крем и начинка выбраны.';
+    } else {
+      const missing = [];
+      if (!state.sponge) missing.push('бисквит');
+      if (!state.cream) missing.push('крем');
+      if (!state.filling) missing.push('начинку');
+      dom.flavorStatus.textContent = missing.length ? `Осталось выбрать: ${missing.join(', ')}.` : 'Выберите готовый вкус или соберите свой.';
+    }
+  }
+}
+
 // ---------- Сводка заказа ----------
 function calcTotal() {
   const fmt = byId(FORMATS, state.format);
@@ -152,25 +231,36 @@ function renderSummary() {
   const sponge = byId(SPONGES, state.sponge);
   const cream = byId(CREAMS, state.cream);
   const filling = byId(FILLINGS, state.filling);
+  const delivery = byId(DELIVERY_MODES, state.deliveryMode);
+  const timeSlot = byId(TIME_SLOTS, state.timeSlot);
 
   rows.push(fmt
     ? { label: 'Формат', value: `${fmt.name} · ${fmt.meta}`, price: fmt.price }
     : { label: 'Формат', value: 'не выбран', missing: 'format' });
-  if (state.readyFlavor) rows.push({ label: 'Готовый вкус', value: state.readyFlavor.name });
+  if (state.readyFlavor) rows.push({ label: 'Вкус', value: `Готовый: ${state.readyFlavor.name}` });
   rows.push(sponge
     ? { label: 'Бисквит', value: sponge.name }
-    : { label: 'Бисквит', value: 'не выбран', missing: 'sponge' });
+    : { label: 'Бисквит', value: 'не выбран', missing: 'flavor' });
   const creamColor = byId(CREAM_COLORS, state.creamColor) || CREAM_COLORS[0];
   const inscriptionColor = byId(INSCRIPTION_COLORS, state.inscriptionColor) || INSCRIPTION_COLORS[0];
   rows.push(cream
     ? { label: 'Крем', value: `${cream.name} · ${creamColor.name.toLowerCase()}` }
-    : { label: 'Крем', value: 'не выбран', missing: 'cream' });
+    : { label: 'Крем', value: 'не выбран', missing: 'flavor' });
   rows.push(filling
     ? { label: 'Начинка', value: filling.name }
-    : { label: 'Начинка', value: 'не выбрана', missing: 'filling' });
+    : { label: 'Начинка', value: 'не выбрана', missing: 'flavor' });
   rows.push(state.date
     ? { label: 'Дата', value: formatLongDate(state.date) }
     : { label: 'Дата', value: 'не выбрана', missing: 'date' });
+  rows.push(delivery
+    ? { label: 'Получение', value: delivery.name }
+    : { label: 'Получение', value: 'не выбрано', missing: 'date' });
+  rows.push(timeSlot
+    ? { label: 'Время', value: timeSlot.name }
+    : { label: 'Время', value: 'не выбрано', missing: 'date' });
+  if (state.deliveryMode === 'delivery' && state.address.trim()) {
+    rows.push({ label: 'Адрес/ориентир', value: state.address.trim() });
+  }
   if (state.inscription.trim()) {
     rows.push({ label: 'Надпись', value: `«${state.inscription.trim()}» · ${inscriptionColor.name.toLowerCase()}` });
   }
@@ -187,16 +277,15 @@ function renderSummary() {
     .join('');
   dom.summaryTotal.textContent = formatPrice(calcTotal());
 
-  if (dom.wizardToSummary) dom.wizardToSummary.disabled = !state.date;
+  if (dom.wizardToSummary) dom.wizardToSummary.disabled = !(state.date && state.deliveryMode && state.timeSlot);
 
   // мобильная плашка в конструкторе
   if (dom.builderBarTotal) dom.builderBarTotal.textContent = formatPrice(calcTotal());
   if (dom.builderBarHint) {
     const missing = [];
-    if (!sponge) missing.push('бисквит');
-    if (!cream) missing.push('крем');
-    if (!filling) missing.push('начинка');
+    if (!sponge || !cream || !filling) missing.push('вкус');
     if (!state.date) missing.push('дату');
+    if (!state.timeSlot) missing.push('время');
     dom.builderBarHint.textContent = missing.length ? `Осталось выбрать: ${missing.join(', ')}` : 'Всё готово — оформляем!';
   }
 }
@@ -402,7 +491,7 @@ function selectDate(iso) {
   clearStepInvalid('date');
   renderCalendar();
   renderSummary();
-  if (state.step === STEP_BY_ID.date) scheduleAdvance(STEP_BY_ID.date);
+  // Не автопереходим: на этом же шаге нужно выбрать способ получения и время.
 }
 
 // ---------- Пошаговый визард ----------
@@ -491,6 +580,8 @@ function buildOrder() {
   const number = `${CONFIG.orderPrefix}-${pad(now.getDate())}${pad(now.getMonth() + 1)}-${Math.floor(1000 + Math.random() * 9000)}`;
   const fmt = byId(FORMATS, state.format);
   const extras = EXTRAS.filter((e) => state.extras.has(e.id));
+  const delivery = byId(DELIVERY_MODES, state.deliveryMode) || DELIVERY_MODES[0];
+  const timeSlot = byId(TIME_SLOTS, state.timeSlot);
   return {
     number,
     createdAt: now.toISOString(),
@@ -501,6 +592,11 @@ function buildOrder() {
     filling: byId(FILLINGS, state.filling),
     extras,
     date: state.date,
+    deliveryMode: delivery.id,
+    delivery: delivery.name,
+    deliveryMeta: delivery.meta,
+    timeSlot: timeSlot ? timeSlot.name : '',
+    address: state.deliveryMode === 'delivery' ? state.address.trim() : '',
     inscription: state.inscription.trim(),
     creamColor: byId(CREAM_COLORS, state.creamColor) || CREAM_COLORS[0],
     inscriptionColor: byId(INSCRIPTION_COLORS, state.inscriptionColor) || INSCRIPTION_COLORS[0],
@@ -520,7 +616,10 @@ function buildOrderText(order) {
     `Крем: ${order.cream.name} (цвет крема: ${order.creamColor?.name || 'молочный'})`,
     `Начинка: ${order.filling.name}`,
     `Дата: ${formatLongDate(order.date)}`,
+    `Получение: ${order.delivery || 'Самовывоз (Чехов)'}`,
+    `Время: ${order.timeSlot || 'Уточнить в чате'}`,
   ];
+  if (order.deliveryMode === 'delivery' && order.address) lines.push(`Адрес/ориентир: ${order.address}`);
   if (order.inscription) {
     lines.push(`Надпись: «${order.inscription}» (цвет: ${order.inscriptionColor?.name || 'графит'})`);
   }
@@ -529,6 +628,7 @@ function buildOrderText(order) {
   }
   if (order.referenceName) lines.push('Референс: пришлю фото в чат');
   lines.push(`Итого: ${formatPrice(order.total)}`);
+  if (order.deliveryMode === 'delivery') lines.push('Стоимость доставки: уточним при подтверждении.');
   return lines.join('\n');
 }
 
@@ -581,7 +681,10 @@ function renderOrderCard(order, text) {
     ['Крем', `${order.cream.name} · ${(order.creamColor?.name || 'молочный').toLowerCase()}`],
     ['Начинка', order.filling.name],
     ['Дата', formatLongDate(order.date)],
+    ['Получение', order.delivery || 'Самовывоз (Чехов)'],
+    ['Время', order.timeSlot || 'Уточнить в чате'],
   ];
+  if (order.deliveryMode === 'delivery' && order.address) rows.push(['Адрес', order.address]);
   if (order.inscription) {
     rows.push(['Надпись', `«${order.inscription}» · ${(order.inscriptionColor?.name || 'графит').toLowerCase()}`]);
   }
@@ -696,11 +799,11 @@ function closeOrderModal() {
 function validate() {
   const missing = [];
   if (!byId(FORMATS, state.format)) missing.push('format');
-  if (!byId(SPONGES, state.sponge)) missing.push('sponge');
-  if (!byId(CREAMS, state.cream)) missing.push('cream');
-  if (!byId(FILLINGS, state.filling)) missing.push('filling');
+  if (!flavorComplete()) missing.push('flavor');
   if (!state.date) missing.push('date');
-  return missing;
+  if (!state.timeSlot) missing.push('date');
+  if (!state.deliveryMode) missing.push('date');
+  return [...new Set(missing)];
 }
 
 function onSubmit(e) {
@@ -735,28 +838,34 @@ export function selectFormat(id, { advance = true } = {}) {
   syncSelections();
   renderSummary();
   syncInscriptionNote();
-  if (advance) showStep(STEP_BY_ID.sponge);
+  if (advance) showStep(STEP_BY_ID.flavor);
 }
 
-// Выбор одного из 4 готовых вкусов: подставляем состав и сразу переходим к декору/дате
-export function selectReadyFlavor(id) {
+// Выбор одного из 4 готовых вкусов: подставляем состав и остаёмся/переходим к декору
+export function selectReadyFlavor(id, { advance = true } = {}) {
   const flavor = byId(READY_FLAVORS, id);
   if (!dom.form || !flavor) return;
   state.readyFlavor = flavor;
+  state.flavorMode = 'ready';
   state.sponge = flavor.sponge;
   state.cream = flavor.cream;
   state.filling = flavor.filling;
-  ['format', 'sponge', 'cream', 'filling'].forEach((name) => clearStepInvalid(name));
+  clearStepInvalid('flavor');
   dom.form.querySelectorAll('input[type="radio"]').forEach((input) => {
     if (input.name === 'sponge') input.checked = input.value === flavor.sponge;
     else if (input.name === 'cream') input.checked = input.value === flavor.cream;
     else if (input.name === 'filling') input.checked = input.value === flavor.filling;
   });
-  [0, 1, 2, 3].forEach((i) => state.visited.add(i));
+  state.visited.add(STEP_BY_ID.flavor);
+  syncFlavorMode();
   syncSelections();
   renderSummary();
-  showStep(STEP_BY_ID.decor);
-  showToast(`Вкус «${flavor.name}» подставлен — осталось выбрать декор и дату`);
+  if (advance) {
+    showStep(STEP_BY_ID.decor);
+    showToast(`Вкус «${flavor.name}» выбран — можно настроить декор`);
+  } else {
+    showToast(`Вкус «${flavor.name}» выбран`);
+  }
 }
 
 // Фото-референс из галереи: качаем same-origin файл в blob, чтобы canvas PNG не травился
@@ -784,6 +893,10 @@ export function initConstructor() {
   if (!dom.form) return;
 
   dom.formatOptions = document.getElementById('format-options');
+  dom.readyFlavors = document.getElementById('ready-flavors-options');
+  dom.flavorCustomToggle = document.getElementById('flavor-custom-toggle');
+  dom.flavorCustomPanel = document.getElementById('flavor-custom-panel');
+  dom.flavorStatus = document.getElementById('flavor-status');
   dom.spongeOptions = document.getElementById('sponge-options');
   dom.creamOptions = document.getElementById('cream-options');
   dom.fillingOptions = document.getElementById('filling-options');
@@ -799,6 +912,11 @@ export function initConstructor() {
   dom.calTomorrow = document.getElementById('cal-tomorrow');
   dom.calGrid = document.getElementById('cal-grid');
   dom.calSelected = document.getElementById('cal-selected');
+  dom.deliveryOptions = document.getElementById('delivery-options');
+  dom.timeOptions = document.getElementById('time-options');
+  dom.addressWrap = document.getElementById('address-wrap');
+  dom.addressInput = document.getElementById('delivery-address');
+  dom.deliveryNote = document.getElementById('delivery-note');
   dom.summaryRows = document.getElementById('summary-rows');
   dom.summaryTotal = document.getElementById('summary-total');
   dom.submit = document.getElementById('builder-submit');
@@ -835,21 +953,41 @@ export function initConstructor() {
   dom.ideasList = document.getElementById('ideas-list');
 
   dom.formatOptions.innerHTML = FORMATS.map(formatOption).join('');
+  if (dom.readyFlavors) dom.readyFlavors.innerHTML = READY_FLAVORS.map(readyFlavorOption).join('');
   dom.spongeOptions.innerHTML = SPONGES.map((s) => choiceOption(s, 'sponge')).join('');
   dom.creamOptions.innerHTML = CREAMS.map((c) => choiceOption(c, 'cream')).join('');
   dom.fillingOptions.innerHTML = FILLINGS.map((f) => choiceOption(f, 'filling')).join('');
   dom.extrasOptions.innerHTML = EXTRAS.map(extraOption).join('');
+  if (dom.deliveryOptions) dom.deliveryOptions.innerHTML = DELIVERY_MODES.map(deliveryOption).join('');
+  if (dom.timeOptions) dom.timeOptions.innerHTML = TIME_SLOTS.map(timeOption).join('');
   if (dom.orderMax) dom.orderMax.href = CONFIG.maxUrl;
   syncInscriptionNote();
+  syncDeliveryVisibility();
+  syncFlavorMode();
 
   // Выбор вариантов
   dom.form.addEventListener('change', (e) => {
     const t = e.target;
     if (!t || !t.name) return;
     if (t.name === 'format') state.format = t.value;
-    else if (t.name === 'sponge') { state.sponge = t.value; state.readyFlavor = null; }
-    else if (t.name === 'cream') { state.cream = t.value; state.readyFlavor = null; }
-    else if (t.name === 'filling') { state.filling = t.value; state.readyFlavor = null; }
+    else if (t.name === 'sponge') { state.sponge = t.value; state.readyFlavor = null; state.flavorMode = 'custom'; }
+    else if (t.name === 'cream') { state.cream = t.value; state.readyFlavor = null; state.flavorMode = 'custom'; }
+    else if (t.name === 'filling') { state.filling = t.value; state.readyFlavor = null; state.flavorMode = 'custom'; }
+    else if (t.name === 'deliveryMode') {
+      state.deliveryMode = t.value;
+      clearStepInvalid('date');
+      syncDeliveryVisibility();
+      syncSelections();
+      renderSummary();
+      return;
+    }
+    else if (t.name === 'timeSlot') {
+      state.timeSlot = t.value;
+      clearStepInvalid('date');
+      syncSelections();
+      renderSummary();
+      return;
+    }
     else if (t.name === 'extras') {
       if (t.checked) state.extras.add(t.value);
       else state.extras.delete(t.value);
@@ -859,13 +997,14 @@ export function initConstructor() {
     } else {
       return;
     }
-    if (t.type === 'radio') clearStepInvalid(t.name);
+    if (t.type === 'radio') clearStepInvalid(t.name === 'sponge' || t.name === 'cream' || t.name === 'filling' ? 'flavor' : t.name);
     syncSelections();
     renderSummary();
     if (t.name === 'format') syncInscriptionNote();
-    // Одиночный выбор (формат/бисквит/крем/начинка) — плавный автопереход
-    if (t.type === 'radio' && t.name in STEP_BY_ID && t.name !== 'date') {
-      scheduleAdvance(STEP_BY_ID[t.name]);
+    if (t.name === 'sponge' || t.name === 'cream' || t.name === 'filling') syncFlavorMode();
+    // Автопереход только для формата. Вкус — один экран (сборный или готовый), переход вручную/по кнопке.
+    if (t.type === 'radio' && t.name === 'format') {
+      scheduleAdvance(STEP_BY_ID.format);
     }
   });
 
@@ -953,6 +1092,25 @@ export function initConstructor() {
     cal.month += 1;
     if (cal.month > 12) { cal.month = 1; cal.year += 1; }
     loadMonth();
+  });
+
+  // Готовые вкусы (1 тап)
+  dom.readyFlavors?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ready-flavor]');
+    if (!btn) return;
+    selectReadyFlavor(btn.dataset.readyFlavor, { advance: true });
+  });
+
+  // Переключатель «Собрать свой вкус»
+  dom.flavorCustomToggle?.addEventListener('click', () => {
+    state.flavorMode = state.flavorMode === 'custom' ? 'ready' : 'custom';
+    syncFlavorMode();
+  });
+
+  // Адрес доставки
+  dom.addressInput?.addEventListener('input', () => {
+    state.address = dom.addressInput.value.slice(0, 120);
+    renderSummary();
   });
 
   // Отправка
