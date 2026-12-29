@@ -421,7 +421,6 @@
       "category": "bento_min",
       "published": true,
       "source": "raw_screens/bento_min/hero_Любовь.jpg",
-      "hero": true,
       "title": "Любовь",
       "trim": "выкл",
       "variants": {
@@ -531,7 +530,8 @@
           "bytes": 31862
         }
       },
-      "processedAt": "2026-12-27T16:24:06+00:00"
+      "processedAt": "2026-12-27T16:24:06+00:00",
+      "hero": true
     },
     {
       "id": "bento_min/uzhe-ne-persik",

@@ -1,21 +1,20 @@
 // Интерактивный конструктор заказа + «визитка заказа» для MAX / Telegram.
 import { CONFIG, escapeHtml, formatFromPrice, formatPrice, icon } from './config.js';
 import {
-  CREAMS, CREAM_COLORS, EXTRAS, FILLINGS, FORMATS, INSCRIPTION_COLORS, INSCRIPTION_IDEAS, READY_FLAVORS, SPONGES, TORT_WEIGHTS,
+  CREAMS, CREAM_COLORS, DELIVERY_MODES, EXTRAS, FILLINGS, FORMATS, INSCRIPTION_COLORS, INSCRIPTION_IDEAS,
+  READY_FLAVORS, SPONGES, TIME_SLOTS, TORT_WEIGHTS,
 } from './data.js';
 import { fetchSlots, formatLongDate, monthTitle } from './slots.js';
 import { orderCardFilename, renderOrderCardBlob } from './order-card.js';
 
 const MAX_REF_BYTES = 8 * 1024 * 1024;
 const AUTO_ADVANCE_MS = 220;
-// Шаги визарда: 1 шаг на экране, 7-й — итоговая карточка «Ваш заказ»
+// Шаги визарда строго по разметке index.html: 1 шаг на экране, 5-й — итоговая карточка «Ваш заказ»
 const WIZARD_STEPS = [
   { id: 'format', name: 'Формат' },
-  { id: 'sponge', name: 'Бисквит' },
-  { id: 'cream', name: 'Крем' },
-  { id: 'filling', name: 'Начинка' },
+  { id: 'flavor', name: 'Вкус' },
   { id: 'decor', name: 'Декор и дополнения' },
-  { id: 'date', name: 'Дата' },
+  { id: 'date', name: 'Дата и получение' },
   { id: 'summary', name: 'Итог · Ваш заказ' },
 ];
 const STEP_BY_ID = Object.fromEntries(WIZARD_STEPS.map((st, i) => [st.id, i]));
@@ -23,10 +22,8 @@ const INSCRIPTION_MAX = 40;
 const STORAGE_KEY = 'bh_orders';
 const STEP_LABELS = {
   format: 'формат',
-  sponge: 'бисквит',
-  cream: 'крем',
-  filling: 'начинка',
-  date: 'дата',
+  flavor: 'вкус',
+  date: 'дату, получение и время',
 };
 
 const state = {
@@ -42,6 +39,10 @@ const state = {
   extras: new Set(),
   creamColor: 'milk',
   inscriptionColor: 'graphite',
+  flavorMode: 'ready',
+  deliveryMode: null,
+  timeSlot: null,
+  address: '',
   ideasOpen: false,
   ideasCat: INSCRIPTION_IDEAS[0].id,
   step: 0,
@@ -205,6 +206,10 @@ function syncDeliveryVisibility() {
   }
 }
 
+function flavorComplete() {
+  return Boolean(byId(SPONGES, state.sponge) && byId(CREAMS, state.cream) && byId(FILLINGS, state.filling));
+}
+
 function syncFlavorMode() {
   if (dom.readyFlavors) {
     dom.readyFlavors.querySelectorAll('[data-ready-flavor]').forEach((btn) => {
@@ -320,7 +325,6 @@ function renderSummary() {
     const missing = [];
     if (!sponge || !cream || !filling) missing.push('вкус');
     if (!state.date) missing.push('дату');
-    if (!state.timeSlot) missing.push('время');
     dom.builderBarHint.textContent = missing.length ? `Осталось выбрать: ${missing.join(', ')}` : 'Всё готово — оформляем!';
   }
 }
@@ -480,11 +484,17 @@ async function loadMonth() {
   const reqKey = calKey();
   updateCalNav();
   dom.calGrid.innerHTML = '<p class="calendar__loading">Загружаем свободные даты…</p>';
-  const data = await fetchSlots(cal.year, cal.month);
-  if (reqKey !== calKey()) return; // пользователь уже переключил месяц
-  cal.days = new Map(data.days.map((d) => [d.date, d]));
-  dom.calTomorrow.hidden = !data.tomorrowAvailable;
-  renderCalendar();
+  try {
+    const data = await fetchSlots(cal.year, cal.month);
+    if (reqKey !== calKey()) return; // пользователь уже переключил месяц
+    cal.days = new Map(data.days.map((d) => [d.date, d]));
+    dom.calTomorrow.hidden = !data.tomorrowAvailable;
+    renderCalendar();
+  } catch (err) {
+    console.error('Не удалось загрузить даты:', err);
+    dom.calGrid.innerHTML = '';
+    if (dom.calTomorrow) dom.calTomorrow.hidden = true;
+  }
 }
 
 function renderCalendar() {
@@ -550,10 +560,8 @@ function scrollToBuilder() {
 
 function stepSelected(id) {
   if (id === 'format') return Boolean(byId(FORMATS, state.format));
-  if (id === 'sponge') return Boolean(byId(SPONGES, state.sponge));
-  if (id === 'cream') return Boolean(byId(CREAMS, state.cream));
-  if (id === 'filling') return Boolean(byId(FILLINGS, state.filling));
-  if (id === 'date') return Boolean(state.date);
+  if (id === 'flavor') return flavorComplete();
+  if (id === 'date') return Boolean(state.date && state.deliveryMode && state.timeSlot);
   return true; // decor и summary необязательны/итог
 }
 

@@ -1,6 +1,6 @@
 // Лёгкий Service Worker Bento_history: кэш статики и шрифтов, офлайн-фолбэк для главной.
 // Все пути относительные — работает и в корне, и на GitHub Pages (/bento-history-site/).
-const VERSION = 'bh-v4';
+const VERSION = 'bh-v5';
 const PRECACHE = [
   './',
   './index.html',
@@ -69,19 +69,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Статика: кэш → сеть (и обновляем кэш свежим ответом)
+  // Статика: сеть → кэш (исключаем смесь старых и новых JS/CSS модулей при обновлении)
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          if (response && response.ok && response.type === 'basic') {
-            const copy = response.clone();
-            caches.open(VERSION).then((cache) => cache.put(request, copy)).catch(() => {});
-          }
-          return response;
-        })
-        .catch(() => cached || Response.error());
-      return cached || network;
-    }),
+    fetch(request)
+      .then((response) => {
+        if (response && response.ok && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(VERSION).then((cache) => cache.put(request, copy)).catch(() => {});
+        }
+        return response;
+      })
+      .catch(async () => (await caches.match(request)) || Response.error()),
   );
 });

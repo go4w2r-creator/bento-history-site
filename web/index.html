@@ -31,7 +31,11 @@
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
   <link rel="stylesheet" href="./css/sections.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    // Страховка на случай, если ES-модуль main.js не загрузился: секции не останутся скрытыми.
+    setTimeout(function () { document.documentElement.classList.add('reveal-fallback'); }, 1500);
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -112,11 +116,11 @@
             <img class="hero__art" src="./assets/hero-bento.svg" width="640" height="760"
                  alt="" aria-hidden="true">
             <img class="hero__photo" data-hero-photo
-                 src="./media/bento_min/lyubov-4x5.webp"
-                 srcset="./media/bento_min/lyubov-4x5-thumb.webp 540w, ./media/bento_min/lyubov-4x5.webp 1080w"
+                 src="./media/bento_min/s-dnem-rozhdeniya-mamochka-4x5.webp"
+                 srcset="./media/bento_min/s-dnem-rozhdeniya-mamochka-4x5-thumb.webp 540w, ./media/bento_min/s-dnem-rozhdeniya-mamochka-4x5.webp 1080w"
                  sizes="(min-width: 900px) 440px, 92vw"
                  width="1080" height="1350" fetchpriority="high" decoding="async"
-                 alt="Бенто-торт Bento_history">
+                 alt="Бенто-торт с кремом и ягодами Bento_history">
           </div>
           <div class="hero__float hero__float--top" aria-hidden="true">
             <span class="hero__float-k">~500 г</span>
@@ -426,8 +430,8 @@
             <fieldset class="step" data-step="date">
               <legend class="step__head">
                 <span class="step__num">04</span>
-                <span class="step__title">Дата и получение</span>
-                <span class="step__hint">Свободные окошки</span>
+                <span class="step__title">Получение</span>
+                <span class="step__hint">Свободно</span>
               </legend>
               <div class="calendar">
                 <div class="calendar__top">
@@ -582,7 +586,7 @@
   <div class="builder-bar" id="builder-bar" aria-hidden="true">
     <div class="builder-bar__info">
       <span class="builder-bar__total" id="builder-bar-total">от 2 000 ₽</span>
-      <span class="builder-bar__hint" id="builder-bar-hint">Осталось выбрать: бисквит, крем, начинку, дату</span>
+      <span class="builder-bar__hint" id="builder-bar-hint">Осталось выбрать: вкус, дату</span>
     </div>
     <button class="btn btn--primary" type="button" id="builder-bar-next">Далее →</button>
   </div>

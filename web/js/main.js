@@ -55,9 +55,14 @@ function initReveal() {
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
   nodes.forEach((n) => io.observe(n));
 }
+
+// Страховка: даже если observer не сработал/задержался, ни одна секция не останется невидимой.
+setTimeout(() => {
+  document.querySelectorAll('.reveal:not(.is-visible)').forEach((n) => n.classList.add('is-visible'));
+}, 1200);
 
 const MENU_PHOTOS = {
   bento_min:      { src: './media/bento_min/lyubimoy-mame-4x5.webp', alt: 'Бенто-торт с надписью' },
@@ -288,20 +293,32 @@ async function initMedia() {
   renderReviews(items);
 }
 
-initHeader();
-initMenu();
-initFlavors();
-initHeroSlotBadge();
-initSteps();
-initFaq();
-initContacts();
-initMobileBars();
-initLightbox();
-initConstructor();
-initCertificate();
-initYear();
-initMedia();
-initReveal();
+// Независимые блоки инициализируем изолированно: сбой одного не обрушивает рендер остальных.
+function safeInit(name, fn) {
+  try {
+    const result = fn();
+    if (result && typeof result.catch === 'function') {
+      result.catch((err) => console.error(`[init:${name}]`, err));
+    }
+  } catch (err) {
+    console.error(`[init:${name}]`, err);
+  }
+}
+
+safeInit('header', initHeader);
+safeInit('menu', initMenu);
+safeInit('flavors', initFlavors);
+safeInit('hero-slot-badge', initHeroSlotBadge);
+safeInit('steps', initSteps);
+safeInit('faq', initFaq);
+safeInit('contacts', initContacts);
+safeInit('mobile-bars', initMobileBars);
+safeInit('lightbox', initLightbox);
+safeInit('constructor', initConstructor);
+safeInit('certificate', initCertificate);
+safeInit('year', initYear);
+safeInit('media', initMedia);
+safeInit('reveal', initReveal);
 
 // PWA: регистрация Service Worker (только по http/https, файловый протокол пропускаем)
 function initServiceWorker() {
