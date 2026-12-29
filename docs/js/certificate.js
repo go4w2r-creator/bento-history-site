@@ -260,7 +260,7 @@ function drawCertificate(ctx) {
   ctx.fillText(`Елена Шахрай · Bento_history · ${CONFIG.pickupAddressShort}`, center, 1214);
   ctx.font = `500 19px ${BODY}`;
   ctx.fillStyle = C.muted;
-  ctx.fillText('+7 969 116-22-33 · подъезд и готовность подтвердим в чате', center, 1250);
+  ctx.fillText('+7 969 116-22-33 · время встречи и готовность подтвердим в чате', center, 1250);
 }
 
 async function renderCertificateBlob() {

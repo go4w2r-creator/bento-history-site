@@ -84,6 +84,7 @@
 }
 .hero__art,
 .hero__photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
+.hero__photo { object-position: center 44%; }
 .hero__frame.has-photo .hero__art { display: none; }
 .hero__float {
   position: absolute;
@@ -685,27 +686,18 @@
 .field__foot { display: flex; justify-content: space-between; gap: 10px; font-size: .72rem; color: var(--muted); }
 .field__foot span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.ref-upload { display: flex; flex-direction: column; gap: 8px; }
-.ref-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 50px;
-  padding: 8px 16px;
-  border: 1.5px dashed rgba(201, 138, 107, .7);
-  border-radius: 16px;
+.ref-hint {
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 14px;
   background: #FFFBF6;
-  color: var(--caramel-deep);
-  font-size: .85rem;
-  font-weight: 600;
-  text-align: center;
-  cursor: pointer;
-  transition: background .2s, border-color .2s;
+  border: 1px dashed rgba(201, 138, 107, .55);
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
-.ref-btn:hover { background: #FFF4EA; border-color: var(--caramel); }
-.ref-btn .icon { width: 20px; height: 20px; }
 .ref-preview {
+  margin-top: 10px;
   display: flex;
   align-items: center;
   gap: 11px;
@@ -719,15 +711,16 @@
 .ref-preview__text span { font-size: .72rem; line-height: 1.35; color: var(--muted); }
 .ref-preview__remove {
   flex: none;
-  width: 36px; height: 36px;
+  min-height: 36px;
+  padding: 0 12px;
   border: none;
-  border-radius: 50%;
+  border-radius: 18px;
   background: rgba(43, 38, 35, .08);
   color: var(--ink);
-  display: grid; place-items: center;
+  font-size: .74rem;
+  font-weight: 600;
   cursor: pointer;
 }
-.ref-preview__remove .icon { width: 13px; height: 13px; }
 
 /* Календарь */
 .calendar__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
@@ -1269,4 +1262,10 @@
   .cert-amounts .chip { flex: 1 1 auto; padding: 0 .7rem; }
   .order-card__row .btn { font-size: .74rem; padding: 0 .5rem; }
   .step__nav .btn { flex: 1 1 100%; }
+}
+
+/* Кнопки шагов не перекрываются чёрной фиксированной builder-bar на мобилке */
+@media (max-width: 979px) {
+  .builder { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .step { padding-bottom: calc(26px + env(safe-area-inset-bottom)); }
 }

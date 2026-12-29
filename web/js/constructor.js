@@ -7,7 +7,6 @@ import {
 import { fetchSlots, formatLongDate, monthTitle } from './slots.js';
 import { orderCardFilename, renderOrderCardBlob } from './order-card.js';
 
-const MAX_REF_BYTES = 8 * 1024 * 1024;
 const AUTO_ADVANCE_MS = 220;
 // Шаги визарда строго по разметке index.html: 1 шаг на экране, 5-й — итоговая карточка «Ваш заказ»
 const WIZARD_STEPS = [
@@ -445,12 +444,12 @@ function renderReferencePreview() {
   }
   dom.refPreview.hidden = false;
   dom.refPreview.innerHTML = `<div class="ref-preview">
-    <img class="ref-preview__img" src="${refObjectUrl}" alt="Выбранный референс">
+    <img class="ref-preview__img" src="${refObjectUrl}" alt="Ориентир из галереи">
     <div class="ref-preview__text">
-      <strong>${escapeHtml(state.referenceName)}</strong>
-      <span>Прикрепите это фото в чат MAX или Telegram при отправке визитки.</span>
+      <strong>Ориентир из галереи выбран</strong>
+      <span>Добавим фото к визитке заказа.</span>
     </div>
-    <button class="ref-preview__remove" type="button" data-ref-remove aria-label="Убрать референс">${icon('close')}</button>
+    <button class="ref-preview__remove" type="button" data-ref-remove aria-label="Убрать">Убрать</button>
   </div>`;
 }
 
@@ -459,7 +458,6 @@ function resetReference() {
   refObjectUrl = null;
   refFile = null;
   state.referenceName = '';
-  if (dom.refInput) dom.refInput.value = '';
   renderReferencePreview();
   renderSummary();
 }
@@ -981,7 +979,6 @@ export function initConstructor() {
   dom.inscription = document.getElementById('inscription');
   dom.inscriptionCount = document.getElementById('inscription-count');
   dom.inscriptionNote = document.getElementById('inscription-note');
-  dom.refInput = document.getElementById('reference-input');
   dom.refPreview = document.getElementById('reference-preview');
   dom.calPrev = document.getElementById('cal-prev');
   dom.calNext = document.getElementById('cal-next');
@@ -1071,9 +1068,6 @@ export function initConstructor() {
     else if (t.name === 'extras') {
       if (t.checked) state.extras.add(t.value);
       else state.extras.delete(t.value);
-    } else if (t.name === 'reference') {
-      handleReference(t);
-      return;
     } else {
       return;
     }
@@ -1146,29 +1140,8 @@ export function initConstructor() {
     showToast('Надпись подставлена — можно поправить под себя');
   });
 
-  // Референс
-  function handleReference(input) {
-    const file = input.files && input.files[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      showToast('Референс должен быть изображением');
-      input.value = '';
-      return;
-    }
-    if (file.size > MAX_REF_BYTES) {
-      showToast('Файл больше 8 МБ — выберите изображение поменьше');
-      input.value = '';
-      return;
-    }
-    if (refObjectUrl) URL.revokeObjectURL(refObjectUrl);
-    refObjectUrl = URL.createObjectURL(file);
-    refFile = file;
-    state.referenceName = file.name;
-    renderReferencePreview();
-    renderSummary();
-  }
-
-  dom.refPreview.addEventListener('click', (e) => {
+  // Ориентир из галереи (ручная загрузка фото убрана)
+  dom.refPreview?.addEventListener('click', (e) => {
     if (e.target.closest('[data-ref-remove]')) resetReference();
   });
 

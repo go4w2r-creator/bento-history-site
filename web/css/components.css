@@ -616,7 +616,7 @@
 .scroll-top {
   position: fixed;
   right: 14px;
-  bottom: calc(88px + env(safe-area-inset-bottom));
+  bottom: var(--scroll-top-offset, calc(20px + env(safe-area-inset-bottom)));
   z-index: 65;
   width: 46px;
   height: 46px;
@@ -631,8 +631,6 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.scroll-top.is-bar-visible { bottom: calc(88px + env(safe-area-inset-bottom)); }
-.scroll-top.is-hidden { display: none; }
 body.is-locked .scroll-top { display: none; }
 
 /* ===== Тост ===== */

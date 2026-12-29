@@ -65,12 +65,12 @@ setTimeout(() => {
 }, 1200);
 
 const MENU_PHOTOS = {
-  bento_min:      { src: './media/bento_min/lyubimoy-mame-4x5.webp', alt: 'Бенто-торт с надписью' },
+  bento_min:      { src: './media/bento_min/s-dnem-rozhdeniya-mamochka-4x5.webp', alt: 'Бенто-торт с надписью' },
   bento_art:      { src: './media/bento_art/devushka-za-stolom-4x5.webp', alt: 'Бенто-торт с рисунком кремом' },
-  bento_xl:       { src: './media/bento_xl/klubnichnaya-polyana-4x5.webp', alt: 'Большой бенто-торт XL' },
+  bento_xl:       { src: './media/bento_xl/belyy-s-yagodami-4x5.webp', alt: 'Большой белый бенто-торт XL с ягодами' },
   // Временное фото до отдельной категории тортов: самый крупный аккуратный кадр из bento_xl
   tort:           { src: './media/bento_xl/dvuhyarusnyy-s-vishney-4x5.webp', alt: 'Двухъярусный торт с вишней' },
-  cake_to_go:     { src: './media/cake_to_go/mini-nabor-6-sht-4x5.webp', alt: 'Десерт cake to go' },
+  cake_to_go:     { src: './media/bento_min/lyubov-4x5.webp', alt: 'Десерт cake to go в стаканчике' },
   cake_to_go_mini:{ src: './media/cake_to_go/mini-nabor-6-sht-4x5.webp', alt: 'Набор мини-десертов cake to go' },
   tiramisu:       { src: './media/tiramisu/v-stakanchikah-4x5.webp', alt: 'Тирамису в стаканчике' },
 };
@@ -156,7 +156,7 @@ async function initHeroSlotBadge() {
     if (!first) continue;
     const [y, m, day] = first.date.split('-').map(Number);
     const human = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' }).format(new Date(y, m - 1, day));
-    const text = first.date === tomorrowKey ? 'Свободно на завтра' : `Ближайшее окошко: ${human}`;
+    const text = first.date === tomorrowKey ? 'Можно забрать завтра' : `Ближайшее окошко: ${human}`;
     badge.innerHTML = `${icon('sparkle')}<span>${escapeHtml(text)}</span>`;
     badge.hidden = false;
     return;
@@ -209,15 +209,17 @@ function initMobileBars() {
     const showBuilder = builderVisible && !summaryVisible;
     builderBar.classList.toggle('is-visible', showBuilder);
     builderBar.setAttribute('aria-hidden', String(!showBuilder));
-    // Кнопка «Наверх» всегда выше любой видимой нижней панели (не перекрывает CTA)
+    // Единственная кнопка «Наверх»: поднимается над видимой нижней панелью через единый CSS-переменный отступ
     if (scrollTop) {
       const barHeight = Math.max(mobileBar.offsetHeight, builderBar.offsetHeight);
       const barVisible = showMobile || showBuilder;
       scrollTop.hidden = window.scrollY < 620;
-      scrollTop.classList.toggle('is-bar-visible', barVisible);
-      scrollTop.style.bottom = barVisible
-        ? `calc(${barHeight + 14}px + env(safe-area-inset-bottom))`
-        : `calc(20px + env(safe-area-inset-bottom))`;
+      document.documentElement.style.setProperty(
+        '--scroll-top-offset',
+        barVisible
+          ? `calc(${barHeight + 14}px + env(safe-area-inset-bottom))`
+          : `calc(20px + env(safe-area-inset-bottom))`,
+      );
     }
   };
 

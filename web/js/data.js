@@ -248,7 +248,7 @@ export const INSCRIPTION_COLORS = [
 
 // Получение и окна времени (задел под Яндекс Доставку / API)
 export const DELIVERY_MODES = [
-  { id: 'pickup', name: `Самовывоз (${CONFIG.pickupAddressShort})`, meta: 'Подъезд и готовность подтвердим в чате' },
+  { id: 'pickup', name: `Самовывоз (${CONFIG.pickupAddressShort})`, meta: CONFIG.pickupConfirmNote },
   { id: 'delivery', name: 'Доставка по Чехову и району', meta: 'Стоимость уточним при подтверждении' },
 ];
 

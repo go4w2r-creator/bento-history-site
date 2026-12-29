@@ -418,7 +418,7 @@
     },
     {
       "id": "bento_min/lyubov",
-      "category": "bento_min",
+      "category": "cake_to_go",
       "published": true,
       "source": "raw_screens/bento_min/hero_Любовь.jpg",
       "title": "Любовь",
@@ -472,11 +472,12 @@
           "bytes": 17310
         }
       },
-      "processedAt": "2026-12-27T16:24:03+00:00"
+      "processedAt": "2026-12-27T16:24:03+00:00",
+      "hero": true
     },
     {
       "id": "bento_min/lyubimoy-mame",
-      "category": "bento_min",
+      "category": "cake_to_go",
       "published": true,
       "source": "raw_screens/bento_min/Любимой маме.jpg",
       "title": "Любимой маме",
@@ -530,8 +531,7 @@
           "bytes": 31862
         }
       },
-      "processedAt": "2026-12-27T16:24:06+00:00",
-      "hero": true
+      "processedAt": "2026-12-27T16:24:06+00:00"
     },
     {
       "id": "bento_min/uzhe-ne-persik",
@@ -1378,7 +1378,7 @@
     {
       "id": "tiramisu/v-bokalah",
       "category": "tiramisu",
-      "published": true,
+      "published": false,
       "source": "raw_screens/tiramisu/В бокалах.jpg",
       "title": "В бокалах",
       "trim": "UI срезан",

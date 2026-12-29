@@ -336,7 +336,7 @@ function drawCard(ctx, order, refImage) {
   ctx.font = `500 19px ${BODY}`;
   ctx.fillStyle = C.muted;
   ctx.fillText(order.deliveryMode === 'pickup'
-    ? '+7 969 116-22-33 · подъезд и готовность подтвердим в чате'
+    ? '+7 969 116-22-33 · время встречи и готовность подтвердим в чате'
     : '+7 969 116-22-33 · bentohistory.ru', W / 2, 1268);
   ctx.textAlign = textAlign;
 }
