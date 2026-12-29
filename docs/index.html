@@ -4,14 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bento_history — домашние бенто-торты в Чехове | от 2 000 ₽</title>
-  <meta name="description" content="Домашний кондитер Елена Шахрай, г. Чехов. Бенто-торты от 2 000 ₽, свежие ягоды, подарочная упаковка, тирамису. Соберите заказ в конструкторе и отправьте визитку в MAX.">
+  <meta name="description" content="Домашний кондитер Елена Шахрай, Московская область, г. Чехов, ул. Мира, 7. Бенто-торты от 2 000 ₽, свежие ягоды, подарочная упаковка, тирамису. Соберите заказ в конструкторе и отправьте визитку в MAX.">
   <meta name="theme-color" content="#FAF7F2">
+  <!-- При переезде на .ru заменить домен в og:url и og:image на https://bentohistory.ru/ -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Bento_history">
-  <meta property="og:title" content="Bento_history — сладкая история в маленькой коробочке">
-  <meta property="og:description" content="Домашние бенто-торты и десерты ручной работы в Чехове. От 2 000 ₽, свежие ягоды, подарочная упаковка, тирамису.">
-  <meta property="og:url" content="https://bentohistory.ru/">
+  <meta property="og:title" content="Bento_history — домашние бенто-торты Елены Шахрай в Чехове">
+  <meta property="og:description" content="Бенто-торты и десерты ручной работы от 2 000 ₽. Самовывоз: г. Чехов, ул. Мира, 7 (по подтверждению), доставка по Чехову и району. Соберите заказ в конструкторе.">
+  <meta property="og:url" content="https://go4w2r-creator.github.io/bento-history-site/">
+  <meta property="og:image" content="https://go4w2r-creator.github.io/bento-history-site/media/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
@@ -29,13 +35,20 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Bakery",
+    "@type": ["Bakery", "LocalBusiness"],
     "name": "Bento_history",
     "description": "Домашний кондитер Елена Шахрай: бенто-торты и десерты ручной работы в Чехове.",
+    "founder": { "@type": "Person", "name": "Елена Шахрай" },
     "telephone": "+7-969-116-22-33",
     "priceRange": "от 2 000 ₽",
     "areaServed": "Чехов",
-    "address": { "@type": "PostalAddress", "addressLocality": "Чехов", "addressCountry": "RU" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Мира, 7",
+      "addressLocality": "Чехов",
+      "addressRegion": "Московская область",
+      "addressCountry": "RU"
+    },
     "sameAs": ["https://t.me/lenashakhray"]
   }
   </script>
@@ -153,10 +166,11 @@
           </button>
         </div>
         <div class="works__empty" id="gallery-empty" hidden>
-          <svg class="works__empty-icon" aria-hidden="true"><use href="./assets/icons.svg#i-bento-art"></use></svg>
-          <h3>Первые сладкие истории уже скоро</h3>
-          <p>Фотографии работ вот-вот появятся здесь. А пока загляните в Telegram — там Елена делится свежими тортами.</p>
-          <a class="btn btn--ghost" href="https://t.me/lenashakhray" target="_blank" rel="noopener" data-link="telegram">Смотреть в Telegram</a>
+          <div class="works__skeleton" aria-hidden="true">
+            <span class="works__skeleton-card"></span>
+            <span class="works__skeleton-card"></span>
+            <span class="works__skeleton-card"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -205,7 +219,7 @@
           <span class="cert-promo__icon" aria-hidden="true">bh</span>
           <span class="cert-promo__text">
             <strong>Подарочный сертификат</strong>
-            <span>Именная открытка на 1 500, 2 000 или 3 000 ₽ — электронно, за пару минут.</span>
+            <span>Именная открытка на 2 000, 3 000 или 4 000 ₽ — электронно, за пару минут.</span>
           </span>
           <button class="btn btn--ghost btn--sm" type="button" id="cert-open">Подарить</button>
         </div>
@@ -423,12 +437,13 @@
                   <span><span class="dot dot--selected"></span>выбрано</span>
                 </p>
                 <p class="calendar__selected" id="cal-selected" aria-live="polite">Дата пока не выбрана</p>
+                <p class="calendar__hint" id="cal-tomorrow-hint" hidden>Срочный заказ на завтра — подтвердим наличие и детали в чате</p>
               </div>
 
               <div class="decor-block delivery-block">
                 <span class="decor-block__title">Как получить заказ</span>
                 <div class="option-grid option-grid--delivery" id="delivery-options"></div>
-                <p class="field__foot delivery-note" id="delivery-note">Самовывоз: г. Чехов, точный адрес уточним после подтверждения. Доставка: стоимость уточним при подтверждении.</p>
+                <p class="field__foot delivery-note" id="delivery-note">Самовывоз: г. Чехов, ул. Мира, 7. Подъезд, время встречи и готовность заказа Елена подтвердит в чате. Доставка: стоимость уточним при подтверждении.</p>
               </div>
 
               <div class="decor-block">
@@ -459,7 +474,7 @@
                   <strong id="summary-total">2 000 ₽</strong>
                 </div>
                 <button class="btn btn--primary btn--block" type="submit" id="builder-submit">Оформить заказ</button>
-                <p class="summary-card__note">Оплата и способ получения — после подтверждения заказа Еленой. Визитка заказа с номером откроется сразу.</p>
+                <p class="summary-card__note">Оплата и способ получения — после подтверждения заказа Еленой. Самовывоз: г. Чехов, ул. Мира, 7 — подъезд, время встречи и готовность заказа Елена подтвердит в чате. Визитка заказа с номером откроется сразу.</p>
               </div>
             </section>
           </div>
@@ -502,7 +517,8 @@
           </div>
           <div class="contact__meta">
             <a href="tel:+79691162233" data-link="phone">+7 969 116-22-33</a>
-            <span>г. Чехов · доставка по городу и району</span>
+            <span>Самовывоз: Московская область, г. Чехов, ул. Мира, 7 · доставка по городу и району</span>
+            <span>Подъезд, время встречи и готовность заказа Елена подтвердит в чате</span>
           </div>
         </div>
       </div>
@@ -534,7 +550,8 @@
           <a href="tel:+79691162233" data-link="phone">+7 969 116-22-33</a>
           <a href="https://max.ru/u/f9LHodD0cOL2_KRAy_2PGE5l8AlgdNVjkbwATxlfwxLDPVFBfDryxAQCSeY" target="_blank" rel="noopener" data-link="max">MAX</a>
           <a href="https://t.me/lenashakhray" target="_blank" rel="noopener" data-link="telegram">Telegram @lenashakhray</a>
-          <span>г. Чехов · доставка по городу и району</span>
+          <span>Самовывоз: г. Чехов, ул. Мира, 7</span>
+          <span>Подъезд и готовность подтвердим в чате</span>
         </div>
       </div>
       <div class="footer__bottom">

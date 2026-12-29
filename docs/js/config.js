@@ -2,6 +2,9 @@
 export const CONFIG = Object.freeze({
   brand: 'Bento_history',
   city: 'Чехов',
+  pickupAddress: 'Московская область, г. Чехов, ул. Мира, 7',
+  pickupAddressShort: 'г. Чехов, ул. Мира, 7',
+  pickupConfirmNote: 'Подъезд, время встречи и готовность заказа Елена подтвердит в чате',
   phone: '+7 969 116-22-33',
   phoneHref: 'tel:+79691162233',
   maxUrl: 'https://max.ru/u/f9LHodD0cOL2_KRAy_2PGE5l8AlgdNVjkbwATxlfwxLDPVFBfDryxAQCSeY',

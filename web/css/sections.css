@@ -808,6 +808,15 @@
 .calendar__selected { margin: 9px 0 0; font-size: .85rem; color: var(--ink-soft); }
 .calendar__selected.is-chosen { color: var(--ink); }
 .calendar__selected strong { font-weight: 600; }
+.calendar__hint {
+  margin: 8px 0 0;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(201, 138, 107, .12);
+  font-size: .76rem;
+  line-height: 1.4;
+  color: var(--caramel-dark, #8C523B);
+}
 
 /* Сводка заказа */
 .builder__summary { min-width: 0; }

@@ -1,6 +1,6 @@
 // Генерация PNG-карточки заказа на <canvas> (палитра сайта: #FAF7F2, #2B2623, #C98A6B).
 // Используется в визитке заказа для «Поделиться» (navigator.share) и скачивания.
-import { formatPrice } from './config.js';
+import { CONFIG, formatPrice } from './config.js';
 import { formatLongDate } from './slots.js';
 
 const W = 1080;
@@ -105,7 +105,7 @@ function buildRows(order) {
     { label: 'Крем', value: `${order.cream.name} · ${creamColor.name.toLowerCase()}`, swatch: creamColor.hex },
     { label: 'Начинка', value: order.filling.name },
     { label: 'Дата', value: formatLongDate(order.date) },
-    { label: 'Получение', value: order.delivery || 'Самовывоз (Чехов)' },
+    { label: 'Получение', value: order.delivery || `Самовывоз (${CONFIG.pickupAddressShort})` },
     { label: 'Время', value: order.timeSlot || 'Уточнить в чате' },
   ];
   if (order.deliveryMode === 'delivery' && order.address) {
@@ -323,10 +323,12 @@ function drawCard(ctx, order, refImage) {
   ctx.textAlign = 'center';
   ctx.font = `600 21px ${BODY}`;
   ctx.fillStyle = C.inkSoft;
-  ctx.fillText('Елена Шахрай · Bento_history · г. Чехов', W / 2, 1236);
+  ctx.fillText(`Елена Шахрай · Bento_history · ${CONFIG.pickupAddressShort}`, W / 2, 1236);
   ctx.font = `500 19px ${BODY}`;
   ctx.fillStyle = C.muted;
-  ctx.fillText('+7 969 116-22-33 · bentohistory.ru', W / 2, 1268);
+  ctx.fillText(order.deliveryMode === 'pickup'
+    ? '+7 969 116-22-33 · подъезд и готовность подтвердим в чате'
+    : '+7 969 116-22-33 · bentohistory.ru', W / 2, 1268);
   ctx.textAlign = textAlign;
 }
 

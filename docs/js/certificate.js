@@ -41,7 +41,9 @@ function certText() {
   ];
   if (state.name.trim()) lines.push(`Для кого: ${state.name.trim()}`);
   if (state.wish.trim()) lines.push(`Пожелание: «${state.wish.trim()}»`);
-  lines.push('Г. Чехов · +7 969 116-22-33 · bentohistory.ru');
+  lines.push(`Самовывоз: ${CONFIG.pickupAddress}`);
+  lines.push(CONFIG.pickupConfirmNote);
+  lines.push('+7 969 116-22-33 · bentohistory.ru');
   return lines.join('\n');
 }
 
@@ -255,10 +257,10 @@ function drawCertificate(ctx) {
 
   ctx.font = `600 22px ${BODY}`;
   ctx.fillStyle = C.inkSoft;
-  ctx.fillText('Елена Шахрай · Bento_history · г. Чехов', center, 1214);
+  ctx.fillText(`Елена Шахрай · Bento_history · ${CONFIG.pickupAddressShort}`, center, 1214);
   ctx.font = `500 19px ${BODY}`;
   ctx.fillStyle = C.muted;
-  ctx.fillText('+7 969 116-22-33 · bentohistory.ru', center, 1250);
+  ctx.fillText('+7 969 116-22-33 · подъезд и готовность подтвердим в чате', center, 1250);
 }
 
 async function renderCertificateBlob() {

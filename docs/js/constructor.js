@@ -181,8 +181,8 @@ function syncDeliveryVisibility() {
   }
   if (dom.deliveryNote) {
     dom.deliveryNote.textContent = isDelivery
-      ? 'Доставка по Чехову и району. Стоимость и точный адрес уточним при подтверждении.'
-      : 'Самовывоз: г. Чехов, точный адрес уточним после подтверждения. Доставка: стоимость уточним при подтверждении.';
+      ? 'Доставка по Чехову и району. Стоимость и адрес уточним при подтверждении.'
+      : `Самовывоз: ${CONFIG.pickupAddress}. ${CONFIG.pickupConfirmNote}. Доставка: стоимость уточним при подтверждении.`;
   }
 }
 
@@ -484,10 +484,18 @@ function renderCalendar() {
   dom.calGrid.innerHTML = cells.join('');
 }
 
+function tomorrowISO() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + 1);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 function selectDate(iso) {
   state.date = iso;
   dom.calSelected.innerHTML = `Выбрано: <strong>${escapeHtml(formatLongDate(iso))}</strong>`;
   dom.calSelected.classList.add('is-chosen');
+  if (dom.calTomorrowHint) dom.calTomorrowHint.hidden = iso !== tomorrowISO();
   clearStepInvalid('date');
   renderCalendar();
   renderSummary();
@@ -616,9 +624,14 @@ function buildOrderText(order) {
     `Крем: ${order.cream.name} (цвет крема: ${order.creamColor?.name || 'молочный'})`,
     `Начинка: ${order.filling.name}`,
     `Дата: ${formatLongDate(order.date)}`,
-    `Получение: ${order.delivery || 'Самовывоз (Чехов)'}`,
+    `Получение: ${order.delivery || `Самовывоз (${CONFIG.pickupAddressShort})`}`,
     `Время: ${order.timeSlot || 'Уточнить в чате'}`,
   ];
+  if (order.deliveryMode === 'pickup') {
+    lines.push(`Адрес самовывоза: ${CONFIG.pickupAddress}`);
+    lines.push(CONFIG.pickupConfirmNote);
+  }
+  if (order.date === tomorrowISO()) lines.push('Срочный заказ на завтра — подтвердим наличие и детали в чате.');
   if (order.deliveryMode === 'delivery' && order.address) lines.push(`Адрес/ориентир: ${order.address}`);
   if (order.inscription) {
     lines.push(`Надпись: «${order.inscription}» (цвет: ${order.inscriptionColor?.name || 'графит'})`);
@@ -681,7 +694,7 @@ function renderOrderCard(order, text) {
     ['Крем', `${order.cream.name} · ${(order.creamColor?.name || 'молочный').toLowerCase()}`],
     ['Начинка', order.filling.name],
     ['Дата', formatLongDate(order.date)],
-    ['Получение', order.delivery || 'Самовывоз (Чехов)'],
+    ['Получение', order.delivery || `Самовывоз (${CONFIG.pickupAddressShort})`],
     ['Время', order.timeSlot || 'Уточнить в чате'],
   ];
   if (order.deliveryMode === 'delivery' && order.address) rows.push(['Адрес', order.address]);
@@ -912,6 +925,7 @@ export function initConstructor() {
   dom.calTomorrow = document.getElementById('cal-tomorrow');
   dom.calGrid = document.getElementById('cal-grid');
   dom.calSelected = document.getElementById('cal-selected');
+  dom.calTomorrowHint = document.getElementById('cal-tomorrow-hint');
   dom.deliveryOptions = document.getElementById('delivery-options');
   dom.timeOptions = document.getElementById('time-options');
   dom.addressWrap = document.getElementById('address-wrap');
