@@ -228,6 +228,21 @@
   -webkit-box-orient: vertical;
 }
 
+.gallery__more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.gallery__count {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0;
+}
+.gallery__more .btn { min-height: 46px; min-width: 190px; }
+
 .works__empty {
   max-width: 560px;
   margin: 0 auto;
@@ -513,6 +528,29 @@
   text-align: center;
 }
 .order-card__foot a { color: var(--ink-soft); font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+/* ===== Кнопка «Наверх» ===== */
+.scroll-top {
+  position: fixed;
+  right: 14px;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  z-index: 65;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 253, 249, .96);
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.scroll-top.is-bar-visible { bottom: calc(88px + env(safe-area-inset-bottom)); }
+.scroll-top.is-hidden { display: none; }
+body.is-locked .scroll-top { display: none; }
 
 /* ===== Тост ===== */
 .toast {

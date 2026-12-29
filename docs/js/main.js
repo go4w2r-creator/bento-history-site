@@ -56,14 +56,29 @@ function initReveal() {
   nodes.forEach((n) => io.observe(n));
 }
 
+const MENU_PHOTOS = {
+  bento_min:      { src: './media/bento_min/lyubimoy-mame-4x5.webp', alt: 'Бенто-торт с надписью' },
+  bento_art:      { src: './media/bento_art/devushka-za-stolom-4x5.webp', alt: 'Бенто-торт с рисунком кремом' },
+  pp_bez_sahara:  { src: './media/bento_min/happy-birthday-shalfey-4x5.webp', alt: 'Бенто-торт (пример оформления)' },
+  bento_xl:       { src: './media/bento_xl/klubnichnaya-polyana-4x5.webp', alt: 'Большой бенто-торт XL' },
+  cake_to_go:     { src: './media/cake_to_go/mini-nabor-6-sht-4x5.webp', alt: 'Десерт cake to go' },
+  cake_to_go_mini:{ src: './media/cake_to_go/mini-nabor-6-sht-4x5.webp', alt: 'Набор мини-десертов cake to go' },
+  tiramisu:       { src: './media/tiramisu/v-stakanchikah-4x5.webp', alt: 'Тирамису в стаканчике' },
+};
+
 function initMenu() {
   const grid = document.getElementById('menu-grid');
   if (grid) {
-    grid.innerHTML = MENU.map((item, i) => `
+    grid.innerHTML = MENU.map((item, i) => {
+      const photo = MENU_PHOTOS[item.id];
+      const media = photo
+        ? `<span class="menu-card__photo"><img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.alt)}" width="1080" height="1350" loading="lazy" decoding="async"></span>`
+        : `<span class="menu-card__icon">${icon(item.icon)}</span>`;
+      return `
       <article class="menu-card reveal${item.tone === 'sage' ? ' menu-card--sage' : ''}" style="--d:${i * 45}ms">
-        <div class="menu-card__top">
-          <span class="menu-card__icon">${icon(item.icon)}</span>
-          ${item.badge ? `<span class="badge ${item.tone === 'sage' ? 'badge--sage' : ''}">${escapeHtml(item.badge)}</span>` : ''}
+        <div class="menu-card__top${photo ? ' menu-card__top--photo' : ''}">
+          ${media}
+          ${item.badge ? `<span class="badge ${item.tone === 'sage' ? 'badge--sage' : ''} menu-card__badge">${escapeHtml(item.badge)}</span>` : ''}
         </div>
         <h3 class="menu-card__name">${escapeHtml(item.name)}</h3>
         <p class="menu-card__meta">${escapeHtml(item.meta)}</p>
@@ -72,7 +87,8 @@ function initMenu() {
           <span class="menu-card__price">${formatPrice(item.price)}</span>
           <a class="menu-card__pick" href="#constructor" data-pick-format="${item.id}">Собрать ${icon('arrow')}</a>
         </div>
-      </article>`).join('');
+      </article>`;
+    }).join('');
     grid.addEventListener('click', (e) => {
       const pick = e.target.closest('[data-pick-format]');
       if (pick) selectFormat(pick.dataset.pickFormat);
@@ -121,6 +137,7 @@ function initMobileBars() {
   const mobileBar = document.getElementById('mobile-bar');
   const builderBar = document.getElementById('builder-bar');
   const builder = document.getElementById('constructor');
+  const scrollTop = document.getElementById('scroll-top');
   if (!mobileBar || !builderBar || !builder) return;
 
   const summaryCard = document.querySelector('.summary-card');
@@ -138,7 +155,23 @@ function initMobileBars() {
     const showBuilder = builderVisible && !summaryVisible;
     builderBar.classList.toggle('is-visible', showBuilder);
     builderBar.setAttribute('aria-hidden', String(!showBuilder));
+    // Кнопка «Наверх» всегда выше любой видимой нижней панели (не перекрывает CTA)
+    if (scrollTop) {
+      const barHeight = Math.max(mobileBar.offsetHeight, builderBar.offsetHeight);
+      const barVisible = showMobile || showBuilder;
+      scrollTop.hidden = window.scrollY < 620;
+      scrollTop.classList.toggle('is-bar-visible', barVisible);
+      scrollTop.style.bottom = barVisible
+        ? `calc(${barHeight + 14}px + env(safe-area-inset-bottom))`
+        : `calc(20px + env(safe-area-inset-bottom))`;
+    }
   };
+
+  if (scrollTop) {
+    scrollTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {

@@ -153,6 +153,10 @@
         </div>
         <div class="chips reveal" id="gallery-filters" role="group" aria-label="Фильтр работ" hidden></div>
         <div class="gallery" id="gallery-grid" aria-live="polite" hidden></div>
+        <div class="gallery__more" id="gallery-more" hidden>
+          <p class="gallery__count" id="gallery-more-count"></p>
+          <button class="btn btn--ghost" type="button" id="gallery-more-btn">Показать ещё</button>
+        </div>
         <div class="works__empty" id="gallery-empty" hidden>
           <svg class="works__empty-icon" aria-hidden="true"><use href="./assets/icons.svg#i-bento-art"></use></svg>
           <h3>Первые сладкие истории уже скоро</h3>
@@ -330,7 +334,7 @@
                   <input class="field__input" id="inscription" name="inscription" type="text" maxlength="40"
                          autocomplete="off" placeholder="Например: С днём рождения, Аня!" aria-describedby="inscription-count">
                   <div class="field__foot">
-                    <span>Входит в стоимость формата «Бенто»</span>
+                    <span id="inscription-note">Входит в стоимость выбранного формата</span>
                     <span id="inscription-count">0/40</span>
                   </div>
                 </div>
@@ -350,7 +354,7 @@
                     Прикрепить фото-референс
                   </label>
                   <div id="reference-preview" hidden></div>
-                  <p class="field__foot" style="margin:0;">JPG, PNG или WebP до 8 МБ. Фото прикрепите в чат при отправке визитки.</p>
+                  <p class="field__foot" style="margin:0;">JPG, PNG или WebP до 8 МБ. Фото-референс добавится прямо на карточку заказа (PNG).</p>
                 </div>
               </div>
 
@@ -609,6 +613,10 @@
       <p class="order-card__foot">Отправьте открытку получателю или напишите Елене, чтобы оформить сертификат · <a href="tel:+79691162233" data-link="phone">+7 969 116-22-33</a></p>
     </div>
   </div>
+
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="Наверх" title="Наверх" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

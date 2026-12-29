@@ -90,6 +90,14 @@ function showToast(text) {
 }
 
 // ---------- Разметка карточек ----------
+const FORMAT_HAS_INSCRIPTION = new Set(['bento_min','bento_art','pp_bez_sahara','bento_xl']);
+function inscriptionNoteForFormat(fmtId) {
+  const fmt = FORMATS.find((f) => f.id === fmtId);
+  const name = fmt ? fmt.name : 'выбранного формата';
+  if (FORMAT_HAS_INSCRIPTION.has(fmtId)) return `Входит в стоимость формата «${name}»`;
+  return `Надпись можно обсудить для формата «${name}» при подтверждении заказа`;
+}
+
 function formatOption(f) {
   const checked = state.format === f.id;
   return `<label class="option option--format${checked ? ' is-selected' : ''}${f.tone === 'sage' ? ' option--sage' : ''}">
@@ -216,6 +224,11 @@ function renderSwatches() {
       data-inscription-color="${c.id}" style="--sw:${c.hex}" title="${escapeHtml(c.name)}"
       aria-label="Надпись: ${escapeHtml(c.name)}" aria-pressed="${c.id === state.inscriptionColor}"></button>`).join('');
   }
+}
+
+function syncInscriptionNote() {
+  if (!dom.inscriptionNote) return;
+  dom.inscriptionNote.textContent = inscriptionNoteForFormat(state.format);
 }
 
 function wrapInscription(text, maxChars) {
@@ -727,6 +740,7 @@ export function initConstructor() {
   dom.extrasOptions = document.getElementById('extras-options');
   dom.inscription = document.getElementById('inscription');
   dom.inscriptionCount = document.getElementById('inscription-count');
+  dom.inscriptionNote = document.getElementById('inscription-note');
   dom.refInput = document.getElementById('reference-input');
   dom.refPreview = document.getElementById('reference-preview');
   dom.calPrev = document.getElementById('cal-prev');
@@ -776,6 +790,7 @@ export function initConstructor() {
   dom.fillingOptions.innerHTML = FILLINGS.map((f) => choiceOption(f, 'filling')).join('');
   dom.extrasOptions.innerHTML = EXTRAS.map(extraOption).join('');
   if (dom.orderMax) dom.orderMax.href = CONFIG.maxUrl;
+  syncInscriptionNote();
 
   // Выбор вариантов
   dom.form.addEventListener('change', (e) => {
@@ -797,6 +812,7 @@ export function initConstructor() {
     if (t.type === 'radio') clearStepInvalid(t.name);
     syncSelections();
     renderSummary();
+    if (t.name === 'format') syncInscriptionNote();
     // Одиночный выбор (формат/бисквит/крем/начинка) — плавный автопереход
     if (t.type === 'radio' && t.name in STEP_BY_ID && t.name !== 'date') {
       scheduleAdvance(STEP_BY_ID[t.name]);

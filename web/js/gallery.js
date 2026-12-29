@@ -3,11 +3,13 @@
 import { CONFIG, escapeHtml, icon } from './config.js';
 import { CATEGORY_LABELS, GALLERY_FILTERS } from './data.js';
 
+const PAGE_SIZE = 8;
 const state = {
   works: [],
   reviews: [],
   filter: 'all',
   list: [],
+  shown: PAGE_SIZE,
   index: 0,
   opener: null,
 };
@@ -17,6 +19,9 @@ const el = {};
 function cacheEls() {
   el.filters = document.getElementById('gallery-filters');
   el.grid = document.getElementById('gallery-grid');
+  el.moreWrap = document.getElementById('gallery-more');
+  el.moreBtn = document.getElementById('gallery-more-btn');
+  el.moreCount = document.getElementById('gallery-more-count');
   el.empty = document.getElementById('gallery-empty');
   el.reviews = document.getElementById('reviews');
   el.reviewsRail = document.getElementById('reviews-rail');
@@ -118,18 +123,35 @@ function renderGrid() {
   state.list = state.filter === 'all'
     ? state.works
     : state.works.filter((i) => i.category === state.filter);
-  el.grid.innerHTML = state.list.map(cardHtml).join('');
+  const visible = state.list.slice(0, state.shown);
+  el.grid.innerHTML = visible.map(cardHtml).join('');
   el.grid.hidden = state.list.length === 0;
   if (el.empty) el.empty.hidden = state.works.length > 0;
+  renderMore();
+}
+
+function renderMore() {
+  if (!el.moreWrap) return;
+  const total = state.list.length;
+  const shown = Math.min(state.shown, total);
+  const hasMore = shown < total;
+  el.moreWrap.hidden = total === 0;
+  if (el.moreCount) el.moreCount.textContent = `Показано ${shown} из ${total}`;
+  if (el.moreBtn) {
+    el.moreBtn.hidden = !hasMore;
+    el.moreBtn.disabled = !hasMore;
+  }
 }
 
 export function initGallery(items) {
   cacheEls();
   state.works = items.filter((i) => i.category !== 'reviews');
   state.filter = 'all';
+  state.shown = PAGE_SIZE;
   if (state.works.length === 0) {
     if (el.filters) el.filters.hidden = true;
     if (el.grid) el.grid.hidden = true;
+    if (el.moreWrap) el.moreWrap.hidden = true;
     if (el.empty) el.empty.hidden = false;
     return;
   }
@@ -147,9 +169,17 @@ function bindGalleryEvents() {
     const btn = e.target.closest('[data-filter]');
     if (!btn) return;
     state.filter = btn.dataset.filter;
+    state.shown = PAGE_SIZE;
     renderFilters();
     renderGrid();
   });
+  if (el.moreBtn && !el.moreBtn.dataset.bound) {
+    el.moreBtn.dataset.bound = '1';
+    el.moreBtn.addEventListener('click', () => {
+      state.shown += PAGE_SIZE;
+      renderGrid();
+    });
+  }
   el.grid.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-work-index]');
     if (!btn) return;
