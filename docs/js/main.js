@@ -332,3 +332,11 @@ function initServiceWorker() {
 }
 
 initServiceWorker();
+
+/* no-hash-constructor-scroll */
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href="#constructor"]');
+  if (!link) return;
+  e.preventDefault();
+  scrollToConstructor();
+});

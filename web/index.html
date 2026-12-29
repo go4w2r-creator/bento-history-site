@@ -35,6 +35,15 @@
     document.documentElement.classList.add('js');
     // Запрещаем браузеру восстанавливать прошлую позицию прокрутки (Яндекс Браузер мог возвращать к конструктору).
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash === '#constructor' && history.replaceState) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!location.hash && window.scrollY > 0) window.scrollTo(0, 0);
+    }, { once: true });
+    window.addEventListener('pageshow', function () {
+      if (!location.hash && window.scrollY > 0) window.scrollTo(0, 0);
+    });
     // Страховка на случай, если ES-модуль main.js не загрузился: секции не останутся скрытыми.
     setTimeout(function () { document.documentElement.classList.add('reveal-fallback'); }, 1500);
   </script>
