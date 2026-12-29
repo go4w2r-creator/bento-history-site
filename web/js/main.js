@@ -1,10 +1,13 @@
 // Точка входа лендинга: шапка, меню, FAQ, анимации появления, мобильные CTA, медиа.
 import { CONFIG, escapeHtml, formatPrice, icon } from './config.js';
-import { EXTRAS, FAQ, MENU, STEPS } from './data.js';
+import { CATEGORY_TO_FORMAT, EXTRAS, FAQ, MENU, READY_FLAVORS, STEPS } from './data.js';
 import {
   initGallery, initLightbox, loadManifest, renderReviews, setAboutPhoto, setHeroPhoto,
 } from './gallery.js';
-import { initConstructor, selectFormat } from './constructor.js';
+import {
+  initConstructor, scrollToConstructor, selectFormat, selectReadyFlavor, setReferenceFromUrl,
+} from './constructor.js';
+import { fetchSlots } from './slots.js';
 import { initCertificate } from './certificate.js';
 
 function initHeader() {
@@ -59,7 +62,6 @@ function initReveal() {
 const MENU_PHOTOS = {
   bento_min:      { src: './media/bento_min/lyubimoy-mame-4x5.webp', alt: 'Бенто-торт с надписью' },
   bento_art:      { src: './media/bento_art/devushka-za-stolom-4x5.webp', alt: 'Бенто-торт с рисунком кремом' },
-  pp_bez_sahara:  { src: './media/bento_min/happy-birthday-shalfey-4x5.webp', alt: 'Бенто-торт (пример оформления)' },
   bento_xl:       { src: './media/bento_xl/klubnichnaya-polyana-4x5.webp', alt: 'Большой бенто-торт XL' },
   cake_to_go:     { src: './media/cake_to_go/mini-nabor-6-sht-4x5.webp', alt: 'Десерт cake to go' },
   cake_to_go_mini:{ src: './media/cake_to_go/mini-nabor-6-sht-4x5.webp', alt: 'Набор мини-десертов cake to go' },
@@ -106,6 +108,51 @@ function initMenu() {
         </span>
         <span class="extra-item__price">+${formatPrice(ex.price)}</span>
       </div>`).join('');
+  }
+}
+
+function initFlavors() {
+  const grid = document.getElementById('flavors-grid');
+  if (!grid) return;
+  grid.innerHTML = READY_FLAVORS.map((fl, i) => {
+    const cut = fl.cutImage
+      ? `<span class="flavor-card__cut"><img src="${escapeHtml(fl.cutImage)}" alt="Разрез: ${escapeHtml(fl.name)}" loading="lazy" decoding="async"></span>`
+      : '';
+    return `<article class="flavor-card reveal" style="--d:${i * 50}ms">
+      ${cut}
+      <div class="flavor-card__head">
+        <span class="flavor-card__icon">${icon(fl.icon)}</span>
+        <h3 class="flavor-card__name">${escapeHtml(fl.name)}</h3>
+      </div>
+      <p class="flavor-card__composition">${escapeHtml(fl.composition)}</p>
+      <button class="btn btn--ghost flavor-card__pick" type="button" data-flavor="${escapeHtml(fl.id)}">Выбрать вкус ${icon('arrow')}</button>
+    </article>`;
+  }).join('');
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-flavor]');
+    if (btn) selectReadyFlavor(btn.dataset.flavor);
+  });
+}
+
+async function initHeroSlotBadge() {
+  const badge = document.getElementById('hero-slot-badge');
+  if (!badge) return;
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const tomorrowKey = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+  for (let offset = 0; offset <= 1; offset += 1) {
+    const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+    const data = await fetchSlots(d.getFullYear(), d.getMonth() + 1);
+    const first = data.days.find((day) => day.open && day.left > 0);
+    if (!first) continue;
+    const [y, m, day] = first.date.split('-').map(Number);
+    const human = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' }).format(new Date(y, m - 1, day));
+    const text = first.date === tomorrowKey ? 'Свободно на завтра' : `Ближайшее окошко: ${human}`;
+    badge.innerHTML = `${icon('sparkle')}<span>${escapeHtml(text)}</span>`;
+    badge.hidden = false;
+    return;
   }
 }
 
@@ -222,16 +269,27 @@ function initContacts() {
   });
 }
 
+function onWantSimilar(item) {
+  const formatId = CATEGORY_TO_FORMAT[item.category];
+  if (!formatId) return;
+  selectFormat(formatId, { advance: false });
+  const src = item.variants['4x5']?.src;
+  if (src) setReferenceFromUrl(src, 'Фото-референс из галереи');
+  scrollToConstructor();
+}
+
 async function initMedia() {
   const items = await loadManifest();
   setHeroPhoto(items);
   setAboutPhoto(items);
-  initGallery(items);
+  initGallery(items, { onWantSimilar });
   renderReviews(items);
 }
 
 initHeader();
 initMenu();
+initFlavors();
+initHeroSlotBadge();
 initSteps();
 initFaq();
 initContacts();

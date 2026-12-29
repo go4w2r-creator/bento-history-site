@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bento_history — домашние бенто-торты в Чехове | от 1 500 ₽</title>
-  <meta name="description" content="Домашний кондитер Елена Шахрай, г. Чехов. Бенто-торты от 1 500 ₽, ПП без сахара, подарочная упаковка. Соберите заказ в конструкторе и отправьте визитку в MAX.">
+  <title>Bento_history — домашние бенто-торты в Чехове | от 2 000 ₽</title>
+  <meta name="description" content="Домашний кондитер Елена Шахрай, г. Чехов. Бенто-торты от 2 000 ₽, свежие ягоды, подарочная упаковка, тирамису. Соберите заказ в конструкторе и отправьте визитку в MAX.">
   <meta name="theme-color" content="#FAF7F2">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Bento_history">
   <meta property="og:title" content="Bento_history — сладкая история в маленькой коробочке">
-  <meta property="og:description" content="Домашние бенто-торты и десерты ручной работы в Чехове. От 1 500 ₽, ПП без сахара, подарочная упаковка.">
+  <meta property="og:description" content="Домашние бенто-торты и десерты ручной работы в Чехове. От 2 000 ₽, свежие ягоды, подарочная упаковка, тирамису.">
   <meta property="og:url" content="https://bentohistory.ru/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
@@ -33,7 +33,7 @@
     "name": "Bento_history",
     "description": "Домашний кондитер Елена Шахрай: бенто-торты и десерты ручной работы в Чехове.",
     "telephone": "+7-969-116-22-33",
-    "priceRange": "от 1 500 ₽",
+    "priceRange": "от 2 000 ₽",
     "areaServed": "Чехов",
     "address": { "@type": "PostalAddress", "addressLocality": "Чехов", "addressCountry": "RU" },
     "sameAs": ["https://t.me/lenashakhray"]
@@ -94,52 +94,37 @@
     <!-- ===== Hero ===== -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__inner">
+        <div class="hero__visual">
+          <div class="hero__frame">
+            <img class="hero__art" src="./assets/hero-bento.svg" width="640" height="760" fetchpriority="high"
+                 alt="Бенто-торт Bento_history">
+            <img class="hero__photo" data-hero-photo alt="Бенто-торт Bento_history" width="1080" height="1350" hidden>
+          </div>
+          <div class="hero__float hero__float--top" aria-hidden="true">
+            <span class="hero__float-k">~500 г</span>
+            <span class="hero__float-v">на 1–2 персоны</span>
+          </div>
+        </div>
+
         <div class="hero__content">
           <p class="eyebrow">Домашний кондитер · г. Чехов</p>
           <h1 id="hero-title">Сладкая <em>история</em> в маленькой коробочке</h1>
           <p class="hero__lead">Бенто-торты и десерты ручной работы от Елены Шахрай. Нежный бисквит, крем и начинка на ваш вкус — в подарочной упаковке, чтобы дарить тепло.</p>
           <div class="hero__price">
             <span class="hero__price-label">Бенто на 1–2 персоны</span>
-            <span class="hero__price-value">от 1 500 <span>₽</span></span>
+            <span class="hero__price-value">от 2 000 <span>₽</span></span>
           </div>
+          <p class="hero__slot-badge" id="hero-slot-badge" hidden></p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="#constructor">Собрать свой бенто</a>
             <a class="btn btn--ghost btn--lg" href="#works">Смотреть работы</a>
           </div>
           <ul class="hero__badges" role="list">
-            <li class="badge badge--sage">ПП без сахара</li>
+            <li class="badge badge--sage">Свежие ягоды</li>
             <li class="badge">Подарочная упаковка</li>
-            <li class="badge badge--sage">Хит — фейхоа</li>
+            <li class="badge badge--sage">Тирамису</li>
           </ul>
         </div>
-
-        <div class="hero__visual">
-          <div class="hero__frame">
-            <img class="hero__art" src="./assets/hero-bento.svg" width="640" height="760" fetchpriority="high"
-                 alt="Иллюстрация: бенто-торт Bento_history с кремом, ягодами и фейхоа">
-            <img class="hero__photo" data-hero-photo alt="" width="1080" height="1350" hidden>
-          </div>
-          <div class="hero__float hero__float--top" aria-hidden="true">
-            <span class="hero__float-k">~500 г</span>
-            <span class="hero__float-v">на 1–2 персоны</span>
-          </div>
-          <div class="hero__float hero__float--bottom" aria-hidden="true">
-            <svg class="icon"><use href="./assets/icons.svg#i-leaf"></use></svg>
-            <span>ПП без сахара</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Полоса преимуществ ===== -->
-    <section class="strip" aria-label="Главное о заказах">
-      <div class="container">
-        <ul class="strip__list" role="list">
-          <li class="strip__item"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-sparkle"></use></svg>от 1 500 ₽</li>
-          <li class="strip__item"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-leaf"></use></svg>ПП без сахара</li>
-          <li class="strip__item"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-gift"></use></svg>Подарочная упаковка</li>
-          <li class="strip__item"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#i-bento-pp"></use></svg>Фейхоа — хит</li>
-        </ul>
       </div>
     </section>
 
@@ -152,10 +137,15 @@
           <p class="section-lead">Каждый торт собирается вручную под ваш повод. Загляните в галерею — а следующую историю соберём для вас.</p>
         </div>
         <div class="chips reveal" id="gallery-filters" role="group" aria-label="Фильтр работ" hidden></div>
-        <div class="gallery" id="gallery-grid" aria-live="polite" hidden></div>
+        <div class="gallery-wrap reveal" id="gallery-wrap" hidden>
+          <div class="gallery" id="gallery-grid" aria-label="Избранные работы"></div>
+          <button class="gallery__arrow gallery__arrow--prev" type="button" id="gallery-prev" aria-label="Предыдущие работы">←</button>
+          <button class="gallery__arrow gallery__arrow--next" type="button" id="gallery-next" aria-label="Следующие работы">→</button>
+        </div>
         <div class="gallery__more" id="gallery-more" hidden>
-          <p class="gallery__count" id="gallery-more-count"></p>
-          <button class="btn btn--ghost" type="button" id="gallery-more-btn">Показать ещё</button>
+          <button class="btn btn--ghost" type="button" id="gallery-all-btn">
+            Смотреть все работы (<span id="gallery-all-count">0</span>)
+          </button>
         </div>
         <div class="works__empty" id="gallery-empty" hidden>
           <svg class="works__empty-icon" aria-hidden="true"><use href="./assets/icons.svg#i-bento-art"></use></svg>
@@ -181,10 +171,10 @@
           <p class="eyebrow">Кондитер</p>
           <h2 id="about-title">Елена Шахрай</h2>
           <p>Я домашний кондитер из Чехова. Готовлю бенто-торты и десерты на своей кухне — небольшими партиями, чтобы каждому заказу уделить достаточно времени и внимания.</p>
-          <p>Люблю чистый вкус: нежный бисквит, крем и начинку на ваш выбор. А если хочется без белого сахара — соберу ПП-версию. И обязательно упакую в подарок.</p>
+          <p>Люблю чистый вкус: нежный бисквит, крем и начинку на ваш выбор. Обязательно упакую в подарок — чтобы торт сразу был готов к празднику.</p>
           <ul class="about__list" role="list">
             <li>Домашняя кухня в Чехове, ручная работа</li>
-            <li>ПП-бенто без белого сахара</li>
+            <li>Свежие ягоды и сезонные начинки</li>
             <li>Подарочная упаковка к каждому торту</li>
             <li>Рисунок кремом по вашему референсу</li>
           </ul>
@@ -199,7 +189,7 @@
         <div class="section-head section-head--center reveal">
           <p class="eyebrow">Меню</p>
           <h2 id="menu-title">Форматы и <em>цены</em></h2>
-          <p class="section-lead">Бисквит, крем и начинка — включая хит, фейхоа — уже входят в стоимость. Выберите формат, а остальное соберём в конструкторе.</p>
+          <p class="section-lead">Бисквит, крем и начинка уже входят в стоимость. Выберите формат, а остальное соберём в конструкторе.</p>
         </div>
         <div class="menu-grid" id="menu-grid"></div>
         <div class="extras reveal">
@@ -215,6 +205,30 @@
           <button class="btn btn--ghost btn--sm" type="button" id="cert-open">Подарить</button>
         </div>
         <p class="menu__note reveal">Нужен нестандартный повод или большой заказ? Напишите в <a href="https://t.me/lenashakhray" target="_blank" rel="noopener" data-link="telegram">Telegram</a> или <a href="https://max.ru/u/f9LHodD0cOL2_KRAy_2PGE5l8AlgdNVjkbwATxlfwxLDPVFBfDryxAQCSeY" target="_blank" rel="noopener" data-link="max">MAX</a> — обсудим детали.</p>
+      </div>
+    </section>
+
+    <!-- ===== Отзывы (выше конструктора; якорь #reviews сохранён) ===== -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Отзывы</p>
+          <h2 id="reviews-title">Что говорят <em>гости</em></h2>
+        </div>
+        <div class="reviews__rail" id="reviews-rail" aria-label="Отзывы клиентов"></div>
+        <p class="reviews__note">Нажмите на отзыв, чтобы увеличить.</p>
+      </div>
+    </section>
+
+    <!-- ===== 4 готовых вкуса в 1 клик ===== -->
+    <section class="section flavors" id="flavors" aria-labelledby="flavors-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Быстрый выбор</p>
+          <h2 id="flavors-title">4 готовых <em>вкуса</em> в 1 клик</h2>
+          <p class="section-lead">Уже подобранные сочетания: выберите своё — бисквит, крем и начинка подставятся в заказ автоматически.</p>
+        </div>
+        <div class="flavors__grid" id="flavors-grid"></div>
       </div>
     </section>
 
@@ -404,7 +418,7 @@
                 <div class="summary-card__rows" id="summary-rows"></div>
                 <div class="summary-card__total">
                   <span>Итого</span>
-                  <strong id="summary-total">1 500 ₽</strong>
+                  <strong id="summary-total">2 000 ₽</strong>
                 </div>
                 <button class="btn btn--primary btn--block" type="submit" id="builder-submit">Оформить заказ</button>
                 <p class="summary-card__note">Оплата и способ получения — после подтверждения заказа Еленой. Визитка заказа с номером откроется сразу.</p>
@@ -423,18 +437,6 @@
           <h2 id="how-title">От идеи до <em>сладкой истории</em> — четыре шага</h2>
         </div>
         <ol class="how__list" id="steps-list"></ol>
-      </div>
-    </section>
-
-    <!-- ===== Отзывы (показываются, когда в медиа есть категория reviews) ===== -->
-    <section class="section reviews" id="reviews" aria-labelledby="reviews-title" hidden>
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Отзывы</p>
-          <h2 id="reviews-title">Что говорят <em>гости</em></h2>
-        </div>
-        <div class="reviews__rail" id="reviews-rail" aria-label="Отзывы клиентов"></div>
-        <p class="reviews__note">Нажмите на отзыв, чтобы увеличить.</p>
       </div>
     </section>
 
@@ -507,7 +509,7 @@
   <!-- ===== Мобильные плавающие панели ===== -->
   <div class="mobile-bar" id="mobile-bar" aria-hidden="true">
     <div class="mobile-bar__info">
-      <span>от 1 500 ₽</span>
+      <span>от 2 000 ₽</span>
       <small>Бенто ~500 г · подарочная упаковка</small>
     </div>
     <a class="btn btn--primary" href="#constructor">Собрать бенто</a>
@@ -515,10 +517,23 @@
 
   <div class="builder-bar" id="builder-bar" aria-hidden="true">
     <div class="builder-bar__info">
-      <span class="builder-bar__total" id="builder-bar-total">1 500 ₽</span>
+      <span class="builder-bar__total" id="builder-bar-total">2 000 ₽</span>
       <span class="builder-bar__hint" id="builder-bar-hint">Осталось выбрать: бисквит, крем, начинку, дату</span>
     </div>
     <button class="btn btn--primary" type="button" id="builder-bar-next">Далее →</button>
+  </div>
+
+  <!-- ===== Все работы: сетка 3×3 ===== -->
+  <div class="modal gallery-modal" id="gallery-modal" hidden>
+    <div class="modal__backdrop" data-gallery-modal-close></div>
+    <div class="gallery-modal__box" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" tabindex="-1">
+      <div class="gallery-modal__head">
+        <h2 id="gallery-modal-title">Все работы</h2>
+        <button class="gallery-modal__close" type="button" data-gallery-modal-close aria-label="Закрыть галерею">✕</button>
+      </div>
+      <div class="chips gallery-modal__filters" id="gallery-modal-filters" role="group" aria-label="Фильтр всех работ"></div>
+      <div class="gallery-modal__grid" id="gallery-modal-grid"></div>
+    </div>
   </div>
 
   <!-- ===== Лайтбокс ===== -->
@@ -527,11 +542,11 @@
     <figure class="lightbox__figure" role="dialog" aria-modal="true" aria-label="Просмотр работы">
       <button class="lightbox__close" type="button" data-lb-close aria-label="Закрыть просмотр">✕</button>
       <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Предыдущее фото">←</button>
-      <img id="lightbox-img" alt="">
+      <img id="lightbox-img" alt="Бенто-торт Bento_history">
       <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Следующее фото">→</button>
       <figcaption class="lightbox__cap">
-        <span id="lightbox-title"></span>
         <span id="lightbox-count"></span>
+        <button class="lightbox__want" type="button" id="lightbox-want">Хочу похожий →</button>
       </figcaption>
     </figure>
   </div>

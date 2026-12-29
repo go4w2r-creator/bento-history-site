@@ -1,10 +1,10 @@
 /* Bento_history — секции лендинга и конструктора */
 
-/* ===== Hero ===== */
+/* ===== Hero (mobile-first: реальное фото сразу на первом экране) ===== */
 .hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(26px, 5vw, 52px) 0 clamp(46px, 8vw, 84px);
+  padding: 10px 0 30px;
 }
 .hero::before {
   content: '';
@@ -18,26 +18,21 @@
 .hero__inner {
   position: relative;
   display: grid;
-  gap: clamp(26px, 5vw, 44px);
+  gap: 16px;
   align-items: center;
 }
 .hero__content { min-width: 0; }
-.hero h1 { margin: 12px 0 16px; }
-.hero__lead {
-  font-size: clamp(.98rem, 2.2vw, 1.08rem);
-  line-height: 1.65;
-  color: var(--ink-soft);
-  max-width: 33rem;
-}
+.hero h1 { margin: 6px 0 10px; }
+.hero__lead { display: none; }
 .hero__price {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  margin: 20px 0 22px;
+  gap: 2px 12px;
+  margin: 10px 0 10px;
 }
 .hero__price-label {
-  font-size: .68rem;
+  font-size: .66rem;
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -45,38 +40,53 @@
 }
 .hero__price-value {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 2.5rem);
+  font-size: clamp(1.85rem, 6vw, 2.5rem);
   font-weight: 600;
   line-height: 1;
   color: var(--ink);
   white-space: nowrap;
 }
 .hero__price-value span { color: var(--caramel-dark); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-.hero__actions .btn { flex: 1 1 auto; }
-.hero__badges { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.hero__slot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  font-size: .76rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.hero__slot-badge .icon { width: 15px; height: 15px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.hero__actions .btn { flex: 1 1 auto; min-height: 48px; }
+.hero__badges { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.hero__badges .badge { padding: 5px 10px; font-size: .66rem; }
 
 .hero__visual {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
   margin: 0 auto;
-  padding: 0 10px;
 }
 .hero__frame {
   position: relative;
-  aspect-ratio: 640 / 760;
-  border-radius: 999px 999px 34px 34px;
+  aspect-ratio: 1 / 1;
+  max-height: min(42vh, 320px);
+  border-radius: 26px;
   overflow: hidden;
   background: #F1E3D6;
   box-shadow: var(--shadow-soft);
 }
 .hero__art,
-.hero__photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero__photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
 .hero__frame.has-photo .hero__art { display: none; }
 .hero__float {
   position: absolute;
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 2px;
   padding: 9px 13px;
@@ -104,44 +114,27 @@
   white-space: nowrap;
 }
 .hero__float--top { top: 13%; left: -2px; }
-.hero__float--bottom {
-  bottom: 9%;
-  right: -2px;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-}
-.hero__float--bottom .icon { width: 20px; height: 20px; color: var(--sage-dark); }
-.hero__float--bottom span { font-size: .8rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
 
 @media (min-width: 900px) {
+  .hero { padding: clamp(28px, 5vw, 52px) 0 clamp(46px, 8vw, 84px); }
   .hero__inner { grid-template-columns: 1.06fr .94fr; gap: clamp(32px, 5vw, 64px); }
-  .hero__visual { max-width: 440px; }
-  .hero__float--top { left: -26px; }
-  .hero__float--bottom { right: -22px; }
+  .hero__content { order: 1; }
+  .hero__visual { order: 2; max-width: 440px; padding: 0 10px; }
+  .hero h1 { margin: 12px 0 16px; }
+  .hero__lead {
+    display: block;
+    font-size: clamp(.98rem, 2.2vw, 1.08rem);
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 33rem;
+  }
+  .hero__price { margin: 20px 0 16px; }
+  .hero__actions { margin-bottom: 20px; }
+  .hero__badges .badge { padding: 6px 12px; font-size: .7rem; }
+  .hero__frame { aspect-ratio: 640 / 760; max-height: none; border-radius: 999px 999px 34px 34px; }
+  .hero__art, .hero__photo { object-position: center; }
+  .hero__float--top { display: flex; left: -26px; }
 }
-
-/* ===== Тёмная полоса преимуществ ===== */
-.strip { background: var(--ink); color: var(--cream); padding: 16px 0; }
-.strip__list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 24px;
-  list-style: none;
-  margin: 0; padding: 0;
-}
-.strip__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: .8rem;
-  font-weight: 500;
-  letter-spacing: .02em;
-  white-space: nowrap;
-}
-.strip__item .icon { width: 17px; height: 17px; color: #E0A988; }
 
 /* ===== О кондитере ===== */
 .about { background: var(--cream-2); }
@@ -349,6 +342,67 @@
   .extras__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .extra-item { align-items: flex-start; flex-wrap: wrap; }
   .extra-item__price { width: 100%; padding-left: 55px; margin-top: -4px; }
+}
+
+/* ===== 4 готовых вкуса в 1 клик ===== */
+.flavors { background: var(--cream-2); }
+.flavors__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.flavor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+}
+.flavor-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flavor-card__icon {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  flex: none;
+  border-radius: 14px;
+  background: var(--caramel-soft);
+  color: var(--caramel-deep);
+}
+.flavor-card__icon .icon { width: 24px; height: 24px; }
+.flavor-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.flavor-card__cut {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: transparent;
+}
+.flavor-card__cut img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.flavor-card__composition {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  flex: 1;
+}
+.flavor-card__pick { align-self: flex-start; min-height: 44px; }
+@media (min-width: 560px) {
+  .flavors__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (min-width: 1000px) {
+  .flavors__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ===== Конструктор (пошаговый визард) ===== */

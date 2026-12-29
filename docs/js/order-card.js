@@ -100,6 +100,7 @@ function buildRows(order) {
   const inscriptionColor = order.inscriptionColor || { name: 'Графит', hex: '#2B2623' };
   const rows = [
     { label: 'Формат', value: `${order.format.name} · ${order.format.meta} — ${formatPrice(order.format.price)}` },
+    ...(order.readyFlavor ? [{ label: 'Вкус', value: order.readyFlavor.name }] : []),
     { label: 'Бисквит', value: order.sponge.name },
     { label: 'Крем', value: `${order.cream.name} · ${creamColor.name.toLowerCase()}`, swatch: creamColor.hex },
     { label: 'Начинка', value: order.filling.name },

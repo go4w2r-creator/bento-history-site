@@ -1,7 +1,7 @@
 // Интерактивный конструктор заказа + «визитка заказа» для MAX / Telegram.
 import { CONFIG, escapeHtml, formatPrice, icon } from './config.js';
 import {
-  CREAMS, CREAM_COLORS, EXTRAS, FILLINGS, FORMATS, INSCRIPTION_COLORS, INSCRIPTION_IDEAS, SPONGES,
+  CREAMS, CREAM_COLORS, EXTRAS, FILLINGS, FORMATS, INSCRIPTION_COLORS, INSCRIPTION_IDEAS, READY_FLAVORS, SPONGES,
 } from './data.js';
 import { fetchSlots, formatLongDate, monthTitle } from './slots.js';
 import { orderCardFilename, renderOrderCardBlob } from './order-card.js';
@@ -31,6 +31,7 @@ const STEP_LABELS = {
 
 const state = {
   format: 'bento_min',
+  readyFlavor: null,
   sponge: null,
   cream: null,
   filling: null,
@@ -90,7 +91,7 @@ function showToast(text) {
 }
 
 // ---------- Разметка карточек ----------
-const FORMAT_HAS_INSCRIPTION = new Set(['bento_min','bento_art','pp_bez_sahara','bento_xl']);
+const FORMAT_HAS_INSCRIPTION = new Set(['bento_min', 'bento_art', 'bento_xl']);
 function inscriptionNoteForFormat(fmtId) {
   const fmt = FORMATS.find((f) => f.id === fmtId);
   const name = fmt ? fmt.name : 'выбранного формата';
@@ -155,6 +156,7 @@ function renderSummary() {
   rows.push(fmt
     ? { label: 'Формат', value: `${fmt.name} · ${fmt.meta}`, price: fmt.price }
     : { label: 'Формат', value: 'не выбран', missing: 'format' });
+  if (state.readyFlavor) rows.push({ label: 'Готовый вкус', value: state.readyFlavor.name });
   rows.push(sponge
     ? { label: 'Бисквит', value: sponge.name }
     : { label: 'Бисквит', value: 'не выбран', missing: 'sponge' });
@@ -493,6 +495,7 @@ function buildOrder() {
     number,
     createdAt: now.toISOString(),
     format: fmt,
+    readyFlavor: state.readyFlavor,
     sponge: byId(SPONGES, state.sponge),
     cream: byId(CREAMS, state.cream),
     filling: byId(FILLINGS, state.filling),
@@ -512,6 +515,7 @@ function buildOrderText(order) {
     `Заказ № ${order.number}`,
     '',
     `Формат: ${order.format.name} (${order.format.meta}) — ${formatPrice(order.format.price)}`,
+    ...(order.readyFlavor ? [`Готовый вкус: ${order.readyFlavor.name} — ${order.readyFlavor.composition}`] : []),
     `Бисквит: ${order.sponge.name}`,
     `Крем: ${order.cream.name} (цвет крема: ${order.creamColor?.name || 'молочный'})`,
     `Начинка: ${order.filling.name}`,
@@ -572,6 +576,7 @@ function renderOrderCard(order, text) {
   dom.orderTotal.textContent = formatPrice(order.total);
   const rows = [
     ['Формат', `${order.format.name} · ${order.format.meta}`, order.format.price],
+    ...(order.readyFlavor ? [['Вкус', order.readyFlavor.name]] : []),
     ['Бисквит', order.sponge.name],
     ['Крем', `${order.cream.name} · ${(order.creamColor?.name || 'молочный').toLowerCase()}`],
     ['Начинка', order.filling.name],
@@ -715,8 +720,12 @@ function onSubmit(e) {
   openOrderModal(order);
 }
 
-// ---------- Внешний выбор формата (клик «Собрать» в меню) ----------
-export function selectFormat(id) {
+// ---------- Внешний выбор формата и готовых вкусов ----------
+export function scrollToConstructor() {
+  scrollToBuilder();
+}
+
+export function selectFormat(id, { advance = true } = {}) {
   if (!dom.form || !byId(FORMATS, id)) return;
   state.format = id;
   dom.form.querySelectorAll('input[name="format"]').forEach((input) => {
@@ -725,7 +734,48 @@ export function selectFormat(id) {
   clearStepInvalid('format');
   syncSelections();
   renderSummary();
-  showStep(STEP_BY_ID.sponge);
+  syncInscriptionNote();
+  if (advance) showStep(STEP_BY_ID.sponge);
+}
+
+// Выбор одного из 4 готовых вкусов: подставляем состав и сразу переходим к декору/дате
+export function selectReadyFlavor(id) {
+  const flavor = byId(READY_FLAVORS, id);
+  if (!dom.form || !flavor) return;
+  state.readyFlavor = flavor;
+  state.sponge = flavor.sponge;
+  state.cream = flavor.cream;
+  state.filling = flavor.filling;
+  ['format', 'sponge', 'cream', 'filling'].forEach((name) => clearStepInvalid(name));
+  dom.form.querySelectorAll('input[type="radio"]').forEach((input) => {
+    if (input.name === 'sponge') input.checked = input.value === flavor.sponge;
+    else if (input.name === 'cream') input.checked = input.value === flavor.cream;
+    else if (input.name === 'filling') input.checked = input.value === flavor.filling;
+  });
+  [0, 1, 2, 3].forEach((i) => state.visited.add(i));
+  syncSelections();
+  renderSummary();
+  showStep(STEP_BY_ID.decor);
+  showToast(`Вкус «${flavor.name}» подставлен — осталось выбрать декор и дату`);
+}
+
+// Фото-референс из галереи: качаем same-origin файл в blob, чтобы canvas PNG не травился
+export async function setReferenceFromUrl(src, name = 'Фото-референс из галереи') {
+  try {
+    const res = await fetch(src);
+    if (!res.ok) throw new Error('Фото недоступно');
+    const blob = await res.blob();
+    if (refObjectUrl) URL.revokeObjectURL(refObjectUrl);
+    const file = new File([blob], 'gallery-reference.webp', { type: blob.type || 'image/webp' });
+    refObjectUrl = URL.createObjectURL(blob);
+    refFile = file;
+    state.referenceName = name;
+    renderReferencePreview();
+    renderSummary();
+    showToast('Фото из галереи добавлено как референс к заказу');
+  } catch {
+    showToast('Не удалось прикрепить фото — попробуйте ещё раз');
+  }
 }
 
 // ---------- Инициализация ----------
@@ -797,9 +847,9 @@ export function initConstructor() {
     const t = e.target;
     if (!t || !t.name) return;
     if (t.name === 'format') state.format = t.value;
-    else if (t.name === 'sponge') state.sponge = t.value;
-    else if (t.name === 'cream') state.cream = t.value;
-    else if (t.name === 'filling') state.filling = t.value;
+    else if (t.name === 'sponge') { state.sponge = t.value; state.readyFlavor = null; }
+    else if (t.name === 'cream') { state.cream = t.value; state.readyFlavor = null; }
+    else if (t.name === 'filling') { state.filling = t.value; state.readyFlavor = null; }
     else if (t.name === 'extras') {
       if (t.checked) state.extras.add(t.value);
       else state.extras.delete(t.value);

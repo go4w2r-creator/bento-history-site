@@ -1,32 +1,37 @@
 // Контент и прайс Bento_history. Цены — инвариант (docs/invariants.md).
-// Бисквит, крем и начинка (включая фейхоа) входят в базовую стоимость формата.
+// Бисквит, крем и начинка входят в базовую стоимость формата.
 
 export const CATEGORY_LABELS = {
   bento_min: 'Бенто',
   bento_art: 'С рисунком',
-  pp_bez_sahara: 'ПП без сахара',
   bento_xl: 'Бенто XL',
   cake_to_go: 'Cake to go',
   tiramisu: 'Тирамису',
-  process: 'Процесс',
   reviews: 'Отзывы',
 };
 
-// Фильтры галереи (reviews живут в отдельной секции)
+// Фильтры галереи только по реальным категориям работ (reviews и process не показываем)
 export const GALLERY_FILTERS = [
   { id: 'all', label: 'Все работы' },
   { id: 'bento_min', label: 'Бенто' },
   { id: 'bento_art', label: 'С рисунком' },
-  { id: 'pp_bez_sahara', label: 'ПП' },
   { id: 'bento_xl', label: 'XL' },
   { id: 'cake_to_go', label: 'Cake to go' },
   { id: 'tiramisu', label: 'Тирамису' },
-  { id: 'process', label: 'Процесс' },
 ];
+
+// Соответствие категории манифеста формату конструктора (кнопка «Хочу похожий»)
+export const CATEGORY_TO_FORMAT = {
+  bento_min: 'bento_min',
+  bento_art: 'bento_art',
+  bento_xl: 'bento_xl',
+  cake_to_go: 'cake_to_go',
+  tiramisu: 'tiramisu',
+};
 
 export const MENU = [
   {
-    id: 'bento_min', name: 'Бенто', meta: 'Надпись или минимализм · ~500 г', price: 1500,
+    id: 'bento_min', name: 'Бенто', meta: 'Надпись или минимализм · ~500 г', price: 2000,
     icon: 'bento-min',
     desc: 'Нежный бисквит, крем и ваша начинка. Надпись или лаконичный декор — на выбор.',
   },
@@ -34,11 +39,6 @@ export const MENU = [
     id: 'bento_art', name: 'Бенто с рисунком', meta: '~500 г', price: 1700,
     icon: 'bento-art', badge: 'С рисунком',
     desc: 'Бенто с рисунком кремом — по вашему эскизу, фото или идее.',
-  },
-  {
-    id: 'pp_bez_sahara', name: 'Бенто ПП', meta: 'Без белого сахара · ~500 г', price: 1700,
-    icon: 'bento-pp', badge: 'ПП', tone: 'sage',
-    desc: 'Лёгкий вариант без белого сахара — с той же заботой о вкусе и подаче.',
   },
   {
     id: 'bento_xl', name: 'Бенто XL', meta: '~1 500 г', price: 3000,
@@ -70,9 +70,8 @@ export const EXTRAS = [
 
 // Форматы конструктора (id совпадают с MENU)
 export const FORMATS = [
-  { id: 'bento_min', name: 'Бенто', meta: 'Надпись / минимализм · ~500 г', price: 1500, icon: 'bento-min' },
+  { id: 'bento_min', name: 'Бенто', meta: 'Надпись / минимализм · ~500 г', price: 2000, icon: 'bento-min' },
   { id: 'bento_art', name: 'Бенто с рисунком', meta: 'Рисунок кремом · ~500 г', price: 1700, icon: 'bento-art' },
-  { id: 'pp_bez_sahara', name: 'Бенто ПП', meta: 'Без белого сахара · ~500 г', price: 1700, icon: 'bento-pp', badge: 'ПП', tone: 'sage' },
   { id: 'bento_xl', name: 'Бенто XL', meta: 'Большой формат · ~1 500 г', price: 3000, icon: 'bento-xl', badge: 'Для компании' },
   { id: 'cake_to_go', name: 'Cake to go', meta: 'Стаканчик · 250 мл', price: 450, icon: 'cake-to-go' },
   { id: 'cake_to_go_mini', name: 'Cake to go mini', meta: '6 стаканчиков × 100 мл', price: 2000, icon: 'cake-mini', badge: '6 шт.' },
@@ -96,7 +95,55 @@ export const FILLINGS = [
   { id: 'banana', name: 'Банан', meta: 'Мягкий и нежный', icon: 'banana' },
   { id: 'salted_caramel', name: 'Солёная карамель', meta: 'Сладко-солёный баланс', icon: 'caramel' },
   { id: 'peanut', name: 'Арахис', meta: 'Хрустящая нотка', icon: 'peanut' },
-  { id: 'feijoa', name: 'Фейхоа', meta: 'Хит Bento_history', icon: 'feijoa', badge: 'Хит', tone: 'sage' },
+  { id: 'feijoa', name: 'Фейхоа', meta: 'На любителя', icon: 'feijoa' },
+];
+
+// 4 готовых вкуса в 1 клик (структура под будущую админку; cutImage — фото разреза, пока null)
+export const READY_FLAVORS = [
+  {
+    id: 'caramel_almond',
+    name: 'Карамель-миндаль',
+    composition: 'Ванильный бисквит, кремчиз, карамель, обжаренный миндаль',
+    sponge: 'vanilla',
+    cream: 'cream_cheese',
+    filling: 'salted_caramel',
+    topping: 'обжаренный миндаль',
+    icon: 'caramel',
+    cutImage: null,
+  },
+  {
+    id: 'cherry',
+    name: 'Вишня',
+    composition: 'Ванильный бисквит, кремчиз, вишнёвое конфи',
+    sponge: 'vanilla',
+    cream: 'cream_cheese',
+    filling: 'cherry',
+    topping: '',
+    icon: 'cherry',
+    cutImage: null,
+  },
+  {
+    id: 'chocolate_cherry',
+    name: 'Шоколадная вишня',
+    composition: 'Шоколадный бисквит, шоколадный крем, вишнёвое конфи',
+    sponge: 'chocolate',
+    cream: 'chocolate',
+    filling: 'cherry',
+    topping: '',
+    icon: 'cherry',
+    cutImage: null,
+  },
+  {
+    id: 'snickers',
+    name: 'Сникерс',
+    composition: 'Шоколадный бисквит, кремчиз, карамель, жареный арахис',
+    sponge: 'chocolate',
+    cream: 'cream_cheese',
+    filling: 'peanut',
+    topping: 'карамель, жареный арахис',
+    icon: 'peanut',
+    cutImage: null,
+  },
 ];
 
 export const STEPS = [
@@ -116,12 +163,8 @@ export const FAQ = [
     a: 'Свободные окошки видны в календаре конструктора. Если нужной даты нет или она отмечена как занятая — напишите в MAX или Telegram, подскажем ближайший вариант.',
   },
   {
-    q: 'Что значит «ПП без сахара»?',
-    a: 'Бенто ПП готовится без белого сахара. Состав и аллергены уточняйте при подтверждении заказа — подберём вариант под ваши пожелания.',
-  },
-  {
     q: 'Входит ли начинка в стоимость?',
-    a: 'Да, бисквит, крем и начинка — включая хит, фейхоа — уже входят в стоимость формата. Дополнительно можно добавить свечку с открыткой, стаканчик Cake to go или тирамису.',
+    a: 'Да, бисквит, крем и начинка уже входят в стоимость формата. Дополнительно можно добавить свечку с открыткой, стаканчик Cake to go или тирамису.',
   },
   {
     q: 'Можно ли с рисунком или надписью?',
