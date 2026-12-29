@@ -47,6 +47,7 @@
   white-space: nowrap;
 }
 .hero__price-value span { color: var(--caramel-dark); }
+.hero__price-note { margin: 0 0 10px; font-size: .74rem; line-height: 1.4; color: var(--muted); }
 .hero__slot-badge {
   display: inline-flex;
   align-items: center;
@@ -604,6 +605,13 @@
 .option--format .option__media { margin-bottom: 6px; }
 .option--format .option__price { margin-top: auto; padding-top: 8px; }
 .option--format .option__badge { position: absolute; top: 9px; right: 9px; }
+
+/* Компактный выбор веса для формата «Торт» */
+.tort-weight { margin-top: 14px; }
+.tort-weight__options { margin-bottom: 6px; }
+.tort-weight__options .chip { min-height: 44px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.2; }
+.tort-weight__options .chip small { font-size: .72rem; font-weight: 500; opacity: .8; }
+.tort-weight__options .chip.is-active small { opacity: .9; }
 
 .option--choice {
   align-items: center;

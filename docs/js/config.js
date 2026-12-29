@@ -21,6 +21,11 @@ export function formatPrice(value) {
   return `${Math.round(Number(value) || 0).toLocaleString('ru-RU')} ₽`;
 }
 
+// Базовая цена всегда с префиксом «от» (точная стоимость с учётом декора подтверждается в чате)
+export function formatFromPrice(value, suffix = '') {
+  return `от ${formatPrice(value)}${suffix}`;
+}
+
 export function icon(name, cls = '') {
   return `<svg class="icon${cls ? ' ' + cls : ''}" aria-hidden="true" focusable="false"><use href="${CONFIG.iconSprite}#i-${name}"></use></svg>`;
 }

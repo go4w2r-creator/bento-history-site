@@ -1,6 +1,6 @@
 // Генерация PNG-карточки заказа на <canvas> (палитра сайта: #FAF7F2, #2B2623, #C98A6B).
 // Используется в визитке заказа для «Поделиться» (navigator.share) и скачивания.
-import { CONFIG, formatPrice } from './config.js';
+import { CONFIG, formatFromPrice, formatPrice } from './config.js';
 import { formatLongDate } from './slots.js';
 
 const W = 1080;
@@ -99,7 +99,10 @@ function buildRows(order) {
   const creamColor = order.creamColor || { name: 'Молочный', hex: '#F5EBDD' };
   const inscriptionColor = order.inscriptionColor || { name: 'Графит', hex: '#2B2623' };
   const rows = [
-    { label: 'Формат', value: `${order.format.name} · ${order.format.meta} — ${formatPrice(order.format.price)}` },
+    { label: 'Формат', value: `${order.format.name} · ${order.format.meta}${order.format.id === 'tort' ? '' : ` — ${formatFromPrice(order.format.price, order.format.priceSuffix || '')}`}` },
+    ...(order.tortWeight
+      ? [{ label: 'Вес торта', value: `${order.tortWeight.label}${order.tortWeight.id === 'other' ? ' (уточнить в чате)' : ''} — ${formatFromPrice(order.tortWeight.price, order.tortWeight.suffix)}` }]
+      : []),
     ...(order.readyFlavor ? [{ label: 'Вкус', value: order.readyFlavor.name }] : []),
     { label: 'Бисквит', value: order.sponge.name },
     { label: 'Крем', value: `${order.cream.name} · ${creamColor.name.toLowerCase()}`, swatch: creamColor.hex },
@@ -317,7 +320,13 @@ function drawCard(ctx, order, refImage) {
   ctx.textAlign = 'right';
   ctx.font = `600 82px ${DISPLAY}`;
   ctx.fillStyle = C.caramelDark;
-  ctx.fillText(formatPrice(order.total), right, totalY + 16);
+  ctx.fillText(formatFromPrice(order.total), right, totalY + 16);
+
+  // Короткая пометка про точную стоимость
+  ctx.textAlign = 'center';
+  ctx.font = `500 17px ${BODY}`;
+  ctx.fillStyle = C.muted;
+  ctx.fillText('Точную стоимость с учётом декора Елена подтвердит в чате', W / 2, 1202);
 
   // Подвал
   ctx.textAlign = 'center';

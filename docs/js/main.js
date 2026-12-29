@@ -1,5 +1,5 @@
 // Точка входа лендинга: шапка, меню, FAQ, анимации появления, мобильные CTA, медиа.
-import { CONFIG, escapeHtml, formatPrice, icon } from './config.js';
+import { CONFIG, escapeHtml, formatFromPrice, formatPrice, icon } from './config.js';
 import { CATEGORY_TO_FORMAT, EXTRAS, FAQ, MENU, READY_FLAVORS, STEPS } from './data.js';
 import {
   initGallery, initLightbox, loadManifest, renderReviews, setAboutPhoto, setHeroPhoto,
@@ -63,6 +63,8 @@ const MENU_PHOTOS = {
   bento_min:      { src: './media/bento_min/lyubimoy-mame-4x5.webp', alt: 'Бенто-торт с надписью' },
   bento_art:      { src: './media/bento_art/devushka-za-stolom-4x5.webp', alt: 'Бенто-торт с рисунком кремом' },
   bento_xl:       { src: './media/bento_xl/klubnichnaya-polyana-4x5.webp', alt: 'Большой бенто-торт XL' },
+  // Временное фото до отдельной категории тортов: самый крупный аккуратный кадр из bento_xl
+  tort:           { src: './media/bento_xl/dvuhyarusnyy-s-vishney-4x5.webp', alt: 'Двухъярусный торт с вишней' },
   cake_to_go:     { src: './media/cake_to_go/mini-nabor-6-sht-4x5.webp', alt: 'Десерт cake to go' },
   cake_to_go_mini:{ src: './media/cake_to_go/mini-nabor-6-sht-4x5.webp', alt: 'Набор мини-десертов cake to go' },
   tiramisu:       { src: './media/tiramisu/v-stakanchikah-4x5.webp', alt: 'Тирамису в стаканчике' },
@@ -86,7 +88,7 @@ function initMenu() {
         <p class="menu-card__meta">${escapeHtml(item.meta)}</p>
         <p class="menu-card__desc">${escapeHtml(item.desc)}</p>
         <div class="menu-card__foot">
-          <span class="menu-card__price">${formatPrice(item.price)}</span>
+          <span class="menu-card__price">${formatFromPrice(item.price, item.priceSuffix || '')}</span>
           <a class="menu-card__pick" href="#constructor" data-pick-format="${item.id}">Собрать ${icon('arrow')}</a>
         </div>
       </article>`;

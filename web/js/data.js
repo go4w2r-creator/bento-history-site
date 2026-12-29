@@ -37,14 +37,19 @@ export const MENU = [
     desc: 'Нежный бисквит, крем и ваша начинка. Надпись или лаконичный декор — на выбор.',
   },
   {
-    id: 'bento_art', name: 'Бенто с рисунком', meta: '~500 г', price: 1700,
+    id: 'bento_art', name: 'Бенто с рисунком', meta: '~500 г', price: 2500,
     icon: 'bento-art', badge: 'С рисунком',
     desc: 'Бенто с рисунком кремом — по вашему эскизу, фото или идее.',
   },
   {
-    id: 'bento_xl', name: 'Бенто XL', meta: '~1 500 г', price: 3000,
+    id: 'bento_xl', name: 'Бенто XL', meta: '~1 кг', price: 3000,
     icon: 'bento-xl', badge: 'Для компании',
     desc: 'Большой бенто для семейного праздника, офиса или встречи с друзьями.',
+  },
+  {
+    id: 'tort', name: 'Торт', meta: 'от 1 кг', price: 2500, priceSuffix: '/кг',
+    icon: 'tort', badge: 'На заказ',
+    desc: 'Бисквит, крем и начинка на выбор, вес от 1 кг; декор обсуждается по референсу.',
   },
   {
     id: 'cake_to_go', name: 'Cake to go', meta: 'Стаканчик 250 мл', price: 450,
@@ -72,11 +77,20 @@ export const EXTRAS = [
 // Форматы конструктора (id совпадают с MENU)
 export const FORMATS = [
   { id: 'bento_min', name: 'Бенто', meta: 'Надпись / минимализм · ~500 г', price: 2000, icon: 'bento-min' },
-  { id: 'bento_art', name: 'Бенто с рисунком', meta: 'Рисунок кремом · ~500 г', price: 1700, icon: 'bento-art' },
-  { id: 'bento_xl', name: 'Бенто XL', meta: 'Большой формат · ~1 500 г', price: 3000, icon: 'bento-xl', badge: 'Для компании' },
+  { id: 'bento_art', name: 'Бенто с рисунком', meta: 'Рисунок кремом · ~500 г', price: 2500, icon: 'bento-art' },
+  { id: 'bento_xl', name: 'Бенто XL', meta: 'Большой формат · ~1 кг', price: 3000, icon: 'bento-xl', badge: 'Для компании' },
+  { id: 'tort', name: 'Торт', meta: 'от 1 кг', price: 2500, priceSuffix: '/кг', icon: 'tort', badge: 'На заказ' },
   { id: 'cake_to_go', name: 'Cake to go', meta: 'Стаканчик · 250 мл', price: 450, icon: 'cake-to-go' },
   { id: 'cake_to_go_mini', name: 'Cake to go mini', meta: '6 стаканчиков × 100 мл', price: 2000, icon: 'cake-mini', badge: '6 шт.' },
   { id: 'tiramisu', name: 'Тирамису', meta: '230 г', price: 600, icon: 'tiramisu' },
+];
+
+// Компактный выбор веса только для формата «Торт» (база 2 500 ₽/кг)
+export const TORT_WEIGHTS = [
+  { id: '1', label: '1 кг', price: 2500, note: 'от 2 500 ₽' },
+  { id: '1.5', label: '1,5 кг', price: 3750, note: 'от 3 750 ₽' },
+  { id: '2', label: '2 кг', price: 5000, note: 'от 5 000 ₽' },
+  { id: 'other', label: 'Другой вес', price: 2500, suffix: '/кг', note: 'от 2 500 ₽/кг · уточнить в чате' },
 ];
 
 export const SPONGES = [

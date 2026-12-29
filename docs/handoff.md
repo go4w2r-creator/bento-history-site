@@ -9,7 +9,8 @@
 - Визард: `.wizard` (не sticky) — при смене шага скролл к нему с отступом `высота шапки + 8px`; на 360px свотчи крема в один ряд (label над ними).
 - Подарочный сертификат: промо в «Меню и цены» (`#cert-open`) → модалка `#cert-modal`, `web/js/certificate.js` (номинал 2 000/3 000/4 000 ₽, имя, пожелание, номер `CERT-MMYY-XXXX`, PNG 1080×1350 на canvas).
 - Кнопки в визитке заказа и сертификате: сверху крупные «Отправить в Telegram» (`?text=`) и «Написать в MAX» (копия текста + тост «Текст … скопирован — нажмите «Вставить» в чате» + переход в профиль), ниже компактные прозрачные «Поделиться файлом» (если есть `navigator.share`), «Скачать визитку/сертификат (PNG)» и «Скопировать текст».
-- PWA: `web/manifest.webmanifest` (Bento_history, `theme_color #FAF7F2`, standalone, иконки `./assets/icons/icon-192.png` и `icon-512.png` в стиле `bh`), `web/sw.js` (`VERSION = 'bh-v3'`, кэш статики и шрифтов, относительные пути `./`, network-first для навигации), регистрация SW в `main.js`. Все локальные пути в `index.html` и manifest — с `./`.
+- PWA: `web/manifest.webmanifest` (Bento_history, `theme_color #FAF7F2`, standalone, иконки `./assets/icons/icon-192.png` и `icon-512.png` в стиле `bh`), `web/sw.js` (`VERSION = 'bh-v4'`, кэш статики и шрифтов, относительные пути `./`, network-first для навигации), регистрация SW в `main.js`.
+- Прайс этапа 4.1: все форматы с префиксом «от» через `formatFromPrice` (`web/js/config.js`), «Бенто с рисунком» от 2 500 ₽, Бенто XL ~1 кг от 3 000 ₽, новый формат «Торт» от 2 500 ₽/кг (`meta: от 1 кг`) с выбором веса 1 кг / 1,5 кг / 2 кг / Другой вес (состояние `state.tortWeight` → `buildOrder`, сводка, PNG, TG/MAX); сертификаты без «от». Все локальные пути в `index.html` и manifest — с `./`.
 - GitHub Pages: `node scripts/build_pages.mjs` собирает `docs/` (web + media + `.nojekyll`, все пути относительные). На `*.github.io` `apiBase='./api'` → календарь работает на локальном расписании.
 - Шрифты и иконки локальные; бэкенда нет (этап 4+ впереди).
 
@@ -17,7 +18,7 @@
 - `python3 -m py_compile scripts/process_media.py`, `node --check web/js/*.js scripts/*.mjs` — OK.
 - `docs/` под префиксом `/bento-history-site/`: index, css, js, woff2, manifest.json, hero/about/review webp, icons.svg → 200.
 - Отзывы (8 шт.) проверены визуально: текст сохранён, лишний UI не мешает.
-- Аудит перед релизом: SW-кэш поднят до `bh-v3`, пути `./`, PNG-карточка ограничивает строки значений 3 строками и ужимает шрифт до 16px (9 строк не залезают на «Итого»), в `loadFonts` добавлены italic 500/600 Cormorant и Manrope 16px.
+- Аудит перед релизом: SW-кэш поднят до `bh-v4`, пути `./`, PNG-карточка ограничивает строки значений 3 строками и ужимает шрифт до 16px (9 строк не залезают на «Итого»), в `loadFonts` добавлены italic 500/600 Cormorant и Manrope 16px; `node --check`, `rg "1 500|1500|от от"` и сборка `docs/` — OK.
 - Не проверено на живом телефоне: визард/шаг 5 (360px), PNG-карточка и сертификат (`navigator.share`, шрифты canvas, длинные надписи), установка PWA и офлайн-кэш SW.
 
 ## Следующие шаги

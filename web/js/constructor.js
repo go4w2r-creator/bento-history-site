@@ -1,7 +1,7 @@
 // Интерактивный конструктор заказа + «визитка заказа» для MAX / Telegram.
-import { CONFIG, escapeHtml, formatPrice, icon } from './config.js';
+import { CONFIG, escapeHtml, formatFromPrice, formatPrice, icon } from './config.js';
 import {
-  CREAMS, CREAM_COLORS, EXTRAS, FILLINGS, FORMATS, INSCRIPTION_COLORS, INSCRIPTION_IDEAS, READY_FLAVORS, SPONGES,
+  CREAMS, CREAM_COLORS, EXTRAS, FILLINGS, FORMATS, INSCRIPTION_COLORS, INSCRIPTION_IDEAS, READY_FLAVORS, SPONGES, TORT_WEIGHTS,
 } from './data.js';
 import { fetchSlots, formatLongDate, monthTitle } from './slots.js';
 import { orderCardFilename, renderOrderCardBlob } from './order-card.js';
@@ -31,6 +31,7 @@ const STEP_LABELS = {
 
 const state = {
   format: 'bento_min',
+  tortWeight: '1',
   readyFlavor: null,
   sponge: null,
   cream: null,
@@ -107,8 +108,26 @@ function formatOption(f) {
     ${f.badge ? `<span class="badge ${f.tone === 'sage' ? 'badge--sage' : ''} option__badge">${escapeHtml(f.badge)}</span>` : ''}
     <span class="option__name">${escapeHtml(f.name)}</span>
     <span class="option__meta">${escapeHtml(f.meta)}</span>
-    <span class="option__price">${formatPrice(f.price)}</span>
+    <span class="option__price">${formatFromPrice(f.price, f.priceSuffix || '')}</span>
   </label>`;
+}
+
+function tortWeightOption(w) {
+  const active = state.tortWeight === w.id;
+  return `<button class="chip${active ? ' is-active' : ''}" type="button" data-tort-weight="${w.id}"
+    aria-pressed="${active}">${escapeHtml(w.label)}<small>${escapeHtml(w.note)}</small></button>`;
+}
+
+function renderTortWeight() {
+  if (dom.tortWeightOptions) {
+    dom.tortWeightOptions.innerHTML = TORT_WEIGHTS.map(tortWeightOption).join('');
+  }
+}
+
+function syncTortWeightVisibility() {
+  const isTort = state.format === 'tort';
+  if (dom.tortWeightWrap) dom.tortWeightWrap.hidden = !isTort;
+  if (dom.formatNextWrap) dom.formatNextWrap.hidden = !isTort;
 }
 
 function choiceOption(item, name) {
@@ -218,9 +237,16 @@ function syncFlavorMode() {
 }
 
 // ---------- Сводка заказа ----------
-function calcTotal() {
+function currentBasePrice() {
   const fmt = byId(FORMATS, state.format);
-  let total = fmt ? fmt.price : 0;
+  if (fmt && fmt.id === 'tort') {
+    return (byId(TORT_WEIGHTS, state.tortWeight) || TORT_WEIGHTS[0]).price;
+  }
+  return fmt ? fmt.price : 0;
+}
+
+function calcTotal() {
+  let total = currentBasePrice();
   for (const ex of EXTRAS) if (state.extras.has(ex.id)) total += ex.price;
   return total;
 }
@@ -235,8 +261,17 @@ function renderSummary() {
   const timeSlot = byId(TIME_SLOTS, state.timeSlot);
 
   rows.push(fmt
-    ? { label: 'Формат', value: `${fmt.name} · ${fmt.meta}`, price: fmt.price }
+    ? { label: 'Формат', value: `${fmt.name} · ${fmt.meta}`, price: fmt.id === 'tort' ? null : fmt.price }
     : { label: 'Формат', value: 'не выбран', missing: 'format' });
+  if (state.format === 'tort') {
+    const w = byId(TORT_WEIGHTS, state.tortWeight) || TORT_WEIGHTS[0];
+    rows.push({
+      label: 'Вес торта',
+      value: w.id === 'other' ? `${w.label} (уточнить в чате)` : w.label,
+      price: w.price,
+      priceSuffix: w.suffix || '',
+    });
+  }
   if (state.readyFlavor) rows.push({ label: 'Вкус', value: `Готовый: ${state.readyFlavor.name}` });
   rows.push(sponge
     ? { label: 'Бисквит', value: sponge.name }
@@ -266,21 +301,21 @@ function renderSummary() {
   }
   if (state.referenceName) rows.push({ label: 'Референс', value: 'прикреплён' });
   for (const ex of EXTRAS) {
-    if (state.extras.has(ex.id)) rows.push({ label: 'Доп', value: ex.name, price: ex.price });
+    if (state.extras.has(ex.id)) rows.push({ label: 'Доп', value: ex.name, price: ex.price, exact: true });
   }
 
   dom.summaryRows.innerHTML = rows
     .map((r) => `<div class="summary-row${r.missing ? ' is-missing' : ''}">
         <span class="summary-row__label">${escapeHtml(r.label)}</span>
-        <span class="summary-row__value">${escapeHtml(r.value)}${r.price ? `<b>${formatPrice(r.price)}</b>` : ''}</span>
+        <span class="summary-row__value">${escapeHtml(r.value)}${r.price ? `<b>${r.exact ? `+${formatPrice(r.price)}` : formatFromPrice(r.price, r.priceSuffix || '')}</b>` : ''}</span>
       </div>`)
     .join('');
-  dom.summaryTotal.textContent = formatPrice(calcTotal());
+  dom.summaryTotal.textContent = formatFromPrice(calcTotal());
 
   if (dom.wizardToSummary) dom.wizardToSummary.disabled = !(state.date && state.deliveryMode && state.timeSlot);
 
   // мобильная плашка в конструкторе
-  if (dom.builderBarTotal) dom.builderBarTotal.textContent = formatPrice(calcTotal());
+  if (dom.builderBarTotal) dom.builderBarTotal.textContent = formatFromPrice(calcTotal());
   if (dom.builderBarHint) {
     const missing = [];
     if (!sponge || !cream || !filling) missing.push('вкус');
@@ -587,6 +622,7 @@ function buildOrder() {
   const now = new Date();
   const number = `${CONFIG.orderPrefix}-${pad(now.getDate())}${pad(now.getMonth() + 1)}-${Math.floor(1000 + Math.random() * 9000)}`;
   const fmt = byId(FORMATS, state.format);
+  const weight = fmt && fmt.id === 'tort' ? (byId(TORT_WEIGHTS, state.tortWeight) || TORT_WEIGHTS[0]) : null;
   const extras = EXTRAS.filter((e) => state.extras.has(e.id));
   const delivery = byId(DELIVERY_MODES, state.deliveryMode) || DELIVERY_MODES[0];
   const timeSlot = byId(TIME_SLOTS, state.timeSlot);
@@ -594,6 +630,7 @@ function buildOrder() {
     number,
     createdAt: now.toISOString(),
     format: fmt,
+    tortWeight: weight ? { id: weight.id, label: weight.label, price: weight.price, suffix: weight.suffix || '' } : null,
     readyFlavor: state.readyFlavor,
     sponge: byId(SPONGES, state.sponge),
     cream: byId(CREAMS, state.cream),
@@ -609,7 +646,7 @@ function buildOrder() {
     creamColor: byId(CREAM_COLORS, state.creamColor) || CREAM_COLORS[0],
     inscriptionColor: byId(INSCRIPTION_COLORS, state.inscriptionColor) || INSCRIPTION_COLORS[0],
     referenceName: state.referenceName,
-    total: fmt.price + extras.reduce((sum, e) => sum + e.price, 0),
+    total: currentBasePrice() + extras.reduce((sum, e) => sum + e.price, 0),
   };
 }
 
@@ -618,7 +655,12 @@ function buildOrderText(order) {
     'Здравствуйте, Елена! Хочу оформить заказ Bento_history.',
     `Заказ № ${order.number}`,
     '',
-    `Формат: ${order.format.name} (${order.format.meta}) — ${formatPrice(order.format.price)}`,
+    order.format.id === 'tort'
+      ? `Формат: ${order.format.name} (${order.format.meta})`
+      : `Формат: ${order.format.name} (${order.format.meta}) — ${formatFromPrice(order.format.price, order.format.priceSuffix || '')}`,
+    ...(order.tortWeight
+      ? [`Вес торта: ${order.tortWeight.label}${order.tortWeight.id === 'other' ? ' (уточнить в чате)' : ''} — ${formatFromPrice(order.tortWeight.price, order.tortWeight.suffix)}`]
+      : []),
     ...(order.readyFlavor ? [`Готовый вкус: ${order.readyFlavor.name} — ${order.readyFlavor.composition}`] : []),
     `Бисквит: ${order.sponge.name}`,
     `Крем: ${order.cream.name} (цвет крема: ${order.creamColor?.name || 'молочный'})`,
@@ -640,7 +682,8 @@ function buildOrderText(order) {
     lines.push(`Допы: ${order.extras.map((e) => `${e.name} (+${formatPrice(e.price)})`).join(', ')}`);
   }
   if (order.referenceName) lines.push('Референс: пришлю фото в чат');
-  lines.push(`Итого: ${formatPrice(order.total)}`);
+  lines.push(`Итого: ${formatFromPrice(order.total)}`);
+  lines.push('Точную стоимость с учётом декора Елена подтвердит в чате.');
   if (order.deliveryMode === 'delivery') lines.push('Стоимость доставки: уточним при подтверждении.');
   return lines.join('\n');
 }
@@ -686,9 +729,15 @@ function saveOrder(order) {
 
 function renderOrderCard(order, text) {
   dom.orderNumber.textContent = order.number;
-  dom.orderTotal.textContent = formatPrice(order.total);
+  dom.orderTotal.textContent = formatFromPrice(order.total);
   const rows = [
-    ['Формат', `${order.format.name} · ${order.format.meta}`, order.format.price],
+    ['Формат', `${order.format.name} · ${order.format.meta}`,
+      order.format.id === 'tort' ? '' : formatFromPrice(order.format.price, order.format.priceSuffix || '')],
+    ...(order.tortWeight
+      ? [['Вес торта',
+        order.tortWeight.id === 'other' ? `${order.tortWeight.label} (уточнить в чате)` : order.tortWeight.label,
+        formatFromPrice(order.tortWeight.price, order.tortWeight.suffix)]]
+      : []),
     ...(order.readyFlavor ? [['Вкус', order.readyFlavor.name]] : []),
     ['Бисквит', order.sponge.name],
     ['Крем', `${order.cream.name} · ${(order.creamColor?.name || 'молочный').toLowerCase()}`],
@@ -701,12 +750,12 @@ function renderOrderCard(order, text) {
   if (order.inscription) {
     rows.push(['Надпись', `«${order.inscription}» · ${(order.inscriptionColor?.name || 'графит').toLowerCase()}`]);
   }
-  for (const ex of order.extras) rows.push(['Доп', ex.name, ex.price]);
+  for (const ex of order.extras) rows.push(['Доп', ex.name, `+${formatPrice(ex.price)}`]);
   if (order.referenceName) rows.push(['Референс', 'пришлю фото в чат']);
   dom.orderLines.innerHTML = rows
     .map(([label, value, price]) => `<div class="order-line">
         <dt>${escapeHtml(label)}</dt>
-        <dd>${escapeHtml(value)}${price ? ` <span>${formatPrice(price)}</span>` : ''}</dd>
+        <dd>${escapeHtml(value)}${price ? ` <span>${escapeHtml(price)}</span>` : ''}</dd>
       </div>`)
     .join('');
   dom.orderCopyStatus.textContent = 'Копируем текст заказа…';
@@ -849,9 +898,12 @@ export function selectFormat(id, { advance = true } = {}) {
   });
   clearStepInvalid('format');
   syncSelections();
+  renderTortWeight();
+  syncTortWeightVisibility();
   renderSummary();
   syncInscriptionNote();
-  if (advance) showStep(STEP_BY_ID.flavor);
+  // Для «Торт» не автопереходим: пользователь сначала выбирает вес (кнопка «К вкусу →»)
+  if (advance && id !== 'tort') showStep(STEP_BY_ID.flavor);
 }
 
 // Выбор одного из 4 готовых вкусов: подставляем состав и остаёмся/переходим к декору
@@ -906,6 +958,10 @@ export function initConstructor() {
   if (!dom.form) return;
 
   dom.formatOptions = document.getElementById('format-options');
+  dom.tortWeightWrap = document.getElementById('tort-weight-wrap');
+  dom.tortWeightOptions = document.getElementById('tort-weight-options');
+  dom.formatNextWrap = document.getElementById('format-next-wrap');
+  dom.formatNext = document.getElementById('format-next');
   dom.readyFlavors = document.getElementById('ready-flavors-options');
   dom.flavorCustomToggle = document.getElementById('flavor-custom-toggle');
   dom.flavorCustomPanel = document.getElementById('flavor-custom-panel');
@@ -967,6 +1023,8 @@ export function initConstructor() {
   dom.ideasList = document.getElementById('ideas-list');
 
   dom.formatOptions.innerHTML = FORMATS.map(formatOption).join('');
+  renderTortWeight();
+  syncTortWeightVisibility();
   if (dom.readyFlavors) dom.readyFlavors.innerHTML = READY_FLAVORS.map(readyFlavorOption).join('');
   dom.spongeOptions.innerHTML = SPONGES.map((s) => choiceOption(s, 'sponge')).join('');
   dom.creamOptions.innerHTML = CREAMS.map((c) => choiceOption(c, 'cream')).join('');
@@ -1014,12 +1072,29 @@ export function initConstructor() {
     if (t.type === 'radio') clearStepInvalid(t.name === 'sponge' || t.name === 'cream' || t.name === 'filling' ? 'flavor' : t.name);
     syncSelections();
     renderSummary();
-    if (t.name === 'format') syncInscriptionNote();
+    if (t.name === 'format') {
+      syncInscriptionNote();
+      renderTortWeight();
+      syncTortWeightVisibility();
+    }
     if (t.name === 'sponge' || t.name === 'cream' || t.name === 'filling') syncFlavorMode();
-    // Автопереход только для формата. Вкус — один экран (сборный или готовый), переход вручную/по кнопке.
-    if (t.type === 'radio' && t.name === 'format') {
+    // Автопереход только для формата (кроме «Торт»: там сначала выбираем вес).
+    // Вкус — один экран (сборный или готовый), переход вручную/по кнопке.
+    if (t.type === 'radio' && t.name === 'format' && t.value !== 'tort') {
       scheduleAdvance(STEP_BY_ID.format);
     }
+  });
+
+  // Выбор веса «Торт» (только при формате tort)
+  dom.tortWeightOptions?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tort-weight]');
+    if (!btn || state.format !== 'tort') return;
+    state.tortWeight = btn.dataset.tortWeight;
+    renderTortWeight();
+    renderSummary();
+  });
+  dom.formatNext?.addEventListener('click', () => {
+    if (state.format === 'tort') showStep(STEP_BY_ID.flavor);
   });
 
   // Надпись + live-превью

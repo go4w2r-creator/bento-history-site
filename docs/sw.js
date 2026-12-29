@@ -1,6 +1,6 @@
 // Лёгкий Service Worker Bento_history: кэш статики и шрифтов, офлайн-фолбэк для главной.
 // Все пути относительные — работает и в корне, и на GitHub Pages (/bento-history-site/).
-const VERSION = 'bh-v3';
+const VERSION = 'bh-v4';
 const PRECACHE = [
   './',
   './index.html',

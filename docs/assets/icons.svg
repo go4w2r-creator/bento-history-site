@@ -33,6 +33,14 @@
     <circle cx="32" cy="43" r="2.2" fill="#B84A5B"/><circle cx="61" cy="43" r="2.2" fill="#8E2F3C"/><circle cx="46" cy="41" r="2" fill="#C98A6B"/>
     <circle cx="39" cy="53" r="1.8" fill="#6F8763"/><circle cx="54" cy="54" r="1.8" fill="#6F8763"/>
   </symbol>
+  <symbol id="i-tort" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
+    <ellipse cx="48" cy="70" rx="32" ry="7" fill="#E8D2BC"/>
+    <path d="M16 40h64v24c0 6-14 10-32 10s-32-4-32-10z" fill="#F1D9B8" stroke="#C98A6B" stroke-width="3"/>
+    <path d="M16 40c0-7 14-12 32-12s32 5 32 12c0 7-14 12-32 12S16 47 16 40z" fill="#FFF9F0" stroke="#C98A6B" stroke-width="3"/>
+    <circle cx="36" cy="38" r="4" fill="#B84A5B"/><circle cx="50" cy="35" r="4" fill="#8E2F3C"/><circle cx="63" cy="39" r="4" fill="#B84A5B"/>
+    <circle cx="43" cy="45" r="3" fill="#6F8763"/><circle cx="58" cy="45" r="3" fill="#6F8763"/>
+  </symbol>
   <symbol id="i-cake-to-go" viewBox="0 0 96 96">
     <circle cx="48" cy="48" r="46" fill="#F3E4DA"/>
     <path d="M32 30h32l-4.5 42c-.5 4-3.6 6-7 6h-9c-3.4 0-6.5-2-7-6L32 30z" fill="#FFF9F0" stroke="#C98A6B" stroke-width="3" stroke-linejoin="round"/>

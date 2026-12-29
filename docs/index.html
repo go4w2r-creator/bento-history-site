@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bento_history — домашние бенто-торты в Чехове | от 2 000 ₽</title>
-  <meta name="description" content="Домашний кондитер Елена Шахрай, Московская область, г. Чехов, ул. Мира, 7. Бенто-торты от 2 000 ₽, свежие ягоды, подарочная упаковка, тирамису. Соберите заказ в конструкторе и отправьте визитку в MAX.">
+  <meta name="description" content="Домашний кондитер Елена Шахрай, Московская область, г. Чехов, ул. Мира, 7. Бенто-торты от 2 000 ₽, торт от 2 500 ₽/кг, свежие ягоды, подарочная упаковка, тирамису. Соберите заказ в конструкторе и отправьте визитку в MAX.">
   <meta name="theme-color" content="#FAF7F2">
   <!-- При переезде на .ru заменить домен в og:url и og:image на https://bentohistory.ru/ -->
   <meta property="og:type" content="website">
@@ -132,6 +132,7 @@
             <span class="hero__price-label">Бенто на 1–2 персоны</span>
             <span class="hero__price-value">от 2 000 <span>₽</span></span>
           </div>
+          <p class="hero__price-note">Точную стоимость с учётом декора Елена подтвердит в чате.</p>
           <p class="hero__slot-badge" id="hero-slot-badge" hidden></p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="#constructor">Собрать свой бенто</a>
@@ -208,7 +209,7 @@
         <div class="section-head section-head--center reveal">
           <p class="eyebrow">Меню</p>
           <h2 id="menu-title">Форматы и <em>цены</em></h2>
-          <p class="section-lead">Бисквит, крем и начинка уже входят в стоимость. Выберите формат, а остальное соберём в конструкторе.</p>
+          <p class="section-lead">Бисквит, крем и начинка уже входят в стоимость. Цены указаны «от» — точную стоимость с учётом декора Елена подтвердит в чате.</p>
         </div>
         <div class="menu-grid" id="menu-grid"></div>
         <div class="extras reveal">
@@ -281,6 +282,14 @@
                 <span class="step__hint">Обязательно</span>
               </legend>
               <div class="option-grid option-grid--formats" id="format-options"></div>
+              <div class="tort-weight" id="tort-weight-wrap" hidden>
+                <span class="decor-block__title">Вес торта</span>
+                <div class="chips tort-weight__options" id="tort-weight-options" role="group" aria-label="Вес торта"></div>
+                <p class="field__foot">Точную стоимость с учётом декора Елена подтвердит в чате.</p>
+              </div>
+              <div class="step__nav" id="format-next-wrap" hidden>
+                <button class="btn btn--primary" type="button" id="format-next">К вкусу →</button>
+              </div>
             </fieldset>
 
             <fieldset class="step" data-step="flavor">
@@ -471,10 +480,10 @@
                 <div class="summary-card__rows" id="summary-rows"></div>
                 <div class="summary-card__total">
                   <span>Итого</span>
-                  <strong id="summary-total">2 000 ₽</strong>
+                  <strong id="summary-total">от 2 000 ₽</strong>
                 </div>
                 <button class="btn btn--primary btn--block" type="submit" id="builder-submit">Оформить заказ</button>
-                <p class="summary-card__note">Оплата и способ получения — после подтверждения заказа Еленой. Самовывоз: г. Чехов, ул. Мира, 7 — подъезд, время встречи и готовность заказа Елена подтвердит в чате. Визитка заказа с номером откроется сразу.</p>
+                <p class="summary-card__note">Цена указана «от»: точную стоимость с учётом декора Елена подтвердит в чате. Оплата и способ получения — после подтверждения заказа. Самовывоз: г. Чехов, ул. Мира, 7 — подъезд, время встречи и готовность заказа Елена подтвердит в чате. Визитка заказа с номером откроется сразу.</p>
               </div>
             </section>
           </div>
@@ -572,7 +581,7 @@
 
   <div class="builder-bar" id="builder-bar" aria-hidden="true">
     <div class="builder-bar__info">
-      <span class="builder-bar__total" id="builder-bar-total">2 000 ₽</span>
+      <span class="builder-bar__total" id="builder-bar-total">от 2 000 ₽</span>
       <span class="builder-bar__hint" id="builder-bar-hint">Осталось выбрать: бисквит, крем, начинку, дату</span>
     </div>
     <button class="btn btn--primary" type="button" id="builder-bar-next">Далее →</button>
@@ -638,7 +647,7 @@
           <button class="btn btn--ghost btn--sm" type="button" id="order-copy">Скопировать текст</button>
         </div>
       </div>
-      <p class="order-card__foot">Елена подтвердит дату и детали в переписке · <a href="tel:+79691162233" data-link="phone">+7 969 116-22-33</a></p>
+      <p class="order-card__foot">Цена «от»: точную стоимость с учётом декора Елена подтвердит в чате · <a href="tel:+79691162233" data-link="phone">+7 969 116-22-33</a></p>
     </div>
   </div>
 
