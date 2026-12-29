@@ -44,7 +44,15 @@ window.IntersectionObserver = class {
   unobserve() {}
   disconnect() {}
 };
-window.scrollTo = () => {};
+// Проверяем, что инициализация не скроллит страницу (ни window.scrollTo, ни scrollIntoView)
+const initScrollCalls = [];
+let collectInitScroll = true;
+window.scrollTo = (...args) => {
+  if (collectInitScroll) initScrollCalls.push(`scrollTo(${JSON.stringify(args)})`);
+};
+window.Element.prototype.scrollIntoView = (...args) => {
+  if (collectInitScroll) initScrollCalls.push(`scrollIntoView(${JSON.stringify(args)})`);
+};
 window.fetch = async (input) => {
   const url = new URL(typeof input === 'string' ? input : input.url, window.location.href);
   if (url.pathname.includes('/api/')) return new Response('not implemented', { status: 501 });
@@ -84,6 +92,8 @@ globalThis.getComputedStyle = window.getComputedStyle.bind(window);
 
 await import(pathToFileURL(path.join(jsDir, 'main.js')).href);
 await new Promise((r) => setTimeout(r, 1600));
+const initScrollCount = initScrollCalls.length;
+collectInitScroll = false;
 
 const d = window.document;
 const text = (id) => d.getElementById(id)?.textContent?.trim() || '';
@@ -106,6 +116,19 @@ const report = {
   calTomorrowHint: text('cal-tomorrow-hint'),
 };
 
+// Флоу «готовый вкус + самовывоз»: проверяем чистый текст заказа для Telegram/MAX
+d.querySelector('[data-flavor]')?.click();
+d.querySelector('#cal-grid button[data-date]:not([disabled])')?.click();
+d.querySelector('#delivery-options input[value="pickup"]')?.click();
+d.querySelector('#time-options input')?.click();
+d.getElementById('builder-form')?.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+await new Promise((r) => setTimeout(r, 50));
+const tgHref = d.getElementById('order-telegram')?.href || '';
+const tgText = tgHref.includes('?text=') ? decodeURIComponent(tgHref.split('?text=')[1]) : '';
+report.initScrollCalls = initScrollCalls;
+report.tgReadySample = tgText;
+report.confirmLines = (tgText.match(/подтвердит в чате/g) || []).length;
+
 const checks = [
   ['Net errors', uncaught.length === 0 && consoleErrors.length === 0],
   ['Reveal visible', q('.reveal') > 0 && q('.reveal.is-visible') === q('.reveal')],
@@ -115,6 +138,12 @@ const checks = [
   ['No manual ref upload', report.manualRefInputs === 0],
   ['Pickup address', report.deliveryNote.includes('подъезд 3')],
   ['Tomorrow hint', report.calTomorrowHint === 'Забрать можно уже завтра — готовность подтвердим в чате'],
+  ['No init scroll', initScrollCount === 0],
+  ['Ready flavor TG clean', tgText.includes('Готовый вкус:')
+    && !/^(Бисквит|Крем|Начинка|Адрес самовывоза):/m.test(tgText)
+    && tgText.includes('Получение: Самовывоз — г. Чехов, ул. Мира, 7, подъезд 3')],
+  ['Single confirm line', report.confirmLines === 1
+    && tgText.includes('Готовность, время и точную стоимость с учётом декора Елена подтвердит в чате.')],
 ];
 for (const [name, ok] of checks) if (!ok) console.error(`FAIL: ${name}`);
 console.log(JSON.stringify({ ...report, ok: checks.every(([, ok]) => ok) }, null, 2));

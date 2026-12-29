@@ -29,7 +29,7 @@ function initHeader() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !menu.hidden) {
       setOpen(false);
-      burger.focus();
+      burger.focus({ preventScroll: true });
     }
   });
   window.addEventListener('resize', () => {

@@ -37,6 +37,7 @@ const state = {
   referenceName: '',
   extras: new Set(),
   creamColor: 'milk',
+  creamColorChosen: false,
   inscriptionColor: 'graphite',
   flavorMode: 'ready',
   deliveryMode: null,
@@ -68,6 +69,7 @@ let cardUrl = null;
 let shareFiles = null;
 let toastTimer = null;
 let autoTimer = null;
+let booted = false;
 
 const dom = {};
 
@@ -650,6 +652,7 @@ function buildOrder() {
     address: state.deliveryMode === 'delivery' ? state.address.trim() : '',
     inscription: state.inscription.trim(),
     creamColor: byId(CREAM_COLORS, state.creamColor) || CREAM_COLORS[0],
+    creamColorChosen: state.creamColorChosen,
     inscriptionColor: byId(INSCRIPTION_COLORS, state.inscriptionColor) || INSCRIPTION_COLORS[0],
     referenceName: state.referenceName,
     total: currentBasePrice() + extras.reduce((sum, e) => sum + e.price, 0),
@@ -667,19 +670,23 @@ function buildOrderText(order) {
     ...(order.tortWeight
       ? [`Вес торта: ${order.tortWeight.label}${order.tortWeight.id === 'other' ? ' (уточнить в чате)' : ''} — ${formatFromPrice(order.tortWeight.price, order.tortWeight.suffix)}`]
       : []),
-    ...(order.readyFlavor ? [`Готовый вкус: ${order.readyFlavor.name} — ${order.readyFlavor.composition}`] : []),
-    `Бисквит: ${order.sponge.name}`,
-    `Крем: ${order.cream.name} (цвет крема: ${order.creamColor?.name || 'молочный'})`,
-    `Начинка: ${order.filling.name}`,
+    ...(order.readyFlavor
+      ? [
+        `Готовый вкус: ${order.readyFlavor.name} — ${order.readyFlavor.composition}`,
+        ...(order.creamColorChosen ? [`Цвет крема: ${order.creamColor?.name || 'Молочный'}`] : []),
+      ]
+      : [
+        `Бисквит: ${order.sponge.name}`,
+        `Крем: ${order.cream.name} (цвет крема: ${order.creamColor?.name || 'молочный'})`,
+        `Начинка: ${order.filling.name}`,
+      ]),
     `Дата: ${formatLongDate(order.date)}`,
-    `Получение: ${order.delivery || `Самовывоз (${CONFIG.pickupAddressShort})`}`,
+    order.deliveryMode === 'pickup'
+      ? `Получение: Самовывоз — ${CONFIG.pickupAddressShort}`
+      : `Получение: ${order.delivery}`,
     `Время: ${order.timeSlot || 'Уточнить в чате'}`,
   ];
-  if (order.deliveryMode === 'pickup') {
-    lines.push(`Адрес самовывоза: ${CONFIG.pickupAddress}`);
-    lines.push(CONFIG.pickupConfirmNote);
-  }
-  if (order.date === tomorrowISO()) lines.push('Срочный заказ на завтра — подтвердим наличие и детали в чате.');
+  if (order.date === tomorrowISO()) lines.push('Срочный заказ (можно забрать завтра)');
   if (order.deliveryMode === 'delivery' && order.address) lines.push(`Адрес/ориентир: ${order.address}`);
   if (order.inscription) {
     lines.push(`Надпись: «${order.inscription}» (цвет: ${order.inscriptionColor?.name || 'графит'})`);
@@ -689,8 +696,7 @@ function buildOrderText(order) {
   }
   if (order.referenceName) lines.push('Референс: пришлю фото в чат');
   lines.push(`Итого: ${formatFromPrice(order.total)}`);
-  lines.push('Точную стоимость с учётом декора Елена подтвердит в чате.');
-  if (order.deliveryMode === 'delivery') lines.push('Стоимость доставки: уточним при подтверждении.');
+  lines.push('Готовность, время и точную стоимость с учётом декора Елена подтвердит в чате.');
   return lines.join('\n');
 }
 
@@ -711,7 +717,7 @@ async function copyText(text) {
     ta.style.top = '-1000px';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
-    ta.focus();
+    ta.focus({ preventScroll: true });
     ta.select();
     ta.setSelectionRange(0, ta.value.length);
     const ok = document.execCommand('copy');
@@ -744,12 +750,20 @@ function renderOrderCard(order, text) {
         order.tortWeight.id === 'other' ? `${order.tortWeight.label} (уточнить в чате)` : order.tortWeight.label,
         formatFromPrice(order.tortWeight.price, order.tortWeight.suffix)]]
       : []),
-    ...(order.readyFlavor ? [['Вкус', order.readyFlavor.name]] : []),
-    ['Бисквит', order.sponge.name],
-    ['Крем', `${order.cream.name} · ${(order.creamColor?.name || 'молочный').toLowerCase()}`],
-    ['Начинка', order.filling.name],
+    ...(order.readyFlavor
+      ? [
+        ['Вкус', order.readyFlavor.name],
+        ...(order.creamColorChosen ? [['Цвет крема', order.creamColor?.name || 'Молочный']] : []),
+      ]
+      : [
+        ['Бисквит', order.sponge.name],
+        ['Крем', `${order.cream.name} · ${(order.creamColor?.name || 'молочный').toLowerCase()}`],
+        ['Начинка', order.filling.name],
+      ]),
     ['Дата', formatLongDate(order.date)],
-    ['Получение', order.delivery || `Самовывоз (${CONFIG.pickupAddressShort})`],
+    ['Получение', order.deliveryMode === 'pickup'
+      ? `Самовывоз — ${CONFIG.pickupAddressShort}`
+      : (order.delivery || 'Доставка')],
     ['Время', order.timeSlot || 'Уточнить в чате'],
   ];
   if (order.deliveryMode === 'delivery' && order.address) rows.push(['Адрес', order.address]);
@@ -893,6 +907,8 @@ function onSubmit(e) {
 
 // ---------- Внешний выбор формата и готовых вкусов ----------
 export function scrollToConstructor() {
+  // Скролл возможен только после завершения инициализации и по явному действию пользователя.
+  if (!booted) return;
   scrollToBuilder();
 }
 
@@ -1107,6 +1123,7 @@ export function initConstructor() {
     const btn = e.target.closest('[data-cream-color]');
     if (!btn) return;
     state.creamColor = btn.dataset.creamColor;
+    state.creamColorChosen = true;
     renderSwatches();
     renderBentoPreview();
     renderSummary();
@@ -1279,4 +1296,5 @@ export function initConstructor() {
   showStep(0, { scroll: false });
   renderSummary();
   loadMonth();
+  booted = true;
 }

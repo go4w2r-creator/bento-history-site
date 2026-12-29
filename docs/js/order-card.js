@@ -103,12 +103,20 @@ function buildRows(order) {
     ...(order.tortWeight
       ? [{ label: 'Вес торта', value: `${order.tortWeight.label}${order.tortWeight.id === 'other' ? ' (уточнить в чате)' : ''} — ${formatFromPrice(order.tortWeight.price, order.tortWeight.suffix)}` }]
       : []),
-    ...(order.readyFlavor ? [{ label: 'Вкус', value: order.readyFlavor.name }] : []),
-    { label: 'Бисквит', value: order.sponge.name },
-    { label: 'Крем', value: `${order.cream.name} · ${creamColor.name.toLowerCase()}`, swatch: creamColor.hex },
-    { label: 'Начинка', value: order.filling.name },
+    ...(order.readyFlavor
+      ? [
+        { label: 'Вкус', value: order.readyFlavor.name },
+        ...(order.creamColorChosen ? [{ label: 'Цвет крема', value: creamColor.name, swatch: creamColor.hex }] : []),
+      ]
+      : [
+        { label: 'Бисквит', value: order.sponge.name },
+        { label: 'Крем', value: `${order.cream.name} · ${creamColor.name.toLowerCase()}`, swatch: creamColor.hex },
+        { label: 'Начинка', value: order.filling.name },
+      ]),
     { label: 'Дата', value: formatLongDate(order.date) },
-    { label: 'Получение', value: order.delivery || `Самовывоз (${CONFIG.pickupAddressShort})` },
+    { label: 'Получение', value: order.deliveryMode === 'pickup'
+      ? `Самовывоз — ${CONFIG.pickupAddressShort}`
+      : (order.delivery || 'Доставка') },
     { label: 'Время', value: order.timeSlot || 'Уточнить в чате' },
   ];
   if (order.deliveryMode === 'delivery' && order.address) {
@@ -322,11 +330,11 @@ function drawCard(ctx, order, refImage) {
   ctx.fillStyle = C.caramelDark;
   ctx.fillText(formatFromPrice(order.total), right, totalY + 16);
 
-  // Короткая пометка про точную стоимость
+  // Единая пометка про подтверждение
   ctx.textAlign = 'center';
   ctx.font = `500 17px ${BODY}`;
   ctx.fillStyle = C.muted;
-  ctx.fillText('Точную стоимость с учётом декора Елена подтвердит в чате', W / 2, 1202);
+  ctx.fillText('Готовность, время и точную стоимость с учётом декора Елена подтвердит в чате', W / 2, 1202);
 
   // Подвал
   ctx.textAlign = 'center';
@@ -335,9 +343,7 @@ function drawCard(ctx, order, refImage) {
   ctx.fillText(`Елена Шахрай · Bento_history · ${CONFIG.pickupAddressShort}`, W / 2, 1236);
   ctx.font = `500 19px ${BODY}`;
   ctx.fillStyle = C.muted;
-  ctx.fillText(order.deliveryMode === 'pickup'
-    ? '+7 969 116-22-33 · время встречи и готовность подтвердим в чате'
-    : '+7 969 116-22-33 · bentohistory.ru', W / 2, 1268);
+  ctx.fillText('+7 969 116-22-33 · bentohistory.ru', W / 2, 1268);
   ctx.textAlign = textAlign;
 }
 

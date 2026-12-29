@@ -266,7 +266,12 @@
 }
 @media (min-width: 900px) {
   .work-card { flex-basis: 31%; }
+}
+@media (min-width: 980px) and (hover: hover) {
   .gallery__arrow { display: grid; place-items: center; }
+}
+@media (max-width: 979px), (hover: none) {
+  .gallery__arrow { display: none !important; }
 }
 @media (min-width: 1024px) {
   .gallery { gap: 14px; }
@@ -632,6 +637,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 body.is-locked .scroll-top { display: none; }
+/* На мобильных/тач-устройствах системная стрелка браузера уже есть — наша кнопка только на десктопе */
+@media (max-width: 979px), (hover: none) {
+  .scroll-top { display: none !important; }
+}
 
 /* ===== Тост ===== */
 .toast {
